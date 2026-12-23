@@ -1,0 +1,42 @@
+{
+  "title": "Dual-Interaction Wave Mechanics: Internal Interference and External Integration in Physical and Neural Systems",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "We formalize Dual-Interaction Wave Mechanics (DIWM), unifying unitary internal interference (PadongInterference) and non-Hermitian continuous-time external wave integration (DAWINLinear) across open quantum systems and asynchronous sequence modeling. Includes spectral stability proofs, Gorini-Kossakowski-Sudarshan-Lindblad (GKSL) master equation correspondence, and 5-seed PyTorch diagnostic benchmarks.",
+  "creators": [
+    {
+      "name": "Yu, Byunggu",
+      "affiliation": "Department of Computer Science and Information Technology, University of the District of Columbia, Washington, D.C., USA",
+      "orcid": "0000-0002-0732-6535"
+    }
+  ],
+  "keywords": [
+    "Wave Mechanics",
+    "Non-Hermitian Physics",
+    "Open Quantum Systems",
+    "Lindblad Master Equation",
+    "Continuous-Time Neural Networks",
+    "Sequence Modeling",
+    "Padong",
+    "DAWIN"
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/yumakemore/DIWM",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "arXiv:2611.30025",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.5281/zenodo.25516008",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ]
+}
