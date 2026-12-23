@@ -297,16 +297,17 @@ recovering Definition~2 identically. This rigorously proves exact ZOH propagatio
 \toprule
 \textbf{Primary Physics Term} & \textbf{Symbol / Operator} & \textbf{Machine Learning / Sequence Modeling Equivalent} \\
 \midrule
-Composite Particle Wave & $\Psi(t) \in \mathbb{C}^d$ & Evolving sequence representation / holistic trajectory state \\
+Composite Wave Packet & $\Psi(t_n) \in \mathbb{C}^d$ & Evolving sequence representation / contracted trajectory state \\
 Constituent Sub-Waves & $\{\psi_1, \dots, \psi_L\}$ & Sequence elements / token embeddings within a context window \\
 External Wave Packet & $\psi_n \in \mathbb{C}^d$ & Newly arriving input observation at timestamp $t_n$ \\
 Spectral Modes & $c \in \{1, \dots, d\}$ & Hidden channels / latent feature dimensions \\
 Internal Interference & $\mathcal{I}_{\mathrm{int}}$ (\texttt{PadongInterference}) & Intra-sequence relational mixing / phase-dependent feature routing \\
 External Integration & $\mathcal{I}_{\mathrm{ext}}$ (\texttt{DAWINLinear}) & Continuous-time recurrent state update / memory consolidation \\
-Modal Squared-Modulus Density & $\rho(t) = |\Psi(t)|^2$ & Feature salience / normalized activation energy distribution \\
-Contracted Target State & $\Psi(t^+)$ & Stabilized, bounded hidden state representation \\
+Modal Squared-Modulus Intensity & $\rho_c(t) = |\Psi_c(t)|^2$ & Per-channel feature salience / modal activation energy \\
+Conditional Survival Weight & $\|\Psi(t)\|_2^2 = \sum_{c=1}^d \rho_c(t)$ & Total squared state norm under non-Hermitian damping \\
 Hermitian Generator & $\hat{H}_0$ ($\omega = -E \in \mathbb{R}^d$) & Norm-preserving unitary phase rotation / oscillatory dynamics \\
 Non-Hermitian Dissipation & $-i\hat{\Gamma}$ ($\gamma \in \mathbb{R}_{>0}^d$) & Exponential forgetting / contractive state-space decay \\
+Exact ZOH Propagator & $e^{\mathbf{A}\Delta t_n},\, \mathbf{B}(\Delta t_n)$ & Closed-form continuous-time state transition & input coupling \\
 Initial-State Perturbations & $\delta\Psi(t_0)$ & Trajectory differences under identical external forcing \\
 \bottomrule
 \end{tabular}%
