@@ -43,7 +43,7 @@
 \draw[<->, thick, teal!65!black, bend left=16] (sub1.north) to node[above=2pt, font=\small] {Internal Phase-Coherent Splitting ($\Delta\phi_{jk} = \phi_j - \phi_k$)} (subL.north);
 
 % --- Bottom Regime: Inter-Particle Non-Hermitian External Integration ---
-\node[statebox, below=3.5cm of padong, xshift=-4.7cm] (prev_state) {
+\node[statebox, below=3.7cm of padong, xshift=-4.7cm] (prev_state) {
     Forming Particle\\
     $\Psi(t_{n-1})$
 };
@@ -64,8 +64,8 @@
     Continuous Elapsed Interval $\Delta t_n = t_n - t_{n-1} \in \mathbb{R}_{>0}$
 };
 
-% Connection from Regime I down into Regime II (label placed on horizontal leg well below Regime I label)
-\draw[->, very thick, purple!75!black] (padong.south) -- ++(0,-1.45) -| node[pos=0.25, above=2pt, font=\small\bfseries] {External Element Wave $\tilde{\psi}_n$} ([xshift=0.35cm]prev_state.north);
+% Connection from Regime I down into Regime II (routed outside left of Regime I caption)
+\draw[->, very thick, purple!75!black] (padong.west) -- ++(-2.05,0) |- ([yshift=0.55cm]prev_state.north) -- node[right=2pt, font=\small\bfseries] {External Wave $\tilde{\psi}_n$} (prev_state.north);
 
 % Connections across integration flow
 \draw[->, thick, orange!80!black] (prev_state.east) -- (dawin.west);
@@ -79,7 +79,7 @@
 
 % --- Background Regime Boxes ---
 \begin{pgfonlayer}{background}
-    \node[regime, fill=teal!3, fit=(sub1)(subL)(padong), label={[teal!80!black, font=\small\bfseries, yshift=-3pt, fill=white, inner sep=2pt]below:Regime I: Unitary Internal Interference (Probability Modulation)}] {};
+    \node[regime, fill=teal!3, fit=(sub1)(subL)(padong), label={[teal!80!black, font=\small\bfseries, yshift=-3pt]below:Regime I: Unitary Internal Interference (Probability Modulation)}] {};
     \node[regime, fill=purple!3, fit=(prev_state)(dawin)(next_state)(clock)(regime2_bottom), label={[purple!80!black, font=\small\bfseries, yshift=-3pt]below:Regime II: Non-Hermitian External Integration (Matter Localization)}] {};
 \end{pgfonlayer}
 
