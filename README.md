@@ -2,6 +2,7 @@
 
 **Dual-Interaction Wave Mechanics: Internal Interference and External Integration in Physical and Neural Systems**
 
+[![DOI](https://zenodo.org10.5281/zenodo.25557870.svg)](https://doi.org10.5281/zenodo.25557870)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![PyTorch 2.0+](https://img.shields.io/badge/PyTorch-2.0+-ee4c2c.svg)](https://pytorch.org/)
