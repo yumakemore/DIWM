@@ -181,7 +181,7 @@ if __name__ == "__main__":
     for name, m in res.items():
         lines.append(f"{name} & ${np.mean(m['interf']):.4f} \\pm {np.std(m['interf']):.4f}$ & ${np.mean(m['irreg']):.4f} \\pm {np.std(m['irreg']):.4f}$ & ${np.mean(m['coupled']):.4f} \\pm {np.std(m['coupled']):.4f}$ \\\\")
     lines += [r"\midrule",
-              rf"\multicolumn{{4}}{{@{{}}l@{{}}}}{{\footnotesize Lattice Relative $L_2$ Error ($N=40$ steps): ZOH $= 0.0000$ ({z_evals} evals) vs.\ RK4 ($N_\mathrm{{sub}}=1$) $= {rk4[0][1]:.2f}$, RK4 ($N_\mathrm{{sub}}=200$) $= {rk4[-1][1]:.2e}$, RK45 ($10^{{-8}}$) $= {rk45[-1][1]:.2e}$ ({rk45[-1][0]} evals).}} \\",
+              rf"\multicolumn{{4}}{{@{{}}l@{{}}}}{{\footnotesize Lattice Relative $L_2$ Error ($N=40$ steps): ZOH $= 0.0000$ ({z_evals} evals) vs.\ RK4 ($N_\mathrm{{sub}}=1$) $= {rk4[0][1]:.2e}$, RK4 ($N_\mathrm{{sub}}=200$) $= {rk4[-1][1]:.2e}$, RK45 ($10^{{-8}}$) $= {rk45[-1][1]:.2e}$ ({rk45[-1][0]} evals).}} \\",
               r"\bottomrule", r"\end{tabular}%", r"}", r"\end{table}"]
     open("stage3_results_table.tex", "w").write("\n".join(lines) + "\n")
 
