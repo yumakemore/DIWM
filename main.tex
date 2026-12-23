@@ -290,7 +290,7 @@ recovering Definition~2 identically. This rigorously proves exact ZOH propagatio
 
 \begin{table}[h!]
 \centering
-\caption{Cross-Disciplinary Lexicon Mapping Primary Physics Terminology to Machine Learning Equivalents.}
+\caption{Cross-Disciplinary Lexicon Mapping Primary Physics Terminology to Machine Learning Equivalents (broader quantum-to-classical motivations such as off-diagonal decoherence and pointer-state einselection in Remark~1 are omitted from the direct operator map).}
 \label{tab:lexicon}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lll@{}}
@@ -306,7 +306,8 @@ External Integration & $\mathcal{I}_{\mathrm{ext}}$ (\texttt{DAWINLinear}) & Con
 Modal Squared-Modulus Intensity & $\rho_c(t) = |\Psi_c(t)|^2$ & Per-channel feature salience / channel activation magnitude \\
 Conditional Survival Weight & $\|\Psi(t)\|_2^2 = \sum_{c=1}^d \rho_c(t)$ & Total squared hidden-state norm (squared $L_2$ representation magnitude) \\
 Hermitian Generator & $\hat{H}_0$ ($\omega = -E \in \mathbb{R}^d$) & Norm-preserving unitary phase rotation / oscillatory dynamics \\
-Non-Hermitian Dissipation & $-i\hat{\Gamma}$ ($\gamma \in \mathbb{R}_{>0}^d$) & Exponential forgetting / contractive state-space decay \\
+Non-Hermitian Dissipation & $-i\hat{\Gamma}$ ($\gamma \in \mathbb{R}_{>0}^d$) & Continuous-time decay rate parameterization \\
+Dissipative Amplitude Contraction & $e^{-\gamma\Delta t_n} \odot A(t_{n-1})$ & Exponential forgetting / contractive state-space decay \\
 Exact ZOH Propagator & $e^{\mathbf{A}\Delta t_n},\, \mathbf{B}(\Delta t_n)$ & Closed-form continuous-time state transition and input coupling \\
 Initial-State Perturbations & $\delta\Psi(t_0)$ & Hidden-state divergence under identical input sequences \\
 \bottomrule
