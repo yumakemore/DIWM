@@ -114,11 +114,11 @@ where $\kappa_{jk}$ is a phase-coherence kernel governing constructive ($\Delta 
 
 All sub-waves belong to the same composite particle. Consequently, $\tilde{\psi}_j$ redistributes existence probability $|\tilde{\psi}_j|^2$ across spectral modes. Constructive interference amplifies phase-consistent trajectories, while destructive interference cancels incoherent perturbations without collapsing the wave packet.
 
-\begin{proposition}[Norm-Preserving Condition for Internal Interference]
-For any mode $c \in \{1, \dots, d\}$, let $K^{(c)} \in \mathbb{C}^{L \times L}$ have entries $K^{(c)}_{jk} = \kappa_{jk,c}(\Delta\phi_{jk,c})$. Modal energy $\sum_{j=1}^L |\tilde{\psi}_{j,c}|^2 = \sum_{k=1}^L |\psi_{k,c}|^2$ is preserved pointwise if and only if $(K^{(c)}(\psi))^\dagger K^{(c)}(\psi) = I_L$. When $K^{(c)}$ depends on input phase differences $\Delta\phi_{jk}$, pointwise unitarity guarantees norm preservation without implying that the overall mapping is a linear unitary operator; linearity holds when $K^{(c)}$ is input-independent. Without this constraint, \texttt{PadongInterference} acts as a phase-dependent mixing operator motivated by unitary superposition.
+\begin{proposition}[Sufficient Condition for Norm-Preserving Internal Interference]
+For any mode $c \in \{1, \dots, d\}$, let $K^{(c)}(\psi) \in \mathbb{C}^{L \times L}$ have entries $K^{(c)}_{jk}(\psi) = \kappa_{jk,c}(\Delta\phi_{jk,c})$. If $(K^{(c)}(\psi))^\dagger K^{(c)}(\psi) = I_L$ holds for every admissible input $\psi$, then the transformation $\tilde{\psi}_{\cdot,c} = K^{(c)}(\psi)\psi_{\cdot,c}$ preserves modal energy: $\sum_{j=1}^L |\tilde{\psi}_{j,c}|^2 = \sum_{k=1}^L |\psi_{k,c}|^2$. When $K^{(c)}$ is input-independent, $(K^{(c)})^\dagger K^{(c)} = I_L$ is both necessary and sufficient for norm preservation over all $\psi_{\cdot,c} \in \mathbb{C}^L$, and the mapping is a linear unitary operator. Without this constraint, \texttt{PadongInterference} acts as a phase-dependent mixing operator motivated by unitary superposition.
 \end{proposition}
 \begin{proof}
-Since $\|\tilde{\psi}_{\cdot,c}\|_2^2 = \psi_{\cdot,c}^\dagger (K^{(c)})^\dagger K^{(c)} \psi_{\cdot,c}$, norm preservation for all $\psi_{\cdot,c} \in \mathbb{C}^L$ is equivalent to $(K^{(c)})^\dagger K^{(c)} = I_L$.
+For any admissible $\psi$, $\|\tilde{\psi}_{\cdot,c}\|_2^2 = \psi_{\cdot,c}^\dagger (K^{(c)}(\psi))^\dagger K^{(c)}(\psi)\psi_{\cdot,c} = \psi_{\cdot,c}^\dagger \psi_{\cdot,c} = \|\psi_{\cdot,c}\|_2^2$ whenever $(K^{(c)}(\psi))^\dagger K^{(c)}(\psi) = I_L$, establishing sufficiency. When $K^{(c)}$ is independent of $\psi$, requiring $\psi_{\cdot,c}^\dagger (K^{(c)})^\dagger K^{(c)} \psi_{\cdot,c} = \psi_{\cdot,c}^\dagger \psi_{\cdot,c}$ for all $\psi_{\cdot,c} \in \mathbb{C}^L$ implies $(K^{(c)})^\dagger K^{(c)} = I_L$ by the polarization identity, establishing necessity and linear unitarity.
 \end{proof}
 
 \subsection{External Wave Integration Into the Forming Particle (\texttt{DAWINLinear})}
@@ -129,7 +129,7 @@ Across continuous elapsed time $\Delta t_n > 0$, \texttt{DAWINLinear} integrates
 \begin{equation}
 \Psi(t_n) = \exp\big((-\gamma + i\omega)\Delta t_n\big) \odot \Psi(t_{n-1}) + \mathbf{B}(\Delta t_n)\psi_n,
 \end{equation}
-where $\gamma \in \mathbb{R}_{>0}^d$ parameterizes the dissipative spectrum of $\hat{\Gamma}$, $\omega = -E \in \mathbb{R}^d$ parameterizes the signed oscillation frequencies of $\hat{H}_0$ (so $e^{-i(E_c - i\gamma_c)\Delta t_n} = e^{(-\gamma_c + i\omega_c)\Delta t_n}$), and $\mathbf{B}(\Delta t_n)$ couples the external wave packet into the coalescing pointer state.
+where $\gamma \in \mathbb{R}_{>0}^d$ parameterizes the dissipative spectrum of $\hat{\Gamma}$, $\omega = -E \in \mathbb{R}^d$ parameterizes the signed oscillation frequencies of $\hat{H}_0$ (so $e^{-i(E_c - i\gamma_c)\Delta t_n} = e^{(-\gamma_c + i\omega_c)\Delta t_n}$), and $\mathbf{B}(\Delta t_n)$ couples the external wave packet into the evolving integrated state.
 \end{definition}
 
 \begin{theorem}[Uniform Spectral Boundedness and Perturbation Contraction]
@@ -144,14 +144,14 @@ Since $\max_c |e^{(-\gamma_c + i\omega_c)\Delta t_n}| \le q < 1$, applying the t
 \end{proof}
 
 \begin{proposition}[Continuous-Time Consistency]
-Assume that the external forcing $\psi(s)$ is Riemann-integrable on $[t_0, t]$ with $\|\psi(s)\|_\infty \le M$ and that $\mathbf{B}(\Delta t_k) = \int_0^{\Delta t_k} e^{(-\gamma+i\omega)s}\mathbf{B}_0\,ds$. As the maximum observation interval $\max_k \Delta t_k \to 0^+$, the discrete recurrence of Definition~2 converges to the continuous-time Duhamel integral
+Fix a finite interval $[t_0, t]$ partitioned by $t_0 < t_1 < \dots < t_N = t$ with $\Delta t_k = t_k - t_{k-1}$. Assume that the external forcing $\psi(s)$ is Riemann-integrable on $[t_0, t]$ with $\|\psi(s)\|_\infty \le M$, that discrete inputs are sampled consistently as $\psi_k = \psi(t_{k-1})$, and that $\mathbf{B}(\Delta t_k) = \int_0^{\Delta t_k} e^{(-\gamma+i\omega)s}\mathbf{B}_0\,ds$. As $\max_{1 \le k \le N} \Delta t_k \to 0^+$, the discrete recurrence of Definition~2 converges to the continuous-time Duhamel integral
 \begin{equation*}
 \Psi(t) = e^{(-\gamma+i\omega)(t-t_0)}\Psi(t_0) + \int_{t_0}^t e^{(-\gamma+i\omega)(t-s)}\mathbf{B}_0\psi(s)\,ds,
 \end{equation*}
 which satisfies $\|\Psi(t)\|_\infty \le \|\Psi(t_0)\|_\infty + \|\mathbf{B}_0\|_\infty M / \gamma_{\min}$.
 \end{proposition}
 \begin{proof}
-Expanding Definition~2 with $\mathbf{B}(\Delta t_k) = \int_0^{\Delta t_k} e^{(-\gamma+i\omega)s}\mathbf{B}_0\,ds$ expresses $\Psi(t_n)$ as a Riemann sum over partitions $\{t_k\}$. Taking $\max_k \Delta t_k \to 0^+$ yields the Duhamel integral, and bounding $\int_{t_0}^t e^{-\gamma_{\min}(t-s)}\,ds \le \gamma_{\min}^{-1}$ gives the uniform continuous-time bound.
+Expanding Definition~2 over the partition $\{t_k\}_{k=0}^N$ with $\psi_k = \psi(t_{k-1})$ and $\mathbf{B}(\Delta t_k) = \int_0^{\Delta t_k} e^{(-\gamma+i\omega)s}\mathbf{B}_0\,ds$ expresses $\Psi(t_N) = \Psi(t)$ as a Riemann sum of the piecewise-constant drive on $[t_0, t]$. Taking $\max_{1 \le k \le N} \Delta t_k \to 0^+$ yields the Duhamel integral, and bounding $\int_{t_0}^t e^{-\gamma_{\min}(t-s)}\,ds \le \gamma_{\min}^{-1}$ gives the uniform continuous-time bound.
 \end{proof}
 
 \section{Cross-Disciplinary Diagnostic Benchmarks}
@@ -168,7 +168,7 @@ Extensive diagnostic experiments were conducted to validate Dual-Interaction Wav
 
 \begin{enumerate}
     \item \textbf{Open Quantum \& Non-Hermitian Lattice Simulation (Physics Benchmark):} We test state propagation across irregular observation intervals $\Delta t_n \in [0.005, 2.5]$. Coarse fixed-step RK4 integration exceeds its numerical stability region and diverges catastrophically (mean relative error $= 18397.3770$; Figure~\ref{fig:diagnostics}a). In contrast, \texttt{DAWINLinear} executes the exact analytical Zero-Order Hold propagator of the driven conditional non-Hermitian wave equation (Appendix~\ref{app:lindblad}). It achieves $0.0000$ relative state error without sub-stepping.
-    \item \textbf{Internal Interference Isolation (Spectral Phase Benchmark):} Here, target observables depend on constructive and destructive phase differences across split internal sub-waves. Removing \texttt{PadongInterference} (``External Integration Only'') causes optimization to plateau at an MSE of $0.3083 \pm 0.0552$. This error is more than $60\times$ higher than the full dual-interaction model ($0.0051 \pm 0.0025$; Figure~\ref{fig:diagnostics}b). Unitary internal superposition is thus essential for intra-packet probability modulation.
+    \item \textbf{Internal Interference Isolation (Spectral Phase Benchmark):} Here, target observables depend on constructive and destructive phase differences across split internal sub-waves. Removing \texttt{PadongInterference} (``External Integration Only'') causes optimization to plateau at an MSE of $0.3083 \pm 0.0552$. This error is more than $60\times$ higher than the full dual-interaction model ($0.0051 \pm 0.0025$; Figure~\ref{fig:diagnostics}b). Phase-dependent internal interference is essential in this benchmark for intra-packet probability modulation.
     \item \textbf{External Integration Isolation (Asynchronous Trajectory Benchmark):} We evaluate asynchronous trajectories with inter-arrival intervals $\Delta t_n$ spanning four orders of magnitude ($10^{-3}$ to $5.0$). Removing \texttt{DAWINLinear} (``Internal Interference Only'') stalls at an MSE of $0.0430 \pm 0.0026$---more than $140\times$ higher than the full dual-interaction model ($0.0003 \pm 0.0001$; Figure~\ref{fig:diagnostics}c). Experimental evidence shows that only the coupled dual-interaction architecture resolves both regimes simultaneously.
 \end{enumerate}
 
@@ -198,7 +198,7 @@ Quantum-Inspired NNs~\cite{biamonte2017qml} & Unitary circuit / tensor net & Pro
     \item \textbf{Transformers and Attention Mechanisms:} Self-attention~\cite{vaswani2017} computes pairwise real-valued inner products across discrete tokens. It treats an input sequence as an unordered set augmented by external positional embeddings. While expressive for discrete relational routing, standard attention lacks complex phase interference and native continuous-time pointer-state coalescence. \texttt{PadongInterference}~\cite{yu2026padong} generalizes relational mixing into phase-coherent internal wave superposition, while \texttt{DAWINLinear} handles sequential dissipative localization.
     \item \textbf{Neural Ordinary Differential Equations:} Neural ODEs~\cite{chen2018neuralode} evolve continuous-time trajectories using parameterized vector fields and numerical solvers (such as RK4 or Dormand--Prince). However, numerical ODE solvers suffer from step-size stiffness and stability violations when observation intervals $\Delta t_n$ span multiple orders of magnitude (Figure~\ref{fig:diagnostics}a). They also lack an explicit internal interference operator across constituent sub-waves.
     \item \textbf{Structured State-Space Models (S4 and Mamba):} Modern SSMs~\cite{gu2022s4,gu2023mamba} discretize continuous dynamics via Zero-Order Hold to achieve strong long-range efficiency. Yet SSMs rely primarily on real-valued or purely diagonal state decay to compress history into a Markovian state. They omit explicit internal phase-interference superposition among sub-waves. Our framework bridges this gap by pairing complex-valued non-Hermitian integration (\texttt{DAWINLinear}~\cite{yu2026dawin}) with unitary internal interference (\texttt{PadongInterference}).
-    \item \textbf{Quantum-Inspired Neural Networks:} Prior quantum machine learning and tensor models~\cite{biamonte2017qml} restrict state evolution to strictly unitary gates ($\hat{U} = e^{-i\hat{H}_0 t}$) followed by projective measurement. Purely unitary networks struggle with dissipative memory decay and irregular continuous-time arrivals. By grounding state accumulation in open quantum system dynamics ($\hat{H}_{\mathrm{eff}} = \hat{H}_0 - i\hat{\Gamma}$), our framework achieves natural matter-forming localization without sacrificing internal phase coherence.
+    \item \textbf{Quantum-Inspired Neural Networks:} Prior quantum machine learning and tensor models~\cite{biamonte2017qml} restrict state evolution to strictly unitary gates ($\hat{U} = e^{-i\hat{H}_0 t}$) followed by projective measurement. Purely unitary networks struggle with dissipative memory decay and irregular continuous-time arrivals. By grounding state accumulation in open quantum system dynamics ($\hat{H}_{\mathrm{eff}} = \hat{H}_0 - i\hat{\Gamma}$), our framework achieves dissipative state integration without sacrificing internal phase coherence.
 \end{itemize}
 
 \section{Conclusion}
