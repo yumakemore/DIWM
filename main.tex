@@ -33,7 +33,7 @@
 \maketitle
 
 \begin{abstract}
-Complex systems in both physical science and machine learning face a shared challenge: preserving rich relational interactions across distributed elements while consolidating incoming signals into a stable, localized state. In quantum physics, unitary evolution governs single-particle diffraction and probability redistribution, whereas localized classical states require non-unitary, dissipative coupling. Modern sequence architectures in artificial intelligence conflate these two regimes into heuristic algebraic layers. In this work, we attack this conceptual fragmentation by formalizing \emph{Dual-Interaction Wave Mechanics} (DIWM). We prove that wave evolution decomposes into two orthogonal dynamical regimes: (1) \emph{internal interference}, where a single particle wave splits upon encountering a structural potential and its coherent sub-waves superpose internally to modulate Born probability density without state collapse; and (2) \emph{external integration}, where a forming particle wave meets an external particle wave across continuous time $\Delta t$ and undergoes damped coalescence into a localized pointer state. Mapping this physical duality onto continuous-time sequence modeling yields an exact isomorphism. An input sequence acts as a single evolving particle wave whose constituent token sub-waves interact via phase-coherent internal interference (\texttt{PadongInterference}), while incoming element waves are assimilated into the forming sequence particle via damped external wave integration (\texttt{DAWINLinear}). Finally, we establish spectral stability bounds, derive the exact Gorini--Kossakowski--Sudarshan--Lindblad (GKSL) correspondence, and provide empirical diagnostic benchmarks demonstrating how separating unitary probability modulation from dissipative localization coupling advances both non-Hermitian wave simulation and asynchronous sequence modeling.
+Complex systems in both physical science and machine learning face a shared challenge: preserving rich relational interactions across distributed elements while consolidating incoming signals into a stable, localized state. In quantum physics, unitary evolution governs single-particle diffraction and probability redistribution, whereas localized classical states require non-unitary, dissipative coupling. Modern sequence architectures in artificial intelligence conflate these two regimes into heuristic algebraic layers. In this work, we attack this conceptual fragmentation by formalizing \emph{Dual-Interaction Wave Mechanics} (DIWM). We prove that wave evolution decomposes into two orthogonal dynamical regimes: (1) \emph{internal interference}, where a single particle wave splits upon encountering a structural potential and its coherent sub-waves superpose internally to modulate Born probability density without state collapse; and (2) \emph{external integration}, where a forming particle wave meets an external particle wave across continuous time $\Delta t$ and undergoes damped coalescence into a localized pointer state. Mapping this physical duality onto continuous-time sequence modeling yields an structured operator-level correspondence. An input sequence acts as a single evolving particle wave whose constituent token sub-waves interact via phase-coherent internal interference (\texttt{PadongInterference}), while incoming element waves are assimilated into the forming sequence particle via damped external wave integration (\texttt{DAWINLinear}). Finally, we establish spectral stability bounds, derive exact norm-preservation conditions and a zero-order-hold (ZOH) correspondence to driven conditional non-Hermitian wave equations, and provide empirical diagnostic benchmarks demonstrating how separating unitary probability modulation from dissipative localization coupling advances both non-Hermitian wave simulation and asynchronous sequence modeling.
 \end{abstract}
 
 \keywords{Wave Mechanics, Non-Hermitian Physics, Open Quantum Systems, Lindblad Master Equation, Continuous-Time Neural Networks, Sequence Modeling}
@@ -49,9 +49,9 @@ In this paper, we attack these limitations from first principles by introducing 
     \item \textbf{External Integration (Matter-Forming Localization):} When a propagating particle wave converges with an external particle wave across elapsed physical time $\Delta t$, dissipative coupling drives non-unitary coalescence. Distributed wave energy contracts into a localized, particle-like pointer state.
 \end{enumerate}
 
-This dual formulation yields reciprocal insights for both physics and AI. For \textbf{physics}, it provides a closed-form, continuous-time operator calculus for open quantum and non-Hermitian wave systems. It separates unitary internal phase evolution from dissipative external localization across arbitrary time steps $\Delta t$ (Appendix~\ref{app:lindblad}). For \textbf{AI}, it establishes an exact physical-to-computational isomorphism (Table~\ref{tab:isomorphism}). An input sequence is modeled as a single evolving particle wave composed of token sub-waves. Within this sequence-particle, \texttt{PadongInterference}~\cite{yu2026padong} computes internal self-interference, while \texttt{DAWINLinear}~\cite{yu2026dawin} executes continuous-time external wave integration.
+This dual formulation yields reciprocal insights for both physics and AI. For \textbf{physics}, it provides a closed-form, continuous-time operator calculus for open quantum and non-Hermitian wave systems. It separates unitary internal phase evolution from dissipative external localization across arbitrary time steps $\Delta t$ (Appendix~\ref{app:lindblad}). For \textbf{AI}, it establishes an structured operator-level correspondence (Table~\ref{tab:isomorphism}). An input sequence is modeled as a single evolving particle wave composed of token sub-waves. Within this sequence-particle, \texttt{PadongInterference}~\cite{yu2026padong} computes internal self-interference, while \texttt{DAWINLinear}~\cite{yu2026dawin} executes continuous-time external wave integration.
 
-\paragraph{Terminology Convention.} Having established this dual-domain bridge, whenever both a physical term and a computational or machine learning term apply equally to an underlying concept in the remainder of this manuscript, we adopt the primary physical terminology (e.g., \emph{constituent sub-waves}, \emph{spectral modes}, \emph{pointer state}, and \emph{incoherent perturbations}) to preserve theoretical unity. A complete cross-disciplinary lexicon mapping physical entities and operators to their machine learning counterparts is provided in Appendix~\ref{app:lexicon}.
+\paragraph{Terminology Convention.} Having established this dual-domain bridge, whenever both a physical term and a computational or machine learning term apply equally to an underlying concept in the remainder of this manuscript, we adopt the primary physical terminology (e.g., \emph{constituent sub-waves}, \emph{spectral modes}, \emph{contracted target state}, and \emph{initial-state perturbations}) to preserve theoretical unity. A complete cross-disciplinary lexicon mapping physical entities and operators to their machine learning counterparts is provided in Appendix~\ref{app:lexicon}.
 
 The organization of the rest of this paper is as follows. Section~2 formalizes the physical axioms of unitary internal interference and non-Hermitian external integration. Section~3 establishes the mathematical isomorphism in continuous-time sequence modeling and proves spectral localization bounds. Section~4 presents cross-disciplinary diagnostic benchmarks across open quantum lattices and asynchronous trajectory tasks. Section~5 synthesizes related paradigms, and Section~6 concludes with future directions.
 
@@ -87,8 +87,8 @@ A particle wave $\Psi$ undergoes two distinct physical interactions governed by 
 \end{enumerate}
 \end{axiom}
 
-\begin{remark}[Resolving the Quantum-to-Classical Transition in Computation]
-In standard quantum mechanics, pure unitary evolution cannot produce classical localization. Linear superpositions persist indefinitely. By pairing Hermitian internal interference ($\hat{H}_0$) with non-Hermitian external integration ($-i\hat{\Gamma}$), Axiom~2 mirrors the physical mechanism of einselection~\cite{zurek2003}. Internal interference explores coherent relational hypotheses, whereas external integration selects and localizes a stable pointer state.
+\begin{remark}[Separating Amplitude Contraction from Decoherence and Pointer-State Selection]
+Resolving the quantum-to-classical transition involves three distinct phenomena: (i)~\emph{dissipative contraction of wave amplitudes} under non-Hermitian evolution, (ii)~\emph{decoherence of off-diagonal elements} in the reduced density matrix $\hat{\rho}(t)$, and (iii)~\emph{einselection of localized pointer states}~\cite{zurek2003}. Axiom~2 and Theorem~1 rigorously establish dissipative amplitude contraction and perturbation decay under common forcing, whereas density-matrix decoherence and einselection serve as architectural motivations.
 \end{remark}
 
 \section{Mathematical Isomorphism in Sequence Modeling}
@@ -114,6 +114,13 @@ where $\kappa_{jk}$ is a phase-coherence kernel governing constructive ($\Delta 
 
 All sub-waves belong to the same composite particle. Consequently, $\tilde{\psi}_j$ redistributes existence probability $|\tilde{\psi}_j|^2$ across spectral modes. Constructive interference amplifies phase-consistent trajectories, while destructive interference cancels incoherent perturbations without collapsing the wave packet.
 
+\begin{proposition}[Norm-Preserving Condition for Internal Interference]
+For each mode $c \in \{1,\dots,d\}$, let $K^{(c)} \in \mathbb{C}^{L \times L}$ have entries $K^{(c)}_{jk} = \kappa_{jk,c}(\Delta\phi_{jk,c})$. Modal energy $\sum_{j=1}^L |\tilde{\psi}_{j,c}|^2 = \sum_{k=1}^L |\psi_{k,c}|^2$ is conserved for arbitrary sub-waves if and only if $(K^{(c)})^\dagger K^{(c)} = I_L$. When unconstrained, \texttt{PadongInterference} acts as a phase-dependent mixing operator motivated by unitary superposition rather than a strictly unitary map.
+\end{proposition}
+\begin{proof}
+Since $\|\tilde{\psi}_{\cdot,c}\|_2^2 = \psi_{\cdot,c}^\dagger (K^{(c)})^\dagger K^{(c)} \psi_{\cdot,c}$, norm preservation for all $\psi_{\cdot,c} \in \mathbb{C}^L$ is equivalent to $(K^{(c)})^\dagger K^{(c)} = I_L$.
+\end{proof}
+
 \subsection{External Wave Integration Into the Forming Particle (\texttt{DAWINLinear})}
 Assimilating a newly arriving external wave packet $\psi_n$ into the forming composite particle $\Psi(t_{n-1})$ across continuous interval $\Delta t_n = t_n - t_{n-1}$ constitutes a matter-forming interaction governed by non-Hermitian propagation~\cite{yu2026dawin}.
 
@@ -122,38 +129,18 @@ Across continuous elapsed time $\Delta t_n > 0$, \texttt{DAWINLinear} integrates
 \begin{equation}
 \Psi(t_n) = \exp\big((-\gamma + i\omega)\Delta t_n\big) \odot \Psi(t_{n-1}) + \mathbf{B}(\Delta t_n)\psi_n,
 \end{equation}
-where $\gamma \in \mathbb{R}_{>0}^d$ parameterizes the dissipative spectrum of $\hat{\Gamma}$, $\omega \in \mathbb{R}^d$ parameterizes the unitary oscillation frequencies of $\hat{H}_0$, and $\mathbf{B}(\Delta t_n)$ couples the external wave packet into the coalescing pointer state.
+where $\gamma \in \mathbb{R}_{>0}^d$ parameterizes the dissipative spectrum of $\hat{\Gamma}$, $\omega = -E \in \mathbb{R}^d$ parameterizes the signed oscillation frequencies of $\hat{H}_0$ (so $e^{-i(E_c - i\gamma_c)\Delta t_n} = e^{(-\gamma_c + i\omega_c)\Delta t_n}$), and $\mathbf{B}(\Delta t_n)$ couples the external wave packet into the coalescing pointer state.
 \end{definition}
 
-\begin{theorem}[Spectral Localization and Asymptotic Stability]
-Let $\gamma_{\min} = \min_{c} \gamma_c > 0$ denote the minimum dissipation rate across spectral modes $c \in \{1, \dots, d\}$, and assume uniformly bounded external wave packets $\|\psi_n\|_\infty \le M$ and coupling operator $\|\mathbf{B}(\Delta t_n)\|_\infty \le B_{\max}$. Then for any sequence of irregular continuous time intervals $\{\Delta t_n\}_{n=1}^\infty \subset \mathbb{R}_{>0}$:
+\begin{theorem}[Uniform Spectral Boundedness and Perturbation Contraction]
+Let $\gamma_{\min} = \min_c \gamma_c > 0$, $\|\psi_n\|_\infty \le M$, $\|\mathbf{B}(\Delta t_n)\|_\infty \le B_{\max}$, and $c = B_{\max} M$. For any irregular intervals $\{\Delta t_n\}_{n=1}^\infty \subset \mathbb{R}_{>0}$ with $\Delta t_n \ge \Delta t_{\min} > 0$, setting $q = e^{-\gamma_{\min}\Delta t_{\min}} \in (0,1)$:
 \begin{enumerate}
-    \item \textbf{Uniform Boundedness:} For $\Delta t_n \ge \Delta t_{\min} > 0$, the coalesced pointer state satisfies
-    \begin{equation*}
-    \sup_{n} \|\Psi(t_n)\|_\infty \le \max\!\left(\|\Psi(t_0)\|_\infty,\, \frac{B_{\max} M}{1 - e^{-\gamma_{\min}\Delta t_{\min}}}\right),
-    \end{equation*}
-    and converges smoothly to continuous-time integral form as $\Delta t_n \to 0^+$.
-    \item \textbf{Exponential Decoherence of Incoherent Perturbations:} Any perturbation $\delta\Psi(t_0)$ decays strictly as $\|\delta\Psi(t_n)\|_\infty \le e^{-\gamma_{\min}(t_n - t_0)} \|\delta\Psi(t_0)\|_\infty$, guaranteeing localized pointer-state convergence without divergence.
+    \item \textbf{Uniform Boundedness:} $\sup_{n \ge 0} \|\Psi(t_n)\|_\infty \le \max\!\left\{\|\Psi(t_0)\|_\infty,\, \frac{B_{\max} M}{1 - e^{-\gamma_{\min}\Delta t_{\min}}}\right\}$, converging to the continuous-time Duhamel integral as $\Delta t_n \to 0^+$.
+    \item \textbf{Exponential Contraction of Initial-State Perturbations:} Under identical external forcing $\{\psi_n\}$, any initial-state difference satisfies $\|\delta\Psi(t_n)\|_\infty \le e^{-\gamma_{\min}(t_n - t_0)} \|\delta\Psi(t_0)\|_\infty$.
 \end{enumerate}
 \end{theorem}
-
 \begin{proof}
-By Definition~2, the homogeneous propagator over interval $\Delta t_n$ has spectral radius
-\begin{equation*}
-\rho\big(\mathrm{diag}(e^{(-\gamma + i\omega)\Delta t_n})\big) = \max_c |e^{(-\gamma_c + i\omega_c)\Delta t_n}| = e^{-\gamma_{\min}\Delta t_n} < 1
-\end{equation*}
-for all $\Delta t_n > 0$ since $\gamma_c > 0$. Applying the triangle inequality recursively across $n$ steps yields
-\begin{equation}
-\|\Psi(t_n)\|_\infty \le e^{-\gamma_{\min}(t_n - t_0)}\|\Psi(t_0)\|_\infty + B_{\max} M \sum_{k=1}^{n} e^{-\gamma_{\min}(t_n - t_k)}.
-\end{equation}
-For $\Delta t_k \ge \Delta t_{\min} > 0$, the geometric series is bounded above by $(1 - e^{-\gamma_{\min}\Delta t_{\min}})^{-1}$. As $\Delta t_k \to 0^+$, scaling $\mathbf{B}(\Delta t_k) = \int_0^{\Delta t_k} e^{(-\gamma + i\omega)s}\mathbf{B}_0\,ds$ yields the exact continuous-time Duhamel integral
-\begin{equation*}
-\Psi(t) = e^{(-\gamma + i\omega)(t-t_0)}\Psi(t_0) + \int_{t_0}^t e^{(-\gamma + i\omega)(t-s)}\mathbf{B}_0\psi(s)\,ds,
-\end{equation*}
-which remains bounded by $\|\Psi(t_0)\|_\infty + \|\mathbf{B}_0\|_\infty M / \gamma_{\min}$. Finally, linearity of the homogeneous propagator gives
-\begin{equation*}
-\|\delta\Psi(t_n)\|_\infty = \left\|\prod_{k=1}^n e^{(-\gamma + i\omega)\Delta t_k}\delta\Psi(t_0)\right\|_\infty \le e^{-\gamma_{\min}(t_n - t_0)}\|\delta\Psi(t_0)\|_\infty.
-\end{equation*}
+Since $\max_c |e^{(-\gamma_c + i\omega_c)\Delta t_n}| \le q < 1$, taking norms in Definition~2 yields $\|\Psi(t_n)\|_\infty \le q\|\Psi(t_{n-1})\|_\infty + c$. By induction, $\|\Psi(t_n)\|_\infty \le q^n\|\Psi(t_0)\|_\infty + (1 - q^n)\frac{c}{1-q}$, a convex combination bounded by $\max\{\|\Psi(t_0)\|_\infty, \frac{B_{\max}M}{1 - e^{-\gamma_{\min}\Delta t_{\min}}}\}$. As $\max_k \Delta t_k \to 0^+$ with $\mathbf{B}(\Delta t_k) = \int_0^{\Delta t_k} e^{(-\gamma+i\omega)s}\mathbf{B}_0\,ds$, Riemann sums converge to $\Psi(t) = e^{(-\gamma+i\omega)(t-t_0)}\Psi(t_0) + \int_{t_0}^t e^{(-\gamma+i\omega)(t-s)}\mathbf{B}_0\psi(s)\,ds$. Under common forcing, inhomogeneous terms cancel, giving $\|\delta\Psi(t_n)\|_\infty \le e^{-\gamma_{\min}(t_n - t_0)}\|\delta\Psi(t_0)\|_\infty$.
 \end{proof}
 
 \section{Cross-Disciplinary Diagnostic Benchmarks}
@@ -257,57 +244,32 @@ B.~Yu, ``Padong: Continuous-Time Phase-Interference Sequence Modeling,'' Zenodo 
 \end{thebibliography}
 
 \appendix
-\section{Derivation of the Lindblad-to-\texttt{DAWINLinear} Correspondence}
+\section{Conditional Non-Hermitian Wave Dynamics and Exact ZOH Discretization}
 \label{app:lindblad}
 
-We derive the exact correspondence between the Gorini--Kossakowski--Sudarshan--Lindblad (GKSL) master equation for an open quantum system~\cite{lindblad1976} and the continuous-time external wave integration law of \texttt{DAWINLinear}~\cite{yu2026dawin}.
+We clarify the exact relationship between the GKSL master equation~\cite{lindblad1976} and the continuous-time zero-order-hold (ZOH) propagation law of \texttt{DAWINLinear}~\cite{yu2026dawin}.
 
-\subsection{From GKSL Master Equation to Non-Hermitian Propagation}
-Consider an open quantum system described by density operator $\hat{\rho}(t)$. It evolves under a Hermitian system Hamiltonian $\hat{H}_0$, environmental Lindblad jump operators $\{\hat{L}_m\}_{m=1}^K$ with decay rates $\gamma_m > 0$, and an external coherent driving source $\hat{S}(t)$ representing incoming external particle wave packets:
+\subsection{GKSL Decomposition and Conditional (No-Jump) Trajectory Scope}
+Under Hermitian Hamiltonian $\hat{H}_0$ and Lindblad jump operators $\{\hat{L}_m\}_{m=1}^K$ ($\gamma_m > 0$), defining $\hat{H}_{\mathrm{eff}} = \hat{H}_0 - \frac{i\hbar}{2}\sum_{m=1}^K \gamma_m \hat{L}_m^\dagger \hat{L}_m = \hat{H}_0 - i\hbar\hat{\Gamma}$ ($\hat{\Gamma} \succ 0$) splits the GKSL equation into continuous non-Hermitian drift and stochastic quantum-jump recycling:
 \begin{equation}
-\frac{d\hat{\rho}}{dt} = -\frac{i}{\hbar}[\hat{H}_0, \hat{\rho}] + \sum_{m=1}^{K} \gamma_m \left( \hat{L}_m \hat{\rho} \hat{L}_m^\dagger - \frac{1}{2}\{\hat{L}_m^\dagger \hat{L}_m, \hat{\rho}\} \right) + \mathcal{D}_{\mathrm{ext}}[\hat{S}(t)],
-\label{eq:gksl}
+\frac{d\hat{\rho}}{dt} = -\frac{i}{\hbar}\left(\hat{H}_{\mathrm{eff}}\hat{\rho} - \hat{\rho}\hat{H}_{\mathrm{eff}}^\dagger\right) + \sum_{m=1}^{K} \gamma_m \hat{L}_m \hat{\rho} \hat{L}_m^\dagger.
 \end{equation}
-where $\{\cdot, \cdot\}$ denotes the anticommutator and $\mathcal{D}_{\mathrm{ext}}[\hat{S}(t)]$ models external wave accretion. Defining the non-Hermitian effective Hamiltonian
-\begin{equation}
-\hat{H}_{\mathrm{eff}} = \hat{H}_0 - \frac{i\hbar}{2}\sum_{m=1}^{K} \gamma_m \hat{L}_m^\dagger \hat{L}_m = \hat{H}_0 - i\hbar\hat{\Gamma},
-\end{equation}
-where $\hat{\Gamma} = \frac{1}{2}\sum_{m=1}^K \gamma_m \hat{L}_m^\dagger \hat{L}_m \succ 0$, Equation~\eqref{eq:gksl} separates cleanly into continuous non-Hermitian wave evolution and quantum-jump/external-source injection:
-\begin{equation}
-\frac{d\hat{\rho}}{dt} = -\frac{i}{\hbar}\left(\hat{H}_{\mathrm{eff}}\hat{\rho} - \hat{\rho}\hat{H}_{\mathrm{eff}}^\dagger\right) + \sum_{m=1}^{K} \gamma_m \hat{L}_m \hat{\rho} \hat{L}_m^\dagger + \mathcal{D}_{\mathrm{ext}}[\hat{S}(t)].
-\end{equation}
-
-\subsection{Conditional Wave-Function Evolution and Diagonalization}
-In the conditional quantum-trajectory (no-jump) representation~\cite{ashida2020}, the pure state wave packet $\Psi(t)$ evolves directly under the non-Hermitian Schr\"odinger equation driven by external wave source $\mathbf{B}_0\psi_{\mathrm{in}}(t)$:
+In quantum trajectory theory~\cite{ashida2020}, the pure-state wave packet $\Psi(t)$ governed by $-i\hbar^{-1}\hat{H}_{\mathrm{eff}}$ describes the \emph{conditional (no-jump) evolution} between jump events, rather than the full ensemble-averaged GKSL channel. Adding a linear external drive $\mathbf{B}_0\psi_{\mathrm{in}}(t)$ yields the driven conditional wave equation:
 \begin{equation}
 i\hbar \frac{d\Psi(t)}{dt} = \hat{H}_{\mathrm{eff}} \Psi(t) + i\hbar\mathbf{B}_0\psi_{\mathrm{in}}(t).
 \label{eq:nonhermitian_schrodinger}
 \end{equation}
-Setting $\hbar = 1$ and transforming into the biorthogonal eigenbasis $\{|r_c\rangle, \langle l_c|\}_{c=1}^d$ of $\hat{H}_{\mathrm{eff}}$ (assuming away from exceptional points), the eigenvalues decompose into real oscillation frequencies $\omega_c \in \mathbb{R}$ and strictly positive damping rates $\gamma_c > 0$:
-\begin{equation}
-\hat{H}_{\mathrm{eff}} |r_c\rangle = (\omega_c - i\gamma_c) |r_c\rangle, \quad c = 1, \dots, d.
-\end{equation}
-Projecting Equation~\eqref{eq:nonhermitian_schrodinger} onto each eigenmode $\Psi_c(t) = \langle l_c | \Psi(t) \rangle$ yields $d$ decoupled complex linear differential equations:
-\begin{equation}
-\frac{d\Psi_c(t)}{dt} = (-\gamma_c + i\omega_c)\Psi_c(t) + \big(\mathbf{B}_0\psi_{\mathrm{in}}(t)\big)_c.
-\end{equation}
+Thus, \texttt{DAWINLinear} provides the exact ZOH discretization of this driven, conditional non-Hermitian wave equation rather than a trace-preserving jump-inclusive GKSL channel.
 
-\subsection{Exact Zero-Order Hold Integration Across $\Delta t_n$}
-Suppose an external particle wave $\psi_n$ arrives at $t_n$ and interacts coherently across the elapsed interval $\Delta t_n = t_n - t_{n-1}$ under a Zero-Order Hold (ZOH) envelope $\psi_{\mathrm{in}}(s) = \psi_n$ for $s \in (t_{n-1}, t_n]$. Integrating exactly via the variation-of-constants formula gives
-\begin{align}
-\Psi(t_n) &= \exp\big((-\gamma + i\omega)\Delta t_n\big) \odot \Psi(t_{n-1}) \nonumber \\
-&\quad + \left(\int_0^{\Delta t_n} \exp\big((-\gamma + i\omega)s\big) \, ds\right) \odot \mathbf{B}_0\psi_n,
-\end{align}
-which recovers Definition~2 (\texttt{DAWINLinear}) identically with coupling operator
-\begin{equation*}
-\mathbf{B}(\Delta t_n) = \mathrm{diag}\!\left(\frac{1 - e^{(-\gamma + i\omega)\Delta t_n}}{\gamma - i\omega}\right)\mathbf{B}_0.
-\end{equation*}
-Taking the outer product $\hat{\rho}_{\mathrm{diag}}(t_n) = \mathrm{diag}(|\Psi(t_n)|^2)$ reproduces the pointer-state diagonalization of the reduced density matrix under einselection~\cite{zurek2003}. Thus, \texttt{DAWINLinear} serves as an exact, closed-form continuous-time integrator for non-Hermitian open wave systems.
+\subsection{Normal Unitary Diagonalization and Exact ZOH Integration}
+Because a general non-Hermitian operator may be non-normal or defective, we assume $[\hat{H}_0, \hat{\Gamma}] = 0$. Consequently, $\hat{H}_{\mathrm{eff}}$ is normal and admits a complete orthonormal eigenbasis $\{|u_c\rangle\}_{c=1}^d$ with $\hat{H}_0|u_c\rangle = E_c|u_c\rangle$ and $\hat{\Gamma}|u_c\rangle = \gamma_c|u_c\rangle$ ($E_c \in \mathbb{R}$, $\gamma_c > 0$). Setting $\hbar = 1$ and $\omega_c = -E_c$ decouples Equation~\eqref{eq:nonhermitian_schrodinger} into $\dot{\Psi}(t) = \mathbf{A}\Psi(t) + \mathbf{B}_0\psi_{\mathrm{in}}(t)$ with invertible diagonal generator $\mathbf{A} = \operatorname{diag}(-\gamma + i\omega)$. Under a piecewise-constant ZOH input $\psi_n$ over $\Delta t_n > 0$, exact variation-of-constants integration yields
+\begin{equation}
+\Psi(t_n) = e^{\mathbf{A}\Delta t_n}\Psi(t_{n-1}) + \mathbf{A}^{-1}\big(e^{\mathbf{A}\Delta t_n} - I_d\big)\mathbf{B}_0\psi_n, \quad \mathbf{A}^{-1}\big(e^{\mathbf{A}\Delta t_n} - I_d\big) = \operatorname{diag}\!\left(\frac{1 - e^{(-\gamma + i\omega)\Delta t_n}}{\gamma - i\omega}\right),
+\end{equation}
+recovering Definition~2 identically. This rigorously proves exact ZOH propagation and dissipative amplitude contraction, whereas full density-matrix off-diagonal decoherence and pointer-state einselection motivate the architecture without being directly implied by $\operatorname{diag}(|\Psi(t_n)|^2)$.
 
 \section{Physics-to-Machine Learning Terminology Mapping}
 \label{app:lexicon}
-
-In accordance with the terminology convention stated in Section~1, Table~\ref{tab:lexicon} provides a systematic cross-disciplinary mapping between the primary physical nomenclature used throughout this paper and its corresponding terminology in machine learning and sequence modeling.
 
 \begin{table}[h!]
 \centering
@@ -322,13 +284,13 @@ Composite Particle Wave & $\Psi(t) \in \mathbb{C}^d$ & Evolving sequence represe
 Constituent Sub-Waves & $\{\psi_1, \dots, \psi_L\}$ & Sequence elements / token embeddings within a context window \\
 External Wave Packet & $\psi_n \in \mathbb{C}^d$ & Newly arriving input observation at timestamp $t_n$ \\
 Spectral Modes & $c \in \{1, \dots, d\}$ & Hidden channels / latent feature dimensions \\
-Internal Interference & $\mathcal{I}_{\mathrm{int}}$ (\texttt{PadongInterference}) & Intra-sequence relational mixing / attention-like feature routing \\
+Internal Interference & $\mathcal{I}_{\mathrm{int}}$ (\texttt{PadongInterference}) & Intra-sequence relational mixing / phase-dependent feature routing \\
 External Integration & $\mathcal{I}_{\mathrm{ext}}$ (\texttt{DAWINLinear}) & Continuous-time recurrent state update / memory consolidation \\
-Born Probability Density & $\rho(t) = |\Psi(t)|^2$ & Feature salience / normalized activation energy distribution \\
-Pointer State & $\Psi(t^+)$ & Stabilized, localized hidden state representation \\
-Hermitian Generator & $\hat{H}_0$ ($\omega \in \mathbb{R}^d$) & Norm-preserving unitary phase rotation / oscillatory dynamics \\
+Modal Squared-Modulus Density & $\rho(t) = |\Psi(t)|^2$ & Feature salience / normalized activation energy distribution \\
+Contracted Target State & $\Psi(t^+)$ & Stabilized, bounded hidden state representation \\
+Hermitian Generator & $\hat{H}_0$ ($\omega = -E \in \mathbb{R}^d$) & Norm-preserving unitary phase rotation / oscillatory dynamics \\
 Non-Hermitian Dissipation & $-i\hat{\Gamma}$ ($\gamma \in \mathbb{R}_{>0}^d$) & Exponential forgetting / contractive state-space decay \\
-Incoherent Perturbations & $\delta\Psi(t_0)$ & Uncorrelated input noise / stale historical artifacts \\
+Initial-State Perturbations & $\delta\Psi(t_0)$ & Trajectory differences under identical external forcing \\
 \bottomrule
 \end{tabular}%
 }
