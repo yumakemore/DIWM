@@ -1,5 +1,6 @@
-\documentclass[11pt,twocolumn]{article}
+\documentclass[11pt]{article}
 \usepackage[utf8]{inputenc}
+\usepackage{arxiv}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
 \usepackage{graphicx}
@@ -14,23 +15,31 @@
 \newtheorem{remark}{Remark}
 
 \title{Dual-Interaction Wave Mechanics: Internal Interference and External Integration in Physical and Neural Systems}
-\author{Byunggu Yu}
-\date{}
+
+\author{
+  Byunggu Yu \\
+  Department of Computer Science and Information Technology \\
+  University of the District of Columbia \\
+  Washington, DC 20008, USA \\
+  \texttt{byu@udc.edu}
+}
 
 \begin{document}
 
 \maketitle
 
 \begin{abstract}
-A foundational question spans both quantum foundations and continuous-time machine learning: how do distributed, wave-like representations simultaneously preserve phase-coherent relational structure and coalesce into localized, stable states? In quantum physics, unitary evolution governs single-particle diffraction and probability redistribution, whereas the emergence of localized classical states requires non-unitary, dissipative coupling. In artificial intelligence, however, modern sequence architectures conflate relational mixing and state consolidation into heuristic algebraic layers. In this work, we bridge both domains by formalizing \emph{Dual-Interaction Wave Mechanics}. We prove that wave evolution decomposes into two orthogonal dynamical regimes: (1) \emph{internal interference}, where a single particle wave splits upon encountering a structural potential and its coherent sub-waves superpose internally to modulate Born probability density without state collapse; and (2) \emph{external integration}, where a forming particle wave meets an external particle wave across continuous time $\Delta t$ and undergoes damped coalescence into a localized pointer state. Mapping this physical duality onto continuous-time sequence modeling yields an exact isomorphism: an evolving input sequence acts as a composite particle wave whose constituent token sub-waves interact via phase-coherent internal interference (\texttt{PadongInterference}), while incoming element waves are assimilated into the forming sequence particle via damped external wave integration (\texttt{DAWINLinear}). Finally, we establish spectral stability bounds, derive the exact Gorini--Kossakowski--Sudarshan--Lindblad (GKSL) correspondence, and provide empirical diagnostic benchmarks demonstrating how separating unitary internal probability modulation from dissipative external localization advances both non-Hermitian wave simulation and asynchronous neural sequence modeling.
+A foundational question spans both quantum foundations and continuous-time machine learning: how do distributed, wave-like representations simultaneously preserve phase-coherent relational structure and coalesce into localized, stable states? In quantum physics, unitary evolution governs single-particle diffraction and probability redistribution, whereas the emergence of localized classical states requires non-unitary, dissipative coupling. In artificial intelligence, however, modern sequence architectures conflate relational mixing and state consolidation into heuristic algebraic layers. In this work, we bridge both domains by formalizing \emph{Dual-Interaction Wave Mechanics} (DIWM). We prove that wave evolution decomposes into two orthogonal dynamical regimes: (1) \emph{internal interference}, where a single particle wave splits upon encountering a structural potential and its coherent sub-waves superpose internally to modulate Born probability density without state collapse; and (2) \emph{external integration}, where a forming particle wave meets an external particle wave across continuous time $\Delta t$ and undergoes damped coalescence into a localized pointer state. Mapping this physical duality onto continuous-time sequence modeling yields an exact isomorphism: an evolving input sequence acts as a composite particle wave whose constituent token sub-waves interact via phase-coherent internal interference (\texttt{PadongInterference}), while incoming element waves are assimilated into the forming sequence particle via damped external wave integration (\texttt{DAWINLinear}). Finally, we establish spectral stability bounds, derive the exact Gorini--Kossakowski--Sudarshan--Lindblad (GKSL) correspondence, and provide empirical diagnostic benchmarks demonstrating how separating unitary internal probability modulation from dissipative external localization advances both non-Hermitian wave simulation and asynchronous neural sequence modeling.
 \end{abstract}
+
+\keywords{Wave Mechanics, Non-Hermitian Physics, Open Quantum Systems, Lindblad Master Equation, Continuous-Time Neural Networks, Sequence Modeling}
 
 \section{Introduction}
 Across quantum physics and continuous-time sequence modeling, complex systems exhibit a fundamental tension between \emph{delocalized coherent superposition} and \emph{localized state consolidation}. In quantum mechanics, Louis de Broglie's matter-wave hypothesis established that every physical entity propagates as a wave packet with wavelength $\lambda = h/p$, governed by unitary Schr\"odinger evolution~\cite{debroglie1924,schrodinger1926}. When a single quantum wave encounters a material grating, it splits into coherent wavefronts that undergo internal self-interference---reshaping spatial probability distributions without inducing localization, as verified even for massive macromolecules such as $\mathrm{C}_{60}$ fullerenes~\cite{arndt1999}. Yet macroscopic matter exhibits definite, localized trajectories. Resolving this quantum-to-classical transition requires non-unitary external interactions---such as environment-induced superselection (einselection)~\cite{zurek2003} or dynamical state reduction~\cite{grw1986}---that damp off-diagonal coherences and localize distributed wave energy into stable pointer states~\cite{lindblad1976,ashida2020}.
 
 Remarkably, modern sequence architectures in artificial intelligence face an analogous structural divide, yet lack a unified physical principle to resolve it. Transformer architectures excel at global relational mixing via self-attention~\cite{vaswani2017}, but treat sequences as static discrete sets requiring ad-hoc positional encodings. Conversely, continuous-time state-space models (SSMs)~\cite{gu2022s4,gu2023mamba} and neural differential equations~\cite{chen2018neuralode} accommodate irregular inter-arrival intervals ($\Delta t$), yet compress history into a single Markovian state without explicitly modeling internal phase interference among constituent elements.
 
-To attack this conceptual fragmentation across both disciplines, we introduce \textbf{Dual-Interaction Wave Mechanics}. Rather than treating wave-particle duality as a static ontology or neural layers as arbitrary matrix operations, we formulate wave dynamics through two complementary interaction regimes:
+To attack this conceptual fragmentation across both disciplines, we introduce \textbf{Dual-Interaction Wave Mechanics (DIWM)}. Rather than treating wave-particle duality as a static ontology or neural layers as arbitrary matrix operations, we formulate wave dynamics through two complementary interaction regimes:
 \begin{enumerate}
     \item \textbf{Internal Interference (Probability-Modulating Superposition):} When a single particle wave interacts with a structural potential and splits, its constituent sub-waves remain phase-coherent. Superposition among these internal sub-waves redistributes the squared modulus $|\Psi|^2$ across latent coordinates, altering existence probability without collapsing the wave packet.
     \item \textbf{External Integration (Matter-Forming Localization):} When a propagating particle wave converges with an external particle wave across elapsed physical time $\Delta t$, dissipative coupling drives non-unitary coalescence, contracting distributed wave energy into a localized, particle-like state.
@@ -38,7 +47,7 @@ To attack this conceptual fragmentation across both disciplines, we introduce \t
 
 This dual formulation yields reciprocal insights for both physics and AI. For \textbf{physics}, it provides a closed-form, continuous-time operator calculus for open quantum and non-Hermitian wave systems---separating unitary internal phase evolution from dissipative external localization across arbitrary time steps $\Delta t$ (see Appendix~\ref{app:lindblad}). For \textbf{AI}, it establishes an exact physical-to-computational isomorphism (Table~\ref{tab:isomorphism}): an input sequence is modeled as a single evolving particle wave composed of token sub-waves, where \texttt{PadongInterference}~\cite{yu2026padong} computes internal self-interference and \texttt{DAWINLinear}~\cite{yu2026dawin} executes continuous-time external wave integration.
 
-\begin{table*}[t]
+\begin{table}[t]
 \centering
 \caption{Cross-Disciplinary Isomorphism Between Quantum Wave Mechanics and Continuous-Time Neural Primitives.}
 \label{tab:isomorphism}
@@ -51,7 +60,7 @@ Internal Sub-Waves $\{\psi_k\}$ & Unitary phase superposition ($\hat{U}$) & Redi
 External Wave Convergence & Non-Hermitian damping ($\hat{H}_{\text{eff}}$) & Localizes state into pointer particle & \texttt{DAWINLinear} ($\Delta t$)~\cite{yu2026dawin} \\
 \bottomrule
 \end{tabular}
-\end{table*}
+\end{table}
 
 \section{Physical Foundations: Internal Interference vs.\ External Integration}
 To ensure physical rigor, we ground our dual-interaction framework in the theory of open quantum systems and non-Hermitian wave mechanics~\cite{lindblad1976,ashida2020}, where total state evolution combines unitary Hamiltonian phase propagation with dissipative state contraction.
@@ -75,12 +84,12 @@ In standard quantum mechanics, pure unitary evolution cannot produce classical l
 \section{Mathematical Isomorphism in Sequence Modeling}
 Translating Axioms~1 and~2 into continuous-time sequence modeling assigns distinct, non-overlapping mathematical operators to internal intra-sequence relational mixing and external sequential state accretion, as illustrated in Figure~\ref{fig:dual_arch}.
 
-\begin{figure*}[t]
+\begin{figure}[t]
 \centering
 \resizebox{\textwidth}{!}{\input{fig_dual_interaction_tikz.tex}}
 \caption{Coupled Dual-Interaction Wave Architecture illustrating Regime I (unitary internal interference via \texttt{PadongInterference}) feeding into Regime II (non-Hermitian continuous-time external integration via \texttt{DAWINLinear}).}
 \label{fig:dual_arch}
-\end{figure*}
+\end{figure}
 
 \subsection{Internal Self-Interference Within the Sequence Particle (\texttt{PadongInterference})}
 Consider an input sequence of $L$ observations at timestamps $\{t_1, \dots, t_L\}$. Rather than treating tokens as isolated vectors, we model the sequence as a single composite particle wave $\Psi$ split into $L$ coherent internal sub-waves $\{\psi_1, \dots, \psi_L\}$~\cite{yu2026padong}.
@@ -125,12 +134,12 @@ For $\Delta t_k \ge \Delta t_{\min} > 0$, the geometric series is bounded above 
 \section{Cross-Disciplinary Diagnostic Benchmarks}
 To empirically validate Dual-Interaction Wave Mechanics across both physics and machine learning, we execute three controlled diagnostic benchmarks (Figure~\ref{fig:diagnostics} and Table~\ref{tab:stage3_diagnostics}):
 
-\begin{figure*}[t]
+\begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{fig_stage3_diagnostics.pdf}
 \caption{Cross-disciplinary empirical diagnostics across 5 random seeds: (a) non-Hermitian driven-dissipative lattice state error under irregular intervals $\Delta t$, (b) unitary internal phase-interference convergence, and (c) non-Hermitian external wave integration convergence.}
 \label{fig:diagnostics}
-\end{figure*}
+\end{figure}
 
 \input{stage3_results_table.tex}
 
@@ -143,10 +152,11 @@ To empirically validate Dual-Interaction Wave Mechanics across both physics and 
 \section{Related Work \& Architectural Synthesis}
 Dual-Interaction Wave Mechanics unifies four distinct modeling paradigms that have historically evolved along separate theoretical tracks (Table~\ref{tab:related_synthesis}):
 
-\begin{table*}[t]
+\begin{table}[t]
 \centering
 \caption{Architectural Synthesis Comparing Dual-Interaction Wave Mechanics Against Existing Paradigms.}
 \label{tab:related_synthesis}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lllll@{}}
 \toprule
 \textbf{Paradigm / Architecture} & \textbf{Internal Mixing} & \textbf{External State Update} & \textbf{Continuous $\Delta t$} & \textbf{Physical Generator} \\
@@ -157,8 +167,9 @@ SSMs (S4 / Mamba)~\cite{gu2022s4,gu2023mamba} & Implicit via recurrence & Real/d
 Quantum-Inspired NNs~\cite{biamonte2017qml} & Unitary circuit / tensor net & Projective measurement & Discrete circuit depth & Strictly Hermitian ($\hat{H}_0$) \\
 \textbf{Dual-Interaction (Ours)} & \textbf{Phase interference (\texttt{Padong})} & \textbf{Damped coalescence (\texttt{DAWIN})} & \textbf{Exact complex ZOH} & \textbf{Coupled $\hat{H}_0$ \& $\hat{H}_0 - i\hat{\Gamma}$} \\
 \bottomrule
-\end{tabular}
-\end{table*}
+\end{tabular}%
+}
+\end{table}
 
 \begin{itemize}
     \item \textbf{Transformers and Attention Mechanisms:} Self-attention~\cite{vaswani2017} computes pairwise real-valued inner products across tokens, treating an input sequence as an unordered set augmented by external positional embeddings. While expressive for discrete relational mixing, standard attention lacks both complex phase interference (constructive/destructive cancellation) and a native continuous-time state-accumulation mechanism. \texttt{PadongInterference}~\cite{yu2026padong} generalizes token mixing into phase-coherent internal wave superposition while delegating sequential state consolidation to \texttt{DAWINLinear}.
@@ -168,7 +179,7 @@ Quantum-Inspired NNs~\cite{biamonte2017qml} & Unitary circuit / tensor net & Pro
 \end{itemize}
 
 \section{Conclusion}
-We have established \emph{Dual-Interaction Wave Mechanics}, unifying unitary internal interference and non-Hermitian external wave integration into a single mathematical framework spanning open quantum systems and continuous-time neural architectures. By separating probability-modulating internal superposition (\texttt{PadongInterference}) from matter-forming external coalescence (\texttt{DAWINLinear}), this work provides physicists with an exact continuous-time propagator for dissipative wave dynamics and equips machine learning with a principled, first-principles foundation for asynchronous sequence modeling.
+We have established \emph{Dual-Interaction Wave Mechanics} (DIWM), unifying unitary internal interference and non-Hermitian external wave integration into a single mathematical framework spanning open quantum systems and continuous-time neural architectures. By separating probability-modulating internal superposition (\texttt{PadongInterference}) from matter-forming external coalescence (\texttt{DAWINLinear}), this work provides physicists with an exact continuous-time propagator for dissipative wave dynamics and equips machine learning with a principled, first-principles foundation for asynchronous sequence modeling. Code and reproducible benchmarks are available at \url{https://github.com/yumakemore/DIWM}.
 
 \appendix
 \section{Derivation of the Lindblad-to-\texttt{DAWINLinear} Correspondence}
