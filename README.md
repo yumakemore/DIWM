@@ -25,12 +25,14 @@ This repository provides:
 ```text
 .
 ├── main.tex                       # Full LaTeX manuscript (Overleaf-ready entry point)
+├── arxiv.sty                    # Single-column arXiv preprint style file
 ├── fig_dual_interaction_tikz.tex  # Modular TikZ diagram (Regime I & Regime II)
 ├── stage3_diagnostics.py          # 5-seed Physics & AI diagnostic benchmark suite
 ├── stage3_results_table.tex       # Exported 5-seed diagnostic LaTeX table
 ├── fig_stage3_diagnostics.pdf     # Exported 3-panel diagnostic vector figure
 ├── fig_stage3_diagnostics.png     # Exported 3-panel diagnostic raster preview
 ├── CITATION.cff                   # Citation metadata
+├── .zenodo.json                 # Automated Zenodo DOI archival metadata
 ├── LICENSE                        # MIT License
 └── .gitignore                     # LaTeX and Python build exclusions
 ```
