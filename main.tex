@@ -133,11 +133,19 @@ Let $\gamma_{\min} = \min_{c} \gamma_c > 0$ denote the minimum dissipation rate 
 \end{theorem}
 
 \begin{proof}
-By Definition~2, the homogeneous propagator over interval $\Delta t_n$ has spectral radius $\rho\big(\mathrm{diag}(e^{(-\gamma + i\omega)\Delta t_n})\big) = \max_c |e^{(-\gamma_c + i\omega_c)\Delta t_n}| = e^{-\gamma_{\min}\Delta t_n} < 1$ for all $\Delta t_n > 0$ since $\gamma_c > 0$. Applying the triangle inequality recursively across $n$ steps yields
+By Definition~2, the homogeneous propagator over interval $\Delta t_n$ has spectral radius
+\begin{equation*}
+\rho\big(\mathrm{diag}(e^{(-\gamma + i\omega)\Delta t_n})\big) = \max_c |e^{(-\gamma_c + i\omega_c)\Delta t_n}| = e^{-\gamma_{\min}\Delta t_n} < 1
+\end{equation*}
+for all $\Delta t_n > 0$ since $\gamma_c > 0$. Applying the triangle inequality recursively across $n$ steps yields
 \begin{equation}
 \|\Psi(t_n)\|_\infty \le e^{-\gamma_{\min}(t_n - t_0)}\|\Psi(t_0)\|_\infty + B_{\max} M \sum_{k=1}^{n} e^{-\gamma_{\min}(t_n - t_k)}.
 \end{equation}
-For $\Delta t_k \ge \Delta t_{\min} > 0$, the geometric series is bounded above by $(1 - e^{-\gamma_{\min}\Delta t_{\min}})^{-1}$. As $\Delta t_k \to 0^+$, scaling $\mathbf{B}(\Delta t_k) = \int_0^{\Delta t_k} e^{(-\gamma + i\omega)s}\mathbf{B}_0\,ds$ yields the exact continuous-time Duhamel integral $\Psi(t) = e^{(-\gamma + i\omega)(t-t_0)}\Psi(t_0) + \int_{t_0}^t e^{(-\gamma + i\omega)(t-s)}\mathbf{B}_0\psi(s)\,ds$, which remains bounded by $\|\Psi(t_0)\|_\infty + \|\mathbf{B}_0\|_\infty M / \gamma_{\min}$. Finally, linearity of the homogeneous propagator gives
+For $\Delta t_k \ge \Delta t_{\min} > 0$, the geometric series is bounded above by $(1 - e^{-\gamma_{\min}\Delta t_{\min}})^{-1}$. As $\Delta t_k \to 0^+$, scaling $\mathbf{B}(\Delta t_k) = \int_0^{\Delta t_k} e^{(-\gamma + i\omega)s}\mathbf{B}_0\,ds$ yields the exact continuous-time Duhamel integral
+\begin{equation*}
+\Psi(t) = e^{(-\gamma + i\omega)(t-t_0)}\Psi(t_0) + \int_{t_0}^t e^{(-\gamma + i\omega)(t-s)}\mathbf{B}_0\psi(s)\,ds,
+\end{equation*}
+which remains bounded by $\|\Psi(t_0)\|_\infty + \|\mathbf{B}_0\|_\infty M / \gamma_{\min}$. Finally, linearity of the homogeneous propagator gives
 \begin{equation*}
 \|\delta\Psi(t_n)\|_\infty = \left\|\prod_{k=1}^n e^{(-\gamma + i\omega)\Delta t_k}\delta\Psi(t_0)\right\|_\infty \le e^{-\gamma_{\min}(t_n - t_0)}\|\delta\Psi(t_0)\|_\infty.
 \end{equation*}
@@ -235,7 +243,11 @@ Suppose an external particle wave $\psi_n$ arrives at $t_n$ and interacts cohere
 \Psi(t_n) &= \exp\big((-\gamma + i\omega)\Delta t_n\big) \odot \Psi(t_{n-1}) \nonumber \\
 &\quad + \left(\int_0^{\Delta t_n} \exp\big((-\gamma + i\omega)s\big) \, ds\right) \odot \mathbf{B}_0\psi_n,
 \end{align}
-which recovers Definition~2 (\texttt{DAWINLinear}) identically with coupling operator $\mathbf{B}(\Delta t_n) = \mathrm{diag}\!\left(\frac{1 - e^{(-\gamma + i\omega)\Delta t_n}}{\gamma - i\omega}\right)\mathbf{B}_0$. Moreover, taking the outer product $\hat{\rho}_{\mathrm{diag}}(t_n) = \mathrm{diag}(|\Psi(t_n)|^2)$ reproduces the pointer-state diagonalization of the reduced density matrix under einselection~\cite{zurek2003}, proving that \texttt{DAWINLinear} is an exact, closed-form continuous-time integrator for non-Hermitian open wave systems.
+which recovers Definition~2 (\texttt{DAWINLinear}) identically with coupling operator
+\begin{equation*}
+\mathbf{B}(\Delta t_n) = \mathrm{diag}\!\left(\frac{1 - e^{(-\gamma + i\omega)\Delta t_n}}{\gamma - i\omega}\right)\mathbf{B}_0.
+\end{equation*}
+Moreover, taking the outer product $\hat{\rho}_{\mathrm{diag}}(t_n) = \mathrm{diag}(|\Psi(t_n)|^2)$ reproduces the pointer-state diagonalization of the reduced density matrix under einselection~\cite{zurek2003}, proving that \texttt{DAWINLinear} is an exact, closed-form continuous-time integrator for non-Hermitian open wave systems.
 
 \begin{thebibliography}{99}
 
