@@ -9,12 +9,12 @@
 \usepackage{hyperref}
 
 \newtheorem{definition}{Definition}
-\newtheorem{axiom}{Axiom}
+\newtheorem{assumption}{Assumption}
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}{Proposition}
 \newtheorem{remark}{Remark}
 
-\title{Dual-Interaction Wave Mechanics: Internal Interference and External Integration in Physical and Neural Systems}
+\title{Dual-Interaction Wave Dynamics: Phase-Coherent Interference and Dissipative Integration in Computational Wave Systems}
 
 \author{
   Byunggu Yu \\
@@ -33,7 +33,7 @@
 \maketitle
 
 \begin{abstract}
-Complex systems in both physical science and machine learning face a fundamental challenge. They must preserve rich relational interactions across distributed elements while consolidating incoming signals into a stable, contracted state. In quantum physics, unitary evolution governs single-particle diffraction and intensity redistribution. In contrast, stabilized classical trajectories require non-unitary, dissipative coupling. Modern sequence architectures in artificial intelligence conflate these two regimes into heuristic algebraic layers. To address this conceptual fragmentation, we propose \emph{Dual-Interaction Wave Mechanics} (DIWM). The guiding idea is to formulate wave evolution through two orthogonal dynamical regimes: (1) \emph{internal interference}, where a single particle wave splits upon encountering a structural potential and its coherent sub-waves superpose internally to modulate modal squared-modulus intensity without wave-packet collapse; and (2) \emph{external integration}, where a composite wave meets an external wave packet across continuous time $\Delta t$ and undergoes dissipative amplitude contraction. Mapping this physical duality onto continuous-time sequence modeling yields a structured operator-level correspondence. An input sequence acts as a single evolving particle wave whose constituent token sub-waves interact via phase-coherent internal interference (\texttt{PadongInterference}), while incoming element waves are assimilated into the forming sequence particle via damped external wave integration (\texttt{DAWINLinear}). Finally, we establish spectral stability bounds, derive exact norm-preservation conditions and a zero-order-hold (ZOH) correspondence to driven conditional non-Hermitian wave equations, and present empirical diagnostic benchmarks. Experimental evidence shows that separating unitary intensity modulation from dissipative amplitude contraction advances both non-Hermitian wave simulation and asynchronous sequence modeling.
+Complex systems in both physical science and machine learning face a fundamental challenge. They must preserve rich relational interactions across distributed elements while consolidating incoming signals into a stable, contracted state. In quantum physics, unitary evolution governs single-particle diffraction and intensity redistribution. In contrast, stabilized classical trajectories require non-unitary, dissipative coupling. Modern sequence architectures in artificial intelligence conflate these two regimes into heuristic algebraic layers. To address this conceptual fragmentation, we propose \emph{Dual-Interaction Wave Dynamics} (DIWD), a computational wave-modeling framework. The guiding idea is to formulate wave evolution through two orthogonal dynamical regimes: (1) \emph{internal interference}, where a single particle wave splits upon encountering a structural potential and its coherent sub-waves superpose internally to modulate modal squared-modulus intensity without wave-packet collapse; and (2) \emph{external integration}, where a composite wave meets an external wave packet across continuous time $\Delta t$ and undergoes dissipative amplitude contraction. Mapping this physical duality onto continuous-time sequence modeling yields a structured operator-level correspondence. An input sequence acts as a single evolving particle wave whose constituent token sub-waves interact via phase-coherent internal interference (\texttt{PadongInterference}), while incoming element waves are assimilated into the forming sequence particle via damped external wave integration (\texttt{DAWINLinear}). Finally, we establish spectral stability bounds, derive exact norm-preservation conditions and a zero-order-hold (ZOH) correspondence to driven conditional non-Hermitian wave equations, and present empirical diagnostic benchmarks. Experimental evidence shows that separating unitary intensity modulation from dissipative amplitude contraction advances both non-Hermitian wave simulation and asynchronous sequence modeling.
 \end{abstract}
 
 \keywords{Wave Mechanics, Non-Hermitian Physics, Open Quantum Systems, Lindblad Master Equation, Continuous-Time Neural Networks, Sequence Modeling}
@@ -43,7 +43,7 @@ Complex systems in both physical science and machine learning must balance two c
 
 Modern sequence architectures in artificial intelligence face an analogous structural divide. However, they lack a unified physical principle to resolve it. Transformer architectures excel at global relational mixing via self-attention~\cite{vaswani2017}. Because they treat sequences as static discrete sets, they rely on external positional encodings to approximate temporal order. Conversely, continuous-time state-space models (SSMs)~\cite{gu2022s4,gu2023mamba} and neural differential equations~\cite{chen2018neuralode} accommodate irregular inter-arrival intervals ($\Delta t$). Yet these models compress history into a single Markovian state. They do not explicitly model internal phase interference among constituent sequence elements.
 
-In this paper, we attack these limitations from first principles by introducing \textbf{Dual-Interaction Wave Mechanics (DIWM)}. The guiding idea is to formulate wave dynamics through two complementary interaction regimes rather than treating wave-particle duality as a static ontology or neural layers as arbitrary matrix operations:
+In this paper, we attack these limitations from first principles by introducing \textbf{Dual-Interaction Wave Dynamics (DIWD)}. The guiding idea is to formulate wave dynamics through two complementary interaction regimes rather than treating wave-particle duality as a static ontology or neural layers as arbitrary matrix operations:
 \begin{enumerate}
     \item \textbf{Internal Interference (Probability-Modulating Superposition):} When a single particle wave interacts with a structural potential and splits, its constituent sub-waves remain phase-coherent. Superposition among these internal sub-waves redistributes the squared modulus $|\Psi|^2$ across latent coordinates. This process redistributes modal squared-modulus intensity without collapsing the wave packet.
     \item \textbf{External Integration (Dissipative Amplitude Contraction):} When a propagating particle wave converges with an external particle wave across elapsed physical time $\Delta t$, dissipative coupling drives non-unitary coalescence. Distributed wave amplitude contracts into a stabilized target state.
@@ -53,7 +53,7 @@ This dual formulation yields reciprocal insights for both physics and AI. For \t
 
 \paragraph{Terminology Convention.} Having established this dual-domain bridge, whenever both a physical term and a computational or machine learning term apply equally to an underlying concept in the remainder of this manuscript, we adopt the primary physical terminology (e.g., \emph{composite wave packet}, \emph{constituent sub-waves}, \emph{spectral modes}, \emph{modal squared-modulus intensity}, and \emph{initial-state perturbations}) to preserve theoretical unity. A complete cross-disciplinary lexicon mapping physical entities and operators to their machine learning counterparts is provided in Appendix~\ref{app:lexicon}.
 
-The organization of the rest of this paper is as follows: Section~2 formalizes the physical axioms of unitary internal interference and non-Hermitian external integration; Section~3 establishes the operator-level correspondence in continuous-time sequence modeling and proves uniform spectral stability bounds; Section~4 presents cross-disciplinary diagnostic benchmarks across open wave lattices and coupled trajectory tasks; Section~5 synthesizes related paradigms; and Section~6 concludes with current insights and future directions.
+The organization of the rest of this paper is as follows: Section~2 formalizes the complex wave-state representation and orthogonal interaction regimes; Section~3 establishes the operator-level correspondence in continuous-time sequence modeling and proves uniform spectral stability bounds; Section~4 presents cross-disciplinary diagnostic benchmarks across open wave lattices and coupled trajectory tasks; Section~5 synthesizes related paradigms; and Section~6 concludes with current insights and future directions.
 
 \section{Physical Foundations: Internal Interference vs. External Integration}
 To ensure physical rigor, we ground our dual-interaction framework in open quantum systems and non-Hermitian wave mechanics~\cite{lindblad1976,ashida2020}. Total state evolution combines unitary Hamiltonian phase propagation with dissipative state contraction.
@@ -75,24 +75,24 @@ External Wave Convergence & Non-Hermitian propagation ($\hat{H}_{\text{eff}}$) &
 }
 \end{table}
 
-\begin{axiom}[Universal Matter-Wave Representation]
-Every physical entity and composite trajectory state exists fundamentally as a complex-valued wave packet $\Psi(t) \in \mathbb{C}^d$ parameterized by real amplitude $A(t) \in \mathbb{R}_{\ge 0}^d$ and phase $\phi(t) \in \mathbb{R}^d$ across $d$ spectral modes, such that $\Psi(t) = A(t) \odot \exp(i\phi(t))$, where $\rho_c(t) = |\Psi_c(t)|^2$ denotes the modal squared-modulus intensity of mode $c$ and $\|\Psi(t)\|_2^2 = \sum_{c=1}^d \rho_c(t)$ denotes the total squared norm (conditional survival weight under non-Hermitian evolution).
-\end{axiom}
+\begin{assumption}[Complex Wave-State Representation]
+We consider dynamical systems whose relevant states can be represented by a complex-valued wave packet $\Psi(t) \in \mathbb{C}^d$ parameterized by real amplitude $A(t) \in \mathbb{R}_{\ge 0}^d$ and phase $\phi(t) \in \mathbb{R}^d$ across $d$ spectral modes, such that $\Psi(t) = A(t) \odot \exp(i\phi(t))$, where $\rho_c(t) = |\Psi_c(t)|^2$ denotes the modal squared-modulus intensity of mode $c$ and $\|\Psi(t)\|_2^2 = \sum_{c=1}^d \rho_c(t)$ denotes the total squared norm (conditional survival weight under non-Hermitian evolution).
+\end{assumption}
 
-\begin{axiom}[Orthogonal Wave Interaction Regimes]
-A particle wave $\Psi$ undergoes two distinct physical interactions governed by separate generators of time evolution:
+\begin{definition}[Orthogonal Wave Interaction Regimes]
+A composite wave state $\Psi$ evolves under two distinct interaction regimes governed by separate generators:
 \begin{enumerate}
     \item \textbf{Internal Interference ($\mathcal{I}_{\mathrm{int}}$):} When $\Psi$ encounters a structural potential and splits into $L$ phase-coherent sub-waves $\{\psi_1, \dots, \psi_L\}$, internal evolution is governed by a Hermitian generator $\hat{H}_0 = \hat{H}_0^\dagger$. Superposition among $\{\psi_k\}_{k=1}^L$ modulates modal squared-modulus intensities $|\Psi_c|^2$ via constructive and destructive phase alignment while conserving total norm ($\partial_t \|\Psi\|_2^2 = 0$).
     \item \textbf{External Integration ($\mathcal{I}_{\mathrm{ext}}$):} When an existing particle wave $\Psi(t^-)$ meets an external incoming particle wave $\psi_{\mathrm{in}}(t)$ over continuous interval $\Delta t$, evolution is governed by a non-Hermitian effective Hamiltonian $\hat{H}_{\mathrm{eff}} = \hat{H}_0 - i\hat{\Gamma}$ with positive-definite dissipation operator $\hat{\Gamma} \succ 0$. Dissipative coupling drives exponential contraction of homogeneous wave amplitudes while assimilating the external drive.
 \end{enumerate}
-\end{axiom}
+\end{definition}
 
 \begin{remark}[Separating Amplitude Contraction from Decoherence and Pointer-State Selection]
-Resolving the quantum-to-classical transition involves three distinct phenomena: (i)~\emph{dissipative contraction of wave amplitudes} under non-Hermitian evolution, (ii)~\emph{decoherence of off-diagonal elements} in the reduced density matrix $\hat{\rho}(t)$, and (iii)~\emph{einselection of localized pointer states}~\cite{zurek2003}. Axiom~2 and Theorem~1 rigorously establish dissipative amplitude contraction and perturbation decay under common forcing, whereas density-matrix decoherence and einselection serve as architectural motivations.
+Resolving the quantum-to-classical transition involves three distinct phenomena: (i)~\emph{dissipative contraction of wave amplitudes} under non-Hermitian evolution, (ii)~\emph{decoherence of off-diagonal elements} in the reduced density matrix $\hat{\rho}(t)$, and (iii)~\emph{einselection of localized pointer states}~\cite{zurek2003}. Definition~1 and Theorem~1 rigorously establish dissipative amplitude contraction and perturbation decay under common forcing, whereas density-matrix decoherence and einselection serve as architectural motivations.
 \end{remark}
 
 \section{Operator-Level Correspondence in Sequence Modeling}
-Translating Axioms~1 and~2 into continuous-time sequence modeling assigns distinct, non-overlapping operators to phase-coherent internal superposition and dissipative external coalescence (Figure~\ref{fig:arch}).
+Translating Assumption~1 and Definition~1 into continuous-time sequence modeling assigns distinct, non-overlapping operators to phase-coherent internal superposition and dissipative external coalescence (Figure~\ref{fig:arch}).
 
 \begin{figure}[t]
 \centering
@@ -104,7 +104,7 @@ Translating Axioms~1 and~2 into continuous-time sequence modeling assigns distin
 \subsection{Internal Self-Interference in Composite Waves (\texttt{PadongInterference})}
 Consider an evolving wave trajectory comprising $L$ observations at timestamps $\{t_1, \dots, t_L\}$. Rather than treating observations as isolated vectors, we model the trajectory as a single composite particle wave $\Psi$ split into $L$ coherent internal sub-waves $\{\psi_1, \dots, \psi_L\}$~\cite{yu2026padong}.
 
-\begin{definition}[Internal Phase-Coherent Interference Operator]
+\begin{definition}[Internal Phase-Coherent Interference Operator (\texttt{PadongInterference})]
 Given constituent sub-waves $\{\psi_k\}_{k=1}^L$ belonging to the same composite particle, \texttt{PadongInterference} evaluates internal cross-wave phase superposition:
 \begin{equation}
 \tilde{\psi}_j = \sum_{k=1}^{L} \kappa_{jk}(\Delta \phi_{jk}) \, \psi_k, \quad \Delta \phi_{jk} = \phi_j - \phi_k,
@@ -124,7 +124,7 @@ For any admissible $\psi$, $\|\tilde{\psi}_{\cdot,c}\|_2^2 = \psi_{\cdot,c}^\dag
 \subsection{External Wave Integration Into the Forming Particle (\texttt{DAWINLinear})}
 Assimilating a newly arriving external wave packet $\psi_n$ into the forming composite particle $\Psi(t_{n-1})$ across continuous interval $\Delta t_n = t_n - t_{n-1}$ constitutes a dissipative wave-integration interaction governed by non-Hermitian propagation~\cite{yu2026dawin}.
 
-\begin{definition}[Damped Atomic External Integration Operator]
+\begin{definition}[Damped Atomic External Integration Operator (\texttt{DAWINLinear})]
 Across continuous elapsed time $\Delta t_n > 0$, \texttt{DAWINLinear} integrates the external wave packet $\psi_n$ into the existing particle wave $\Psi(t_{n-1})$ via the exact non-Hermitian propagator $\exp(-i\hat{H}_{\mathrm{eff}}\Delta t_n)$:
 \begin{equation}
 \Psi(t_n) = \exp\big((-\gamma + i\omega)\Delta t_n\big) \odot \Psi(t_{n-1}) + \mathbf{B}(\Delta t_n)\psi_n,
@@ -140,45 +140,45 @@ Let $\gamma_{\min} = \min_c \gamma_c > 0$, $\|\psi_n\|_\infty \le M$, $\|\mathbf
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-Since $\max_c |e^{(-\gamma_c + i\omega_c)\Delta t_n}| \le q < 1$, applying the triangle inequality to Definition~2 gives $\|\Psi(t_n)\|_\infty \le q\|\Psi(t_{n-1})\|_\infty + c$. By induction, $\|\Psi(t_n)\|_\infty \le q^n\|\Psi(t_0)\|_\infty + (1 - q^n)\frac{c}{1-q}$, a convex combination bounded by $\max\{\|\Psi(t_0)\|_\infty, \frac{B_{\max}M}{1 - e^{-\gamma_{\min}\Delta t_{\min}}}\}$. Under common forcing, inhomogeneous terms cancel, giving $\|\delta\Psi(t_n)\|_\infty \le e^{-\gamma_{\min}(t_n - t_0)}\|\delta\Psi(t_0)\|_\infty$.
+Since $\max_c |e^{(-\gamma_c + i\omega_c)\Delta t_n}| \le q < 1$, applying the triangle inequality to Definition~3 gives $\|\Psi(t_n)\|_\infty \le q\|\Psi(t_{n-1})\|_\infty + c$. By induction, $\|\Psi(t_n)\|_\infty \le q^n\|\Psi(t_0)\|_\infty + (1 - q^n)\frac{c}{1-q}$, a convex combination bounded by $\max\{\|\Psi(t_0)\|_\infty, \frac{B_{\max}M}{1 - e^{-\gamma_{\min}\Delta t_{\min}}}\}$. Under common forcing, inhomogeneous terms cancel, giving $\|\delta\Psi(t_n)\|_\infty \le e^{-\gamma_{\min}(t_n - t_0)}\|\delta\Psi(t_0)\|_\infty$.
 \end{proof}
 
 \begin{proposition}[Continuous-Time Consistency]
-Fix a finite interval $[t_0, t]$ partitioned by $t_0 < t_1 < \dots < t_N = t$ with $\Delta t_k = t_k - t_{k-1}$. Assume that the external forcing $\psi(s)$ is Riemann-integrable on $[t_0, t]$ with $\|\psi(s)\|_\infty \le M$, that discrete inputs are sampled consistently as $\psi_k = \psi(t_{k-1})$, and that $\mathbf{B}(\Delta t_k) = \int_0^{\Delta t_k} e^{(-\gamma+i\omega)s}\mathbf{B}_0\,ds$. As $\max_{1 \le k \le N} \Delta t_k \to 0^+$, the discrete recurrence of Definition~2 converges to the continuous-time Duhamel integral
+Fix a finite interval $[t_0, t]$ partitioned by $t_0 < t_1 < \dots < t_N = t$ with $\Delta t_k = t_k - t_{k-1}$. Assume that the external forcing $\psi(s)$ is Riemann-integrable on $[t_0, t]$ with $\|\psi(s)\|_\infty \le M$, that discrete inputs are sampled consistently as $\psi_k = \psi(t_{k-1})$, and that $\mathbf{B}(\Delta t_k) = \int_0^{\Delta t_k} e^{(-\gamma+i\omega)s}\mathbf{B}_0\,ds$. As $\max_{1 \le k \le N} \Delta t_k \to 0^+$, the discrete recurrence of Definition~3 converges to the continuous-time Duhamel integral
 \begin{equation*}
 \Psi(t) = e^{(-\gamma+i\omega)(t-t_0)}\Psi(t_0) + \int_{t_0}^t e^{(-\gamma+i\omega)(t-s)}\mathbf{B}_0\psi(s)\,ds,
 \end{equation*}
 which satisfies $\|\Psi(t)\|_\infty \le \|\Psi(t_0)\|_\infty + \|\mathbf{B}_0\|_\infty M / \gamma_{\min}$.
 \end{proposition}
 \begin{proof}
-Expanding Definition~2 over the partition $\{t_k\}_{k=0}^N$ with $\psi_k = \psi(t_{k-1})$ and $\mathbf{B}(\Delta t_k) = \int_0^{\Delta t_k} e^{(-\gamma+i\omega)s}\mathbf{B}_0\,ds$ expresses $\Psi(t_N) = \Psi(t)$ as a Riemann sum of the piecewise-constant drive on $[t_0, t]$. Taking $\max_{1 \le k \le N} \Delta t_k \to 0^+$ yields the Duhamel integral, and bounding $\int_{t_0}^t e^{-\gamma_{\min}(t-s)}\,ds \le \gamma_{\min}^{-1}$ gives the uniform continuous-time bound.
+Expanding Definition~3 over the partition $\{t_k\}_{k=0}^N$ with $\psi_k = \psi(t_{k-1})$ and $\mathbf{B}(\Delta t_k) = \int_0^{\Delta t_k} e^{(-\gamma+i\omega)s}\mathbf{B}_0\,ds$ expresses $\Psi(t_N) = \Psi(t)$ as a Riemann sum of the piecewise-constant drive on $[t_0, t]$. Taking $\max_{1 \le k \le N} \Delta t_k \to 0^+$ yields the Duhamel integral, and bounding $\int_{t_0}^t e^{-\gamma_{\min}(t-s)}\,ds \le \gamma_{\min}^{-1}$ gives the uniform continuous-time bound. Moreover, for exact ZOH coupling $\mathbf{B}(\Delta t_n) = \int_0^{\Delta t_n} e^{(-\gamma+i\omega)s}\mathbf{B}_0\,ds$, $|\mathbf{B}(\Delta t_n)| \le \|\mathbf{B}_0\|_\infty (1 - e^{-\gamma_{\min}\Delta t_n})/\gamma_{\min}$ cancels the denominator of Theorem~1 step-by-step, yielding $\sup_{n \ge 0}\|\Psi(t_n)\|_\infty \le \|\Psi(t_0)\|_\infty + \|\mathbf{B}_0\|_\infty M/\gamma_{\min}$ for all $\Delta t_n > 0$ without requiring $\Delta t_{\min} > 0$.
 \end{proof}
 
 \begin{remark}[Dynamical Scope of Stability and ZOH Consistency]
-Theorem~1 and Proposition~2 establish stability and continuous-time convergence specifically for the driven, diagonalizable linear recurrence of Definition~2 under strictly positive lower step bounds ($\Delta t_n \ge \Delta t_{\min} > 0$), uniformly bounded input couplings ($\|\mathbf{B}(\Delta t_n)\|_\infty \le B_{\max}$), and common external forcing across compared trajectories. They support the architectural consistency of \texttt{DAWINLinear} rather than claiming global stability for general nonlinear, non-normal, or jump-inclusive open quantum dynamics.
+Theorem~1 and Proposition~2 establish stability and continuous-time convergence specifically for the driven, diagonalizable linear recurrence of Definition~3 under strictly positive lower step bounds ($\Delta t_n \ge \Delta t_{\min} > 0$), uniformly bounded input couplings ($\|\mathbf{B}(\Delta t_n)\|_\infty \le B_{\max}$), and common external forcing across compared trajectories. They support the architectural consistency of \texttt{DAWINLinear} rather than claiming global stability for general nonlinear, non-normal, or jump-inclusive open quantum dynamics.
 \end{remark}
 
 \section{Cross-Disciplinary Diagnostic Benchmarks}
-Extensive diagnostic experiments were conducted to validate Dual-Interaction Wave Mechanics across four controlled benchmarks spanning computational open-wave physics and coupled sequence dynamics (Figure~\ref{fig:diagnostics} and Table~\ref{tab:stage3_diagnostics}):
+Extensive diagnostic experiments were conducted to validate Dual-Interaction Wave Dynamics across four controlled benchmarks spanning linear open-wave integration, isolated phase and asynchronous regimes, and an independent spatially coupled nonlinear wave lattice (Figure~\ref{fig:diagnostics} and Table~\ref{tab:stage3_diagnostics}):
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{fig_stage3_diagnostics.pdf}
-\caption{Empirical diagnostics across 5 random seeds: (a) relative $L_2$ state error versus right-hand-side evaluations on a driven-dissipative lattice with irregular intervals $\Delta t_n \in [0.01, 2.5]$, comparing exact complex ZOH (\texttt{DAWINLinear}) against sub-stepped RK4 and adaptive Dormand--Prince (\texttt{RK45}); (b) optimization convergence on the joint coupled phase-asynchronous task requiring both internal interference and continuous-time external integration.}
+\caption{Empirical diagnostics across 5 random seeds: (a) relative $L_2$ state error versus right-hand-side evaluations on a 32-mode driven-dissipative linear lattice with irregular intervals $\Delta t_n \in [0.01, 2.5]$, comparing exact complex ZOH (\texttt{DAWINLinear}) against sub-stepped RK4 and adaptive Dormand--Prince (\texttt{RK45}); (b) modal intensity MSE convergence on the independent spatially coupled nonlinear wave lattice ($\Delta t_n \in [0.02, 1.2]$) compared against classical Strang operator splitting and complex-valued recurrent baselines.}
 \label{fig:diagnostics}
 \end{figure}
 
 \input{stage3_results_table.tex}
 
 \begin{enumerate}
-    \item \textbf{Driven-Dissipative Lattice Integration vs.\ Numerical Solvers (Physics Benchmark):} We propagate a 32-mode driven-dissipative lattice across $N = 40$ irregular observation intervals $\Delta t_n \in [0.01, 2.5]$ in double precision (Figure~\ref{fig:diagnostics}a). Coarse single-step RK4 exceeds its stability boundary and diverges. Sub-stepped RK4 ($N_{\mathrm{sub}} = 200$, $32{,}000$ RHS evaluations) and adaptive Dormand--Prince (\texttt{RK45}, $\mathrm{rtol}=10^{-8}$) converge smoothly to $\sim 10^{-8}$ and $\sim 10^{-9}$ relative $L_2$ error, respectively. In contrast, \texttt{DAWINLinear} evaluates the exact analytical ZOH propagator in $40$ single-step evaluations. It achieves machine precision ($\sim 10^{-16}$) without adaptive sub-stepping.
-    \item \textbf{Internal Interference Isolation (Spectral Phase Benchmark):} Here, target observables depend solely on constructive and destructive phase differences across split sub-waves. Removing \texttt{PadongInterference} (``External Integration Only'') causes optimization to plateau at an MSE of $0.3310 \pm 0.0583$. Models equipped with internal interference converge below $0.006$ (Table~\ref{tab:stage3_diagnostics}).
-    \item \textbf{External Integration Isolation (Asynchronous Trajectory Benchmark):} In this task, targets depend solely on irregular inter-arrival decay ($\Delta t_n \in [10^{-3}, 5.0]$). Removing \texttt{DAWINLinear} (``Internal Interference Only'') stalls at an MSE of $0.0416 \pm 0.0057$. Models with continuous-time external integration converge to $\le 0.0003$.
-    \item \textbf{Joint Coupled Phase-Asynchronous Benchmark:} Finally, we evaluate a coupled dynamical task where targets depend simultaneously on intra-packet phase alignment ($\cos\Delta\phi$) and continuous-time exponential integration across irregular intervals $\Delta t_n \in [10^{-3}, 5.0]$ (Figure~\ref{fig:diagnostics}b). Experimental evidence shows that neither isolated operator suffices alone. Only the coupled \textbf{Dual-Interaction (Full)} architecture resolves both regimes simultaneously, outperforming both ablations across all five random seeds.
+    \item \textbf{Driven-Dissipative Linear Lattice vs.\ Numerical Solvers:} We propagate a 32-mode driven-dissipative lattice across $N = 40$ irregular intervals $\Delta t_n \in [0.01, 2.5]$ in double precision (Figure~\ref{fig:diagnostics}a). Coarse single-step RK4 exceeds its stability boundary and diverges. Sub-stepped RK4 ($N_{\mathrm{sub}} = 200$, $32{,}000$ RHS evaluations) and adaptive Dormand--Prince (\texttt{RK45}, $\mathrm{rtol}=10^{-8}$) converge to $1.38\times 10^{-8}$ and $2.67\times 10^{-9}$ relative $L_2$ error, respectively. In contrast, \texttt{DAWINLinear} evaluates the exact analytical ZOH propagator in $40$ single-step evaluations, achieving machine precision ($\sim 10^{-16}$) without sub-stepping.
+    \item \textbf{Internal Interference Isolation:} Here, target observables depend solely on constructive and destructive phase differences across split sub-waves. Removing \texttt{PadongInterference} (``External Integration Only) plateaus at an MSE of $0.3574 \pm 0.0594$, whereas models equipped with internal interference converge below $0.006$ (Table~\ref{tab:stage3_diagnostics}).
+    \item \textbf{External Integration Isolation:} In this task, targets depend solely on irregular inter-arrival decay ($\Delta t_n \in [10^{-3}, 5.0]$). Removing \texttt{DAWINLinear} (``Internal Interference Only) stalls at an MSE of $0.0440 \pm 0.0023$, whereas models with continuous-time external integration converge to $\le 0.0002$.
+    \item \textbf{Spatially Coupled Nonlinear Wave-Lattice Benchmark:} Finally, we test an independent physical simulation of an $M=8$ site periodic ring lattice governed by coupled discrete nonlinear Schr\"odinger--dissipative dynamics, $i\partial_t \psi_j = -J(\psi_{j+1}+\psi_{j-1}-2\psi_j) - (i\gamma_j - \omega_j)\psi_j - g|\psi_j|^2\psi_j + i f_j(t)$, with spatial hopping $J=0.65$, heterogeneous damping $\gamma_j \in [0.25, 1.1]$, Kerr nonlinearity $g=0.35$, and irregular observation intervals $\Delta t_n \in [0.02, 1.2]$ (Figure~\ref{fig:diagnostics}b). Classical second-order Strang operator splitting incurs splitting error across large irregular $\Delta t_n$ ($0.0090 \pm 0.0029$), and a complex-valued recurrent network (\texttt{cvRNN}) reaches $0.0151 \pm 0.0024$. \textbf{DIWD (Full)} resolves both spatial phase coupling and heterogeneous continuous-time damping, achieving the lowest modal intensity MSE ($0.0052 \pm 0.0012$) across all five seeds.
 \end{enumerate}
 
 \section{Related Work \& Architectural Synthesis}
-Dual-Interaction Wave Mechanics unifies four distinct modeling paradigms that have historically evolved along separate theoretical tracks (Table~\ref{tab:synthesis}):
+Dual-Interaction Wave Dynamics unifies five distinct computational paradigms that have historically evolved along separate theoretical tracks (Table~\ref{tab:synthesis}):
 
 \begin{table}[t]
 \centering
@@ -192,6 +192,7 @@ Dual-Interaction Wave Mechanics unifies four distinct modeling paradigms that ha
 Transformers~\cite{vaswani2017} & Real dot-product attention & None (stateless window) & Heuristic encoding & None \\
 Neural ODEs~\cite{chen2018neuralode} & None (pointwise vector field) & Numerical ODE solver & Adaptive step solver & Arbitrary vector field \\
 SSMs (S4 / Mamba)~\cite{gu2022s4,gu2023mamba} & Implicit via recurrence & Real/diagonal ZOH & Step-size $\Delta$ & Real dissipative SSM \\
+Strang Operator Splitting & Fixed unitary step & Trotterized local step & $\mathcal{O}(\Delta t^2)$ splitting error & Alternating $\hat{H}_{\mathrm{hop}},\, \hat{H}_{\mathrm{loc}}$ \\
 Quantum-Inspired NNs~\cite{biamonte2017qml} & Unitary circuit / tensor net & Projective measurement & Discrete circuit depth & Strictly Hermitian ($\hat{H}_0$) \\
 \textbf{Dual-Interaction (Ours)} & \textbf{Phase interference (\texttt{Padong})} & \textbf{Damped coalescence (\texttt{DAWIN})} & \textbf{Exact complex ZOH} & \textbf{Coupled $\hat{H}_0$ \& $\hat{H}_0 - i\hat{\Gamma}$} \\
 \bottomrule
@@ -200,6 +201,7 @@ Quantum-Inspired NNs~\cite{biamonte2017qml} & Unitary circuit / tensor net & Pro
 \end{table}
 
 \begin{itemize}
+    \item \textbf{Operator-Splitting and Exponential Integrators:} Classical Lie--Trotter and Strang splitting alternate unitary spatial propagation with local dissipative steps. Across irregular or large intervals $\Delta t_n$, non-commuting spatial and nonlinear terms induce $\mathcal{O}(\Delta t_n^2)$ splitting errors (Table~\ref{tab:stage3_diagnostics}). DIWD replaces fixed analytical splitting with a learnable phase-coherence operator (\texttt{PadongInterference}) coupled to an exact complex ZOH integrator (\texttt{DAWINLinear}).
     \item \textbf{Transformers and Attention Mechanisms:} Self-attention~\cite{vaswani2017} computes pairwise real-valued inner products across discrete tokens. It treats an input sequence as an unordered set augmented by external positional embeddings. While expressive for discrete relational routing, standard attention lacks complex phase interference and native continuous-time dissipative state integration. \texttt{PadongInterference}~\cite{yu2026padong} generalizes relational mixing into phase-coherent internal wave superposition, while \texttt{DAWINLinear} handles sequential dissipative wave integration.
     \item \textbf{Neural Ordinary Differential Equations:} Neural ODEs~\cite{chen2018neuralode} evolve continuous-time trajectories using parameterized vector fields and numerical solvers (such as RK4 or Dormand--Prince). However, numerical ODE solvers suffer from step-size stiffness and stability violations when observation intervals $\Delta t_n$ span multiple orders of magnitude (Figure~\ref{fig:diagnostics}a). They also lack an explicit internal interference operator across constituent sub-waves.
     \item \textbf{Structured State-Space Models (S4 and Mamba):} Modern SSMs~\cite{gu2022s4,gu2023mamba} discretize continuous dynamics via Zero-Order Hold to achieve strong long-range efficiency. Yet SSMs rely primarily on real-valued or purely diagonal state decay to compress history into a Markovian state. They omit explicit internal phase-interference superposition among sub-waves. Our framework bridges this gap by pairing complex-valued non-Hermitian integration (\texttt{DAWINLinear}~\cite{yu2026dawin}) with unitary internal interference (\texttt{PadongInterference}).
@@ -207,11 +209,14 @@ Quantum-Inspired NNs~\cite{biamonte2017qml} & Unitary circuit / tensor net & Pro
 \end{itemize}
 
 \section{Conclusion}
-Balancing rich relational interactions across distributed elements while consolidating incoming signals into a stable, localized state remains a foundational challenge across both physical science and machine learning. In this paper, we proposed \emph{Dual-Interaction Wave Mechanics} (DIWM) to attack this conceptual divide from first principles. The guiding idea separates intensity-modulating internal superposition (\texttt{PadongInterference}) from dissipative external wave integration (\texttt{DAWINLinear}).
+Balancing rich relational interactions across distributed elements while consolidating incoming signals into a stable, localized state remains a foundational challenge across both physical science and machine learning. In this paper, we proposed \emph{Dual-Interaction Wave Dynamics} (DIWD) to attack this conceptual divide from first principles. The guiding idea separates intensity-modulating internal superposition (\texttt{PadongInterference}) from dissipative external wave integration (\texttt{DAWINLinear}).
 
 Through formal spectral proofs, an exact ZOH discretization for driven conditional wave equations, and cross-disciplinary diagnostic benchmarks, we demonstrated that separating these two dynamical regimes eliminates numerical instability under irregular sampling intervals while preserving phase-coherent relational structure. This dual framework provides physicists with an exact, closed-form continuous-time propagator for dissipative open wave systems. Simultaneously, it equips machine learning with a principled physical foundation for asynchronous sequence modeling.
 
 Future work will scale this dual-interaction calculus to multi-scale hierarchical wave architectures and high-dimensional spatiotemporal fields. Source code, reproducible diagnostic benchmarks, and the Zenodo archival release are available at \url{https://github.com/yumakemore/DIWM} and \url{https://doi.org/10.5281/zenodo.25557870}.
+
+\section*{Data Availability and Reproducibility}
+All simulation scripts, random seeds ($0$--$4$), solver tolerances ($\mathrm{rtol}=10^{-8}$, $\mathrm{atol}=10^{-10}$, $N_{\mathrm{sub}} \in \{1,10,50,200\}$), and figure/table generation pipelines are openly archived at \url{https://github.com/yumakemore/DIWM} and \url{https://doi.org}.
 
 \begin{thebibliography}{99}
 
@@ -282,7 +287,7 @@ Because a general non-Hermitian operator may be non-normal or defective, we assu
 \begin{equation}
 \Psi(t_n) = e^{\mathbf{A}\Delta t_n}\Psi(t_{n-1}) + \mathbf{A}^{-1}\big(e^{\mathbf{A}\Delta t_n} - I_d\big)\mathbf{B}_0\psi_n, \quad \mathbf{A}^{-1}\big(e^{\mathbf{A}\Delta t_n} - I_d\big) = \operatorname{diag}\!\left(\frac{1 - e^{(-\gamma + i\omega)\Delta t_n}}{\gamma - i\omega}\right),
 \end{equation}
-recovering Definition~2 identically. This rigorously proves exact ZOH propagation and dissipative amplitude contraction, whereas full density-matrix off-diagonal decoherence and pointer-state einselection motivate the architecture without being directly implied by $\operatorname{diag}(|\Psi(t_n)|^2)$.
+recovering Definition~3 identically. This rigorously proves exact ZOH propagation and dissipative amplitude contraction, whereas full density-matrix off-diagonal decoherence and pointer-state einselection motivate the architecture without being directly implied by $\operatorname{diag}(|\Psi(t_n)|^2)$.
 
 \endgroup\vspace{2pt}
 \section{Physics-to-Machine Learning Terminology Mapping}
