@@ -1,86 +1,86 @@
 \begin{tikzpicture}[
     >=Stealth,
-    font=\small,
+    font=\normalsize,
     wavebox/.style={
         rectangle, rounded corners=4pt, draw=blue!65!black, fill=blue!6,
-        thick, minimum width=2.2cm, minimum height=0.8cm, align=center
+        thick, minimum width=2.4cm, minimum height=0.85cm, align=center
     },
     unitarybox/.style={
         rectangle, rounded corners=5pt, draw=teal!75!black, fill=teal!8,
-        thick, minimum width=3.6cm, minimum height=1.15cm, align=center
+        thick, minimum width=5.6cm, minimum height=1.35cm, align=center
     },
     dissipbox/.style={
         rectangle, rounded corners=5pt, draw=purple!75!black, fill=purple!8,
-        thick, minimum width=4.0cm, minimum height=1.25cm, align=center
+        thick, minimum width=5.8cm, minimum height=1.4cm, align=center
     },
     statebox/.style={
         rectangle, rounded corners=4pt, draw=orange!80!black, fill=orange!10,
-        thick, minimum width=2.4cm, minimum height=0.85cm, align=center
+        thick, minimum width=2.9cm, minimum height=0.95cm, align=center
     },
     regime/.style={
         rectangle, rounded corners=7pt, draw=gray!55, dashed, thick, inner sep=12pt
     }
 ]
 
-% --- Left Regime: Intra-Particle Unitary Internal Interference ---
+% --- Top Regime: Intra-Particle Unitary Internal Interference ---
 \node[wavebox] (sub1) {$\psi_1 = A_1 e^{i\phi_1}$};
-\node[wavebox, right=0.35cm of sub1] (sub2) {$\psi_2 = A_2 e^{i\phi_2}$};
-\node[right=0.25cm of sub2] (dots) {$\cdots$};
-\node[wavebox, right=0.25cm of dots] (subL) {$\psi_L = A_L e^{i\phi_L}$};
+\node[wavebox, right=0.55cm of sub1] (sub2) {$\psi_2 = A_2 e^{i\phi_2}$};
+\node[right=0.45cm of sub2] (dots) {$\cdots$};
+\node[wavebox, right=0.45cm of dots] (subL) {$\psi_L = A_L e^{i\phi_L}$};
 
-\node[unitarybox, below=1.15cm of $(sub2.south)!0.5!(dots.south)$] (padong) {
-    \textbf{\texttt{PadongInterference}}\\
-    $\tilde{\psi}_j = \sum_{k=1}^{L} \kappa_{jk}(\Delta\phi_{jk})\,\psi_k$\\[2pt]
-    \scriptsize Unitary Generator $\hat{H}_0$ ($\partial_t \|\Psi\|_2^2 = 0$)
+\node[unitarybox, below=1.2cm of $(sub2.south)!0.5!(dots.south)$] (padong) {
+    \textbf{\texttt{PadongInterference}}\\[2pt]
+    $\tilde{\psi}_j = \sum_{k=1}^{L} \kappa_{jk}(\Delta\phi_{jk})\,\psi_k$\\[3pt]
+    \small Unitary Generator $\hat{H}_0$ ($\partial_t \|\Psi\|_2^2 = 0$)
 };
 
 % Arrows for splitting & interference
-\draw[->, thick, teal!75!black] (sub1.south) -- ++(0,-0.35) -| ([xshift=-0.9cm]padong.north);
-\draw[->, thick, teal!75!black] (sub2.south) -- ([xshift=-0.25cm]padong.north);
-\draw[->, thick, teal!75!black] (subL.south) -- ++(0,-0.35) -| ([xshift=0.9cm]padong.north);
+\draw[->, thick, teal!75!black] (sub1.south) -- ++(0,-0.38) -| ([xshift=-1.4cm]padong.north);
+\draw[->, thick, teal!75!black] (sub2.south) -- ([xshift=-0.35cm]padong.north);
+\draw[->, thick, teal!75!black] (subL.south) -- ++(0,-0.38) -| ([xshift=1.4cm]padong.north);
 
 % Coherent self-interference feedback arc
-\draw[<->, thick, teal!65!black, bend left=20] (sub1.north) to node[above, font=\scriptsize] {Internal Phase-Coherent Splitting ($\Delta\phi_{jk}$)} (subL.north);
+\draw[<->, thick, teal!65!black, bend left=16] (sub1.north) to node[above=2pt, font=\small] {Internal Phase-Coherent Splitting ($\Delta\phi_{jk} = \phi_j - \phi_k$)} (subL.north);
 
-% --- Right Regime: Inter-Particle Non-Hermitian External Integration ---
-\node[statebox, right=2.8cm of padong] (prev_state) {
+% --- Bottom Regime: Inter-Particle Non-Hermitian External Integration ---
+\node[statebox, below=2.3cm of padong, xshift=-4.4cm] (prev_state) {
     Forming Particle\\
     $\Psi(t_{n-1})$
 };
 
-\node[dissipbox, right=1.35cm of prev_state] (dawin) {
-    \textbf{\texttt{DAWINLinear}}\\
-    $e^{(-\gamma + i\omega)\Delta t_n}\!\odot\!\Psi(t_{n-1}) + \mathbf{B}(\Delta t_n)\tilde{\psi}_n$\\[2pt]
-    \scriptsize Non-Hermitian $\hat{H}_{\mathrm{eff}} = \hat{H}_0 - i\hat{\Gamma}$
+\node[dissipbox, right=1.3cm of prev_state] (dawin) {
+    \textbf{\texttt{DAWINLinear}}\\[2pt]
+    $e^{(-\gamma + i\omega)\Delta t_n}\!\odot\!\Psi(t_{n-1}) + \mathbf{B}(\Delta t_n)\tilde{\psi}_n$\\[3pt]
+    \small Non-Hermitian $\hat{H}_{\mathrm{eff}} = \hat{H}_0 - i\hat{\Gamma}$
 };
 
-\node[statebox, right=2.4cm of dawin] (next_state) {
+\node[statebox, right=1.8cm of dawin] (next_state) {
     Localized Pointer\\
     State $\Psi(t_n)$
 };
 
 % Continuous time clock input
-\node[above=0.85cm of dawin, align=center, font=\scriptsize\bfseries, purple!80!black] (clock) {
-    Continuous Elapsed Interval\\
-    $\Delta t_n = t_n - t_{n-1} \in \mathbb{R}_{>0}$
+\node[above=0.85cm of dawin, align=center, font=\small\bfseries, purple!80!black] (clock) {
+    Continuous Elapsed Interval $\Delta t_n = t_n - t_{n-1} \in \mathbb{R}_{>0}$
 };
 
-% Connections across integration flow (with clear arrow spacing)
-\draw[->, thick, purple!75!black] (padong.east) -- node[above=2pt, font=\scriptsize, align=center] {External Wave\\$\tilde{\psi}_n$} (prev_state.west);
+% Connection from Regime I down into Regime II
+\draw[->, very thick, purple!75!black] (padong.south) -- ++(0,-0.55) -| node[pos=0.22, above=2pt, font=\small\bfseries] {External Element Wave $\tilde{\psi}_n$} ([xshift=0.35cm]prev_state.north);
+
+% Connections across integration flow
 \draw[->, thick, orange!80!black] (prev_state.east) -- (dawin.west);
 \draw[->, thick, purple!75!black] (clock.south) -- (dawin.north);
-\draw[->, thick, orange!80!black] (dawin.east) -- node[above=2pt, font=\scriptsize, align=center] {$\rho(t_n)=|\Psi(t_n)|^2$} (next_state.west);
+\draw[->, thick, orange!80!black] (dawin.east) -- node[above=2pt, font=\small] {$\rho(t_n)=|\Psi(t_n)|^2$} (next_state.west);
 
-% Recurrence loop back (routed cleanly inside Regime II box above bottom label)
-\draw[->, thick, dashed, orange!75!black] (next_state.south) -- ++(0,-0.65) -| node[pos=0.25, below=2pt, font=\scriptsize] {Sequential External Matter Coalescence ($n \to n+1$)} (prev_state.south);
+% Recurrence loop back
+\draw[->, thick, dashed, orange!75!black] (next_state.south) -- ++(0,-0.65) -| node[pos=0.25, below=2pt, font=\small] {Sequential External Matter Coalescence ($n \to n+1$)} (prev_state.south);
 
-% Dummy anchor point below recurrence loop so Regime II fits cleanly below the loop label
 \coordinate[below=1.15cm of dawin.south] (regime2_bottom);
 
 % --- Background Regime Boxes ---
 \begin{pgfonlayer}{background}
-    \node[regime, fill=teal!3, fit=(sub1)(subL)(padong), label={[teal!80!black, font=\scriptsize\bfseries, yshift=-2pt]below:Regime I: Unitary Internal Interference (Probability Modulation)}] {};
-    \node[regime, fill=purple!3, fit=(prev_state)(dawin)(next_state)(clock)(regime2_bottom), label={[purple!80!black, font=\scriptsize\bfseries, yshift=-2pt]below:Regime II: Non-Hermitian External Integration (Matter Localization)}] {};
+    \node[regime, fill=teal!3, fit=(sub1)(subL)(padong), label={[teal!80!black, font=\small\bfseries, yshift=-2pt]below:Regime I: Unitary Internal Interference (Probability Modulation)}] {};
+    \node[regime, fill=purple!3, fit=(prev_state)(dawin)(next_state)(clock)(regime2_bottom), label={[purple!80!black, font=\small\bfseries, yshift=-2pt]below:Regime II: Non-Hermitian External Integration (Matter Localization)}] {};
 \end{pgfonlayer}
 
 \end{tikzpicture}
