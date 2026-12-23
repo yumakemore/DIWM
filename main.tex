@@ -101,7 +101,7 @@ Translating Axioms~1 and~2 into continuous-time sequence modeling assigns distin
 \label{fig:arch}
 \end{figure}
 
-\subsection{Internal Self-Interference Within the Composite Particle (\texttt{PadongInterference})}
+\subsection{Internal Self-Interference in Composite Waves (\texttt{PadongInterference})}
 Consider an evolving wave trajectory comprising $L$ observations at timestamps $\{t_1, \dots, t_L\}$. Rather than treating observations as isolated vectors, we model the trajectory as a single composite particle wave $\Psi$ split into $L$ coherent internal sub-waves $\{\psi_1, \dots, \psi_L\}$~\cite{yu2026padong}.
 
 \begin{definition}[Internal Phase-Coherent Interference Operator]
@@ -115,7 +115,7 @@ where $\kappa_{jk}$ is a phase-coherence kernel governing constructive ($\Delta 
 All sub-waves belong to the same composite particle. Consequently, $\tilde{\psi}_j$ redistributes existence probability $|\tilde{\psi}_j|^2$ across spectral modes. Constructive interference amplifies phase-consistent trajectories, while destructive interference cancels incoherent perturbations without collapsing the wave packet.
 
 \begin{proposition}[Norm-Preserving Condition for Internal Interference]
-For each mode $c \in \{1,\dots,d\}$, let $K^{(c)} \in \mathbb{C}^{L \times L}$ have entries $K^{(c)}_{jk} = \kappa_{jk,c}(\Delta\phi_{jk,c})$. Modal energy $\sum_{j=1}^L |\tilde{\psi}_{j,c}|^2 = \sum_{k=1}^L |\psi_{k,c}|^2$ is conserved for arbitrary sub-waves if and only if $(K^{(c)})^\dagger K^{(c)} = I_L$. When unconstrained, \texttt{PadongInterference} acts as a phase-dependent mixing operator motivated by unitary superposition rather than a strictly unitary map.
+For each mode $c \in \{1,\dots,d\}$, let $K^{(c)} \in \mathbb{C}^{L \times L}$ have entries $K^{(c)}_{jk} = \kappa_{jk,c}(\Delta\phi_{jk,c})$. Modal energy $\sum_{j=1}^L |\tilde{\psi}_{j,c}|^2 = \sum_{k=1}^L |\psi_{k,c}|^2$ is conserved for arbitrary sub-waves if and only if $(K^{(c)})^\dagger K^{(c)} = I_L$. Without this constraint, the \texttt{PadongInterference} layer acts as a phase-dependent mixing operator motivated by unitary superposition rather than a strictly unitary map.
 \end{proposition}
 \begin{proof}
 Since $\|\tilde{\psi}_{\cdot,c}\|_2^2 = \psi_{\cdot,c}^\dagger (K^{(c)})^\dagger K^{(c)} \psi_{\cdot,c}$, norm preservation for all $\psi_{\cdot,c} \in \mathbb{C}^L$ is equivalent to $(K^{(c)})^\dagger K^{(c)} = I_L$.
