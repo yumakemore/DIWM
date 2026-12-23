@@ -254,13 +254,13 @@ B.~Yu, ``Padong: Continuous-Time Phase-Interference Sequence Modeling,'' Zenodo 
 
 \end{thebibliography}
 
-\appendix
+\appendix\begingroup\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
 \section{Conditional Non-Hermitian Wave Dynamics and Exact ZOH Discretization}
 \label{app:lindblad}
 
 We clarify the exact relationship between the GKSL master equation~\cite{lindblad1976} and the continuous-time zero-order-hold (ZOH) propagation law of \texttt{DAWINLinear}~\cite{yu2026dawin}.
 
-\vspace{-4pt}\subsection{GKSL Decomposition and Conditional (No-Jump) Trajectory Scope}\vspace{-2pt}
+\subsection{GKSL Decomposition and Conditional (No-Jump) Trajectory Scope}
 Under Hermitian Hamiltonian $\hat{H}_0$ and Lindblad jump operators $\{\hat{L}_m\}_{m=1}^K$ ($\gamma_m > 0$), defining $\hat{H}_{\mathrm{eff}} = \hat{H}_0 - \frac{i\hbar}{2}\sum_{m=1}^K \gamma_m \hat{L}_m^\dagger \hat{L}_m = \hat{H}_0 - i\hbar\hat{\Gamma}$ ($\hat{\Gamma} \succ 0$) splits the GKSL equation into continuous non-Hermitian drift and stochastic quantum-jump recycling:
 \begin{equation}
 \frac{d\hat{\rho}}{dt} = -\frac{i}{\hbar}\left(\hat{H}_{\mathrm{eff}}\hat{\rho} - \hat{\rho}\hat{H}_{\mathrm{eff}}^\dagger\right) + \sum_{m=1}^{K} \gamma_m \hat{L}_m \hat{\rho} \hat{L}_m^\dagger.
@@ -272,14 +272,14 @@ i\hbar \frac{d\Psi(t)}{dt} = \hat{H}_{\mathrm{eff}} \Psi(t) + i\hbar\mathbf{B}_0
 \end{equation}
 Thus, \texttt{DAWINLinear} provides the exact ZOH discretization of this driven linear extension motivated by conditional non-Hermitian dynamics rather than a trace-preserving jump-inclusive GKSL channel.
 
-\vspace{-4pt}\subsection{Normal Unitary Diagonalization and Exact ZOH Integration}\vspace{-2pt}
+\subsection{Normal Unitary Diagonalization and Exact ZOH Integration}
 Because a general non-Hermitian operator may be non-normal or defective, we assume $[\hat{H}_0, \hat{\Gamma}] = 0$. Consequently, $\hat{H}_{\mathrm{eff}}$ is normal and admits a complete orthonormal eigenbasis $\{|u_c\rangle\}_{c=1}^d$ with $\hat{H}_0|u_c\rangle = E_c|u_c\rangle$ and $\hat{\Gamma}|u_c\rangle = \gamma_c|u_c\rangle$ ($E_c \in \mathbb{R}$, $\gamma_c > 0$). Setting $\hbar = 1$ and $\omega_c = -E_c$ decouples Equation~\eqref{eq:nonhermitian_schrodinger} into $\dot{\Psi}(t) = \mathbf{A}\Psi(t) + \mathbf{B}_0\psi_{\mathrm{in}}(t)$ with invertible diagonal generator $\mathbf{A} = \operatorname{diag}(-\gamma + i\omega)$. Under a piecewise-constant ZOH input $\psi_n$ over $\Delta t_n > 0$, exact variation-of-constants integration yields
 \begin{equation}
 \Psi(t_n) = e^{\mathbf{A}\Delta t_n}\Psi(t_{n-1}) + \mathbf{A}^{-1}\big(e^{\mathbf{A}\Delta t_n} - I_d\big)\mathbf{B}_0\psi_n, \quad \mathbf{A}^{-1}\big(e^{\mathbf{A}\Delta t_n} - I_d\big) = \operatorname{diag}\!\left(\frac{1 - e^{(-\gamma + i\omega)\Delta t_n}}{\gamma - i\omega}\right),
 \end{equation}
 recovering Definition~2 identically. This rigorously proves exact ZOH propagation and dissipative amplitude contraction, whereas full density-matrix off-diagonal decoherence and pointer-state einselection motivate the architecture without being directly implied by $\operatorname{diag}(|\Psi(t_n)|^2)$.
 
-\newpage
+\endgroup\newpage
 \section{Physics-to-Machine Learning Terminology Mapping}
 \label{app:lexicon}
 
