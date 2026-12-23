@@ -133,14 +133,25 @@ where $\gamma \in \mathbb{R}_{>0}^d$ parameterizes the dissipative spectrum of $
 \end{definition}
 
 \begin{theorem}[Uniform Spectral Boundedness and Perturbation Contraction]
-Let $\gamma_{\min} = \min_c \gamma_c > 0$, $\|\psi_n\|_\infty \le M$, $\|\mathbf{B}(\Delta t_n)\|_\infty \le B_{\max}$, and $c = B_{\max} M$. For any irregular intervals $\{\Delta t_n\}_{n=1}^\infty \subset \mathbb{R}_{>0}$ with $\Delta t_n \ge \Delta t_{\min} > 0$, setting $q = e^{-\gamma_{\min}\Delta t_{\min}} \in (0,1)$:
+Let $\gamma_{\min} = \min_c \gamma_c > 0$, $\|\psi_n\|_\infty \le M$, $\|\mathbf{B}(\Delta t_n)\|_\infty \le B_{\max}$, and $c = B_{\max} M$. For any irregular intervals $\{\Delta t_n\}_{n=1}^\infty \subset \mathbb{R}_{>0}$ bounded below by $\Delta t_n \ge \Delta t_{\min} > 0$, setting $q = e^{-\gamma_{\min}\Delta t_{\min}} \in (0,1)$:
 \begin{enumerate}
-    \item \textbf{Uniform Boundedness:} $\sup_{n \ge 0} \|\Psi(t_n)\|_\infty \le \max\!\left\{\|\Psi(t_0)\|_\infty,\, \frac{B_{\max} M}{1 - e^{-\gamma_{\min}\Delta t_{\min}}}\right\}$, converging to the continuous-time Duhamel integral as $\Delta t_n \to 0^+$.
+    \item \textbf{Uniform Boundedness:} $\sup_{n \ge 0} \|\Psi(t_n)\|_\infty \le \max\!\left\{\|\Psi(t_0)\|_\infty,\, \frac{B_{\max} M}{1 - e^{-\gamma_{\min}\Delta t_{\min}}}\right\}$.
     \item \textbf{Exponential Contraction of Initial-State Perturbations:} Under identical external forcing $\{\psi_n\}$, any initial-state difference satisfies $\|\delta\Psi(t_n)\|_\infty \le e^{-\gamma_{\min}(t_n - t_0)} \|\delta\Psi(t_0)\|_\infty$.
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-Since $\max_c |e^{(-\gamma_c + i\omega_c)\Delta t_n}| \le q < 1$, applying the triangle inequality to Definition~2 gives $\|\Psi(t_n)\|_\infty \le q\|\Psi(t_{n-1})\|_\infty + c$. By induction, $\|\Psi(t_n)\|_\infty \le q^n\|\Psi(t_0)\|_\infty + (1 - q^n)\frac{c}{1-q}$, a convex combination bounded by $\max\{\|\Psi(t_0)\|_\infty, \frac{B_{\max}M}{1 - e^{-\gamma_{\min}\Delta t_{\min}}}\}$. As $\max_k \Delta t_k \to 0^+$ with $\mathbf{B}(\Delta t_k) = \int_0^{\Delta t_k} e^{(-\gamma+i\omega)s}\mathbf{B}_0\,ds$, Riemann sums converge to\begin{equation*}\Psi(t) = e^{(-\gamma+i\omega)(t-t_0)}\Psi(t_0) + \int_{t_0}^t e^{(-\gamma+i\omega)(t-s)}\mathbf{B}_0\psi(s)\,ds.\end{equation*} Under common forcing, inhomogeneous terms cancel, giving $\|\delta\Psi(t_n)\|_\infty \le e^{-\gamma_{\min}(t_n - t_0)}\|\delta\Psi(t_0)\|_\infty$.
+Since $\max_c |e^{(-\gamma_c + i\omega_c)\Delta t_n}| \le q < 1$, applying the triangle inequality to Definition~2 gives $\|\Psi(t_n)\|_\infty \le q\|\Psi(t_{n-1})\|_\infty + c$. By induction, $\|\Psi(t_n)\|_\infty \le q^n\|\Psi(t_0)\|_\infty + (1 - q^n)\frac{c}{1-q}$, a convex combination bounded by $\max\{\|\Psi(t_0)\|_\infty, \frac{B_{\max}M}{1 - e^{-\gamma_{\min}\Delta t_{\min}}}\}$. Under common forcing, inhomogeneous terms cancel, giving $\|\delta\Psi(t_n)\|_\infty \le e^{-\gamma_{\min}(t_n - t_0)}\|\delta\Psi(t_0)\|_\infty$.
+\end{proof}
+
+\begin{proposition}[Continuous-Time Consistency]
+Assume that the external forcing $\psi(s)$ is Riemann-integrable on $[t_0, t]$ with $\|\psi(s)\|_\infty \le M$ and that $\mathbf{B}(\Delta t_k) = \int_0^{\Delta t_k} e^{(-\gamma+i\omega)s}\mathbf{B}_0\,ds$. As the maximum observation interval $\max_k \Delta t_k \to 0^+$, the discrete recurrence of Definition~2 converges to the continuous-time Duhamel integral
+\begin{equation*}
+\Psi(t) = e^{(-\gamma+i\omega)(t-t_0)}\Psi(t_0) + \int_{t_0}^t e^{(-\gamma+i\omega)(t-s)}\mathbf{B}_0\psi(s)\,ds,
+\end{equation*}
+which satisfies $\|\Psi(t)\|_\infty \le \|\Psi(t_0)\|_\infty + \|\mathbf{B}_0\|_\infty M / \gamma_{\min}$.
+\end{proposition}
+\begin{proof}
+Expanding Definition~2 with $\mathbf{B}(\Delta t_k) = \int_0^{\Delta t_k} e^{(-\gamma+i\omega)s}\mathbf{B}_0\,ds$ expresses $\Psi(t_n)$ as a Riemann sum over partitions $\{t_k\}$. Taking $\max_k \Delta t_k \to 0^+$ yields the Duhamel integral, and bounding $\int_{t_0}^t e^{-\gamma_{\min}(t-s)}\,ds \le \gamma_{\min}^{-1}$ gives the uniform continuous-time bound.
 \end{proof}
 
 \section{Cross-Disciplinary Diagnostic Benchmarks}
@@ -254,12 +265,12 @@ Under Hermitian Hamiltonian $\hat{H}_0$ and Lindblad jump operators $\{\hat{L}_m
 \begin{equation}
 \frac{d\hat{\rho}}{dt} = -\frac{i}{\hbar}\left(\hat{H}_{\mathrm{eff}}\hat{\rho} - \hat{\rho}\hat{H}_{\mathrm{eff}}^\dagger\right) + \sum_{m=1}^{K} \gamma_m \hat{L}_m \hat{\rho} \hat{L}_m^\dagger.
 \end{equation}
-In quantum trajectory theory~\cite{ashida2020}, the pure-state wave packet $\Psi(t)$ governed by $-i\hbar^{-1}\hat{H}_{\mathrm{eff}}$ describes the \emph{conditional (no-jump) evolution} between jump events, rather than the full ensemble-averaged GKSL channel. Adding a linear external drive $\mathbf{B}_0\psi_{\mathrm{in}}(t)$ yields the driven conditional wave equation:
+In quantum trajectory theory~\cite{ashida2020}, the pure-state wave packet $\Psi(t)$ governed by $-i\hbar^{-1}\hat{H}_{\mathrm{eff}}$ describes the \emph{conditional (no-jump) evolution} between jump events, rather than the full ensemble-averaged GKSL channel. Adding a linear external drive $\mathbf{B}_0\psi_{\mathrm{in}}(t)$ yields a driven extension motivated by conditional non-Hermitian dynamics:
 \begin{equation}
 i\hbar \frac{d\Psi(t)}{dt} = \hat{H}_{\mathrm{eff}} \Psi(t) + i\hbar\mathbf{B}_0\psi_{\mathrm{in}}(t).
 \label{eq:nonhermitian_schrodinger}
 \end{equation}
-Thus, \texttt{DAWINLinear} provides the exact ZOH discretization of this driven, conditional non-Hermitian wave equation rather than a trace-preserving jump-inclusive GKSL channel.
+Thus, \texttt{DAWINLinear} provides the exact ZOH discretization of this driven linear extension motivated by conditional non-Hermitian dynamics rather than a trace-preserving jump-inclusive GKSL channel.
 
 \subsection{Normal Unitary Diagonalization and Exact ZOH Integration}
 Because a general non-Hermitian operator may be non-normal or defective, we assume $[\hat{H}_0, \hat{\Gamma}] = 0$. Consequently, $\hat{H}_{\mathrm{eff}}$ is normal and admits a complete orthonormal eigenbasis $\{|u_c\rangle\}_{c=1}^d$ with $\hat{H}_0|u_c\rangle = E_c|u_c\rangle$ and $\hat{\Gamma}|u_c\rangle = \gamma_c|u_c\rangle$ ($E_c \in \mathbb{R}$, $\gamma_c > 0$). Setting $\hbar = 1$ and $\omega_c = -E_c$ decouples Equation~\eqref{eq:nonhermitian_schrodinger} into $\dot{\Psi}(t) = \mathbf{A}\Psi(t) + \mathbf{B}_0\psi_{\mathrm{in}}(t)$ with invertible diagonal generator $\mathbf{A} = \operatorname{diag}(-\gamma + i\omega)$. Under a piecewise-constant ZOH input $\psi_n$ over $\Delta t_n > 0$, exact variation-of-constants integration yields

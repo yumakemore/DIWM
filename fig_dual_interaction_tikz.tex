@@ -55,7 +55,7 @@
 };
 
 \node[statebox, right=2.6cm of dawin] (next_state) {
-    Localized Pointer\\
+    Contracted Integrated\\
     State $\Psi(t_n)$
 };
 
@@ -73,14 +73,14 @@
 \draw[->, thick, orange!80!black] (dawin.east) -- node[above=2pt, font=\small] {$\rho(t_n)=|\Psi(t_n)|^2$} (next_state.west);
 
 % Recurrence loop back
-\draw[->, thick, dashed, orange!75!black] (next_state.south) -- ++(0,-0.65) -| node[pos=0.25, below=2pt, font=\small] {Sequential External Matter Coalescence ($n \to n+1$)} (prev_state.south);
+\draw[->, thick, dashed, orange!75!black] (next_state.south) -- ++(0,-0.65) -| node[pos=0.25, below=2pt, font=\small] {Sequential External Wave Integration ($n \to n+1$)} (prev_state.south);
 
 \coordinate[below=1.15cm of dawin.south] (regime2_bottom);
 
 % --- Background Regime Boxes ---
 \begin{pgfonlayer}{background}
     \node[regime, fill=teal!3, fit=(sub1)(subL)(padong), label={[teal!80!black, font=\small\bfseries, yshift=-3pt]below:Regime I: Unitary Internal Interference (Probability Modulation)}] {};
-    \node[regime, fill=purple!3, fit=(prev_state)(dawin)(next_state)(clock)(regime2_bottom), label={[purple!80!black, font=\small\bfseries, yshift=-3pt]below:Regime II: Non-Hermitian External Integration (Matter Localization)}] {};
+    \node[regime, fill=purple!3, fit=(prev_state)(dawin)(next_state)(clock)(regime2_bottom), label={[purple!80!black, font=\small\bfseries, yshift=-3pt]below:Regime II: Non-Hermitian External Integration (Dissipative State Integration)}] {};
 \end{pgfonlayer}
 
 \end{tikzpicture}
