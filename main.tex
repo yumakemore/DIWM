@@ -303,7 +303,7 @@ External Wave Packet & $\psi_n \in \mathbb{C}^d$ & Newly arriving input observat
 Spectral Modes & $c \in \{1, \dots, d\}$ & Hidden channels / latent feature dimensions \\
 Internal Interference & $\mathcal{I}_{\mathrm{int}}$ (\texttt{PadongInterference}) & Intra-sequence relational mixing / phase-dependent feature routing \\
 External Integration & $\mathcal{I}_{\mathrm{ext}}$ (\texttt{DAWINLinear}) & Continuous-time recurrent state update / memory consolidation \\
-Modal Squared-Modulus Intensity & $\rho_c(t) = |\Psi_c(t)|^2$ & Per-channel feature salience / modal activation energy \\
+Modal Squared-Modulus Intensity & $\rho_c(t) = |\Psi_c(t)|^2$ & Per-channel feature salience / channel activation energy \\
 Conditional Survival Weight & $\|\Psi(t)\|_2^2 = \sum_{c=1}^d \rho_c(t)$ & Total squared hidden-state norm ($L_2$ representation energy) \\
 Hermitian Generator & $\hat{H}_0$ ($\omega = -E \in \mathbb{R}^d$) & Norm-preserving unitary phase rotation / oscillatory dynamics \\
 Non-Hermitian Dissipation & $-i\hat{\Gamma}$ ($\gamma \in \mathbb{R}_{>0}^d$) & Exponential forgetting / contractive state-space decay \\
