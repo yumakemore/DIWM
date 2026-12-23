@@ -43,7 +43,7 @@
 \draw[<->, thick, teal!65!black, bend left=16] (sub1.north) to node[above=2pt, font=\small] {Internal Phase-Coherent Splitting ($\Delta\phi_{jk} = \phi_j - \phi_k$)} (subL.north);
 
 % --- Bottom Regime: Inter-Particle Non-Hermitian External Integration ---
-\node[statebox, below=2.3cm of padong, xshift=-4.4cm] (prev_state) {
+\node[statebox, below=3.1cm of padong, xshift=-4.7cm] (prev_state) {
     Forming Particle\\
     $\Psi(t_{n-1})$
 };
@@ -54,7 +54,7 @@
     \small Non-Hermitian $\hat{H}_{\mathrm{eff}} = \hat{H}_0 - i\hat{\Gamma}$
 };
 
-\node[statebox, right=1.8cm of dawin] (next_state) {
+\node[statebox, right=2.6cm of dawin] (next_state) {
     Localized Pointer\\
     State $\Psi(t_n)$
 };
@@ -64,8 +64,8 @@
     Continuous Elapsed Interval $\Delta t_n = t_n - t_{n-1} \in \mathbb{R}_{>0}$
 };
 
-% Connection from Regime I down into Regime II
-\draw[->, very thick, purple!75!black] (padong.south) -- ++(0,-0.55) -| node[pos=0.22, above=2pt, font=\small\bfseries] {External Element Wave $\tilde{\psi}_n$} ([xshift=0.35cm]prev_state.north);
+% Connection from Regime I down into Regime II (routed cleanly between boxes)
+\draw[->, very thick, purple!75!black] (padong.south) -- ++(0,-0.95) -| node[pos=0.22, above=2pt, font=\small\bfseries] {External Element Wave $\tilde{\psi}_n$} ([xshift=0.35cm]prev_state.north);
 
 % Connections across integration flow
 \draw[->, thick, orange!80!black] (prev_state.east) -- (dawin.west);
@@ -79,8 +79,8 @@
 
 % --- Background Regime Boxes ---
 \begin{pgfonlayer}{background}
-    \node[regime, fill=teal!3, fit=(sub1)(subL)(padong), label={[teal!80!black, font=\small\bfseries, yshift=-2pt]below:Regime I: Unitary Internal Interference (Probability Modulation)}] {};
-    \node[regime, fill=purple!3, fit=(prev_state)(dawin)(next_state)(clock)(regime2_bottom), label={[purple!80!black, font=\small\bfseries, yshift=-2pt]below:Regime II: Non-Hermitian External Integration (Matter Localization)}] {};
+    \node[regime, fill=teal!3, fit=(sub1)(subL)(padong), label={[teal!80!black, font=\small\bfseries, yshift=-3pt]below:Regime I: Unitary Internal Interference (Probability Modulation)}] {};
+    \node[regime, fill=purple!3, fit=(prev_state)(dawin)(next_state)(clock)(regime2_bottom), label={[purple!80!black, font=\small\bfseries, yshift=-3pt]below:Regime II: Non-Hermitian External Integration (Matter Localization)}] {};
 \end{pgfonlayer}
 
 \end{tikzpicture}
