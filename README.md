@@ -2,7 +2,7 @@
 
 **Dual-Interaction Wave Mechanics: Internal Interference and External Integration in Physical and Neural Systems**
 
-[![DOI](https://zenodo.org10.5281/zenodo.25557870.svg)](https://doi.org10.5281/zenodo.25557870)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25557870.svg)](https://doi.org/10.5281/zenodo.25557870)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![PyTorch 2.0+](https://img.shields.io/badge/PyTorch-2.0+-ee4c2c.svg)](https://pytorch.org/)
@@ -74,8 +74,9 @@ If you use this theoretical framework, derivation, or diagnostic benchmark suite
   title   = {Dual-Interaction Wave Mechanics: Internal Interference and External Integration in Physical and Neural Systems},
   author  = {Yu, Byunggu},
   year    = {2027},
-  url     = {https://github.com/yumakemore/DIWM},
-  note    = {Preprint and diagnostic code repository}
+  doi     = {10.5281/zenodo.25557870},
+  url     = {https://doi.org/10.5281/zenodo.25557870},
+  note    = {Zenodo Preprint and Code Repository}
 }
 ```
 

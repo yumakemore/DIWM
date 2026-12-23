@@ -9,6 +9,7 @@ authors:
 version: "0.1.0"
 date-released: "2027-03-01"
 license: "MIT"
+doi: "10.5281/zenodo.25557870"
 repository-code: "https://github.com/yumakemore/DIWM"
 keywords:
   - wave mechanics
