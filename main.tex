@@ -5,8 +5,8 @@
 \usepackage{booktabs}
 \usepackage{graphicx}
 \usepackage{tikz}
-\usepackage{hyperref}
 \usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc,decorations.pathmorphing}
+\usepackage{hyperref}
 
 \newtheorem{definition}{Definition}
 \newtheorem{axiom}{Axiom}
@@ -24,6 +24,8 @@
   \texttt{byu@udc.edu} \\
   \textbf{Code \& Benchmarks:} \url{https://github.com/yumakemore/DIWM}
 }
+
+\date{}
 
 \begin{document}
 
@@ -48,6 +50,9 @@ To attack this conceptual fragmentation across both disciplines, we introduce \t
 
 This dual formulation yields reciprocal insights for both physics and AI. For \textbf{physics}, it provides a closed-form, continuous-time operator calculus for open quantum and non-Hermitian wave systems---separating unitary internal phase evolution from dissipative external localization across arbitrary time steps $\Delta t$ (see Appendix~\ref{app:lindblad}). For \textbf{AI}, it establishes an exact physical-to-computational isomorphism (Table~\ref{tab:isomorphism}): an input sequence is modeled as a single evolving particle wave composed of token sub-waves, where \texttt{PadongInterference}~\cite{yu2026padong} computes internal self-interference and \texttt{DAWINLinear}~\cite{yu2026dawin} executes continuous-time external wave integration.
 
+\section{Physical Foundations: Internal Interference vs. External Integration}
+To ensure physical rigor, we ground our dual-interaction framework in the theory of open quantum systems and non-Hermitian wave mechanics~\cite{lindblad1976,ashida2020}, where total state evolution combines unitary Hamiltonian phase propagation with dissipative state contraction.
+
 \begin{table}[t]
 \centering
 \caption{Cross-Disciplinary Isomorphism Between Quantum Wave Mechanics and Continuous-Time Neural Primitives.}
@@ -64,9 +69,6 @@ External Wave Convergence & Non-Hermitian damping ($\hat{H}_{\text{eff}}$) & Loc
 \end{tabular}%
 }
 \end{table}
-
-\section{Physical Foundations: Internal Interference vs.\ External Integration}
-To ensure physical rigor, we ground our dual-interaction framework in the theory of open quantum systems and non-Hermitian wave mechanics~\cite{lindblad1976,ashida2020}, where total state evolution combines unitary Hamiltonian phase propagation with dissipative state contraction.
 
 \begin{axiom}[Universal Matter-Wave Representation]
 Every physical entity and composite sequence state exists fundamentally as a complex-valued wave packet $\Psi(t) \in \mathbb{C}^d$ parameterized by real amplitude $A(t) \in \mathbb{R}_{\ge 0}^d$ and phase $\phi(t) \in \mathbb{R}^d$, such that $\Psi(t) = A(t) \odot \exp(i\phi(t))$, where $\rho(t) = |\Psi(t)|^2$ denotes the existence probability density.
@@ -85,13 +87,13 @@ In standard quantum mechanics, pure unitary evolution cannot produce classical l
 \end{remark}
 
 \section{Mathematical Isomorphism in Sequence Modeling}
-Translating Axioms~1 and~2 into continuous-time sequence modeling assigns distinct, non-overlapping mathematical operators to internal intra-sequence relational mixing and external sequential state accretion, as illustrated in Figure~\ref{fig:dual_arch}.
+Translating Axioms~1 and~2 into continuous-time sequence modeling assigns distinct, non-overlapping mathematical operators to internal intra-sequence relational mixing and external sequential state accretion, as illustrated in Figure~\ref{fig:arch}.
 
 \begin{figure}[t]
 \centering
 \resizebox{\textwidth}{!}{\input{fig_dual_interaction_tikz.tex}}
-\caption{Coupled Dual-Interaction Wave Architecture illustrating Regime I (unitary internal interference via \texttt{PadongInterference}) feeding into Regime II (non-Hermitian continuous-time external integration via \texttt{DAWINLinear}).}
-\label{fig:dual_arch}
+\caption{Coupled Dual-Interaction Wave Architecture illustrating Regime~I (unitary internal interference via \texttt{PadongInterference}) feeding into Regime~II (non-Hermitian continuous-time external integration via \texttt{DAWINLinear}).}
+\label{fig:arch}
 \end{figure}
 
 \subsection{Internal Self-Interference Within the Sequence Particle (\texttt{PadongInterference})}
@@ -121,11 +123,11 @@ where $\gamma \in \mathbb{R}_{>0}^d$ parameterizes the dissipative spectrum of $
 \begin{theorem}[Spectral Localization and Asymptotic Stability]
 Let $\gamma_{\min} = \min_{c} \gamma_c > 0$ denote the minimum dissipation rate of $\hat{\Gamma}$, and assume uniformly bounded external wave packets $\|\psi_n\|_\infty \le M$ and coupling operator $\|\mathbf{B}(\Delta t_n)\|_\infty \le B_{\max}$. Then for any sequence of irregular continuous time intervals $\{\Delta t_n\}_{n=1}^\infty \subset \mathbb{R}_{>0}$:
 \begin{enumerate}
-    \item \textbf{Uniform Boundedness:} The coalesced particle state satisfies
+    \item \textbf{Uniform Boundedness:} For $\Delta t_n \ge \Delta t_{\min} > 0$, the coalesced particle state satisfies
     \begin{equation*}
-    \sup_{n} \|\Psi(t_n)\|_\infty \le \max\!\left(\|\Psi(t_0)\|_\infty,\, \frac{B_{\max} M}{1 - e^{-\gamma_{\min}\Delta t_{\min}}}\right)
+    \sup_{n} \|\Psi(t_n)\|_\infty \le \max\!\left(\|\Psi(t_0)\|_\infty,\, \frac{B_{\max} M}{1 - e^{-\gamma_{\min}\Delta t_{\min}}}\right),
     \end{equation*}
-    for $\Delta t_n \ge \Delta t_{\min} > 0$, and converges smoothly to continuous-time integral form as $\Delta t_n \to 0^+$.
+    and converges smoothly to continuous-time integral form as $\Delta t_n \to 0^+$.
     \item \textbf{Exponential Decoherence of Stale Perturbations:} Any perturbation $\delta\Psi(t_0)$ decays strictly as $\|\delta\Psi(t_n)\|_\infty \le e^{-\gamma_{\min}(t_n - t_0)} \|\delta\Psi(t_0)\|_\infty$, guaranteeing localized pointer-state convergence without numerical blow-up.
 \end{enumerate}
 \end{theorem}
@@ -151,24 +153,7 @@ To empirically validate Dual-Interaction Wave Mechanics across both physics and 
 \label{fig:diagnostics}
 \end{figure}
 
-\begin{table}[t]
-\centering
-\caption{Cross-Disciplinary Diagnostic Ablations: Internal Interference vs.\ External Integration (5-Seed Mean $\pm$ Std).}
-\label{tab:stage3_diagnostics}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}lcc@{}}
-\toprule
-\textbf{Model Variant} & \textbf{Internal Interference MSE $\downarrow$} & \textbf{External Integration MSE $\downarrow$} \\
-\midrule
-Dual-Interaction (Full) & $0.0051 \pm 0.0025$ & $0.0003 \pm 0.0001$ \\
-External Integration Only (No Internal Interference) & $0.3083 \pm 0.0552$ & $0.0001 \pm 0.0001$ \\
-Internal Interference Only (No External Integration) & $0.0019 \pm 0.0012$ & $0.0430 \pm 0.0026$ \\
-\midrule
-\multicolumn{3}{@{}l}{\footnotesize Physics Lattice Relative Error: \texttt{DAWINLinear} ZOH $= 0.0000$ vs.\ Coarse RK4 $= 18397.3770$.} \\
-\bottomrule
-\end{tabular}%
-}
-\end{table}
+\input{stage3_results_table.tex}
 
 \begin{enumerate}
     \item \textbf{Open Quantum \& Non-Hermitian Lattice Simulation (Physics Benchmark):} Across irregular observation intervals $\Delta t_n \in [0.005, 2.5]$, coarse fixed-step RK4 integration exceeds its numerical stability region and diverges catastrophically (mean relative error $= 18397.3770$; Figure~\ref{fig:diagnostics}a). By contrast, \texttt{DAWINLinear} executes the exact analytical Zero-Order Hold propagator of the conditional GKSL equation (Appendix~\ref{app:lindblad}), achieving $0.0000$ relative state error without sub-stepping.
@@ -177,12 +162,12 @@ Internal Interference Only (No External Integration) & $0.0019 \pm 0.0012$ & $0.
 \end{enumerate}
 
 \section{Related Work \& Architectural Synthesis}
-Dual-Interaction Wave Mechanics unifies four distinct modeling paradigms that have historically evolved along separate theoretical tracks (Table~\ref{tab:related_synthesis}):
+Dual-Interaction Wave Mechanics unifies four distinct modeling paradigms that have historically evolved along separate theoretical tracks (Table~\ref{tab:synthesis}):
 
 \begin{table}[t]
 \centering
 \caption{Architectural Synthesis Comparing Dual-Interaction Wave Mechanics Against Existing Paradigms.}
-\label{tab:related_synthesis}
+\label{tab:synthesis}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lllll@{}}
 \toprule
@@ -252,7 +237,7 @@ Suppose an external particle wave $\psi_n$ arrives at $t_n$ and interacts cohere
 \end{align}
 which recovers Definition~2 (\texttt{DAWINLinear}) identically with coupling operator $\mathbf{B}(\Delta t_n) = \mathrm{diag}\!\left(\frac{1 - e^{(-\gamma + i\omega)\Delta t_n}}{\gamma - i\omega}\right)\mathbf{B}_0$. Moreover, taking the outer product $\hat{\rho}_{\mathrm{diag}}(t_n) = \mathrm{diag}(|\Psi(t_n)|^2)$ reproduces the pointer-state diagonalization of the reduced density matrix under einselection~\cite{zurek2003}, proving that \texttt{DAWINLinear} is an exact, closed-form continuous-time integrator for non-Hermitian open wave systems.
 
-\begin{thebibliography}{15}
+\begin{thebibliography}{99}
 
 \bibitem{debroglie1924}
 L.~de~Broglie, ``Recherches sur la th\'eorie des quanta,'' Ph.D. thesis, Universit\'e de Paris, \emph{Annales de Physique}, vol.~10, no.~3, pp.~22--128, 1925.
@@ -276,7 +261,7 @@ W.~H.~Zurek, ``Decoherence, einselection, and the quantum origins of the classic
 Y.~Ashida, Z.~Gong, and M.~Ueda, ``Non-Hermitian physics,'' \emph{Advances in Physics}, vol.~69, no.~3, pp.~249--435, 2020.
 
 \bibitem{vaswani2017}
-A.~Vaswani, N.~Shazeer, N.~Parmar, J.~Uszkoreit, L.~Jones, A.~N.~Gomez, {\L}.~Kaiser, and I.~Polosukhin, ``Attention is all you need,'' in \emph{Advances in Neural Information Processing Systems (NeurIPS)}, vol.~30, pp.~5998--6008, 2017.
+A.~Vaswani, N.~Shazeer, N.~Parmar, J.~Uszkoreit, L.~Jones, A.~N.~Gomez, L.~Kaiser, and I.~Polosukhin, ``Attention is all you need,'' in \emph{Advances in Neural Information Processing Systems (NeurIPS)}, vol.~30, pp.~5998--6008, 2017.
 
 \bibitem{chen2018neuralode}
 R.~T.~Q.~Chen, Y.~Rubanova, J.~Bettencourt, and D.~K.~Duvenaud, ``Neural ordinary differential equations,'' in \emph{Advances in Neural Information Processing Systems (NeurIPS)}, vol.~31, pp.~6571--6583, 2018.
@@ -294,7 +279,7 @@ J.~Biamonte, P.~Wittek, N.~Pancotti, P.~Rebentrost, N.~Wiebe, and S.~Lloyd, ``Qu
 B.~Yu and J.~Kim, ``Damped Atomic Wave Integration Neurons (DAWIN): Unifying Spatiotemporal Neural Waves and Continuous-Time State Space Models,'' \emph{arXiv preprint arXiv:2611.30025}, 2026.
 
 \bibitem{yu2026padong}
-B.~Yu, ``Padong: Continuous-Time Phase-Interference Sequence Modeling,'' Zenodo Preprint, DOI: \href{https://doi.org/10.5281/zenodo.25516008}{10.5281/zenodo.25516008}, 2026.
+B.~Yu, ``Padong: Continuous-Time Phase-Interference Sequence Modeling,'' Zenodo Preprint, DOI: 10.5281/zenodo.25516008, 2026.
 
 \end{thebibliography}
 
