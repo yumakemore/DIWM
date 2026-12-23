@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software or theoretical framework, please cite it as below."
+type: software
+title: "Dual-Interaction Wave Mechanics: Internal Interference and External Integration in Physical and Neural Systems"
+authors:
+  - family-names: "Yu"
+    given-names: "Byunggu"
+    affiliation: "University of the District of Columbia"
+version: "0.1.0"
+date-released: "2027-03-01"
+license: "MIT"
+repository-code: "https://github.com/yumakemore/Dual-Interaction-Wave-Mechanics"
+keywords:
+  - wave mechanics
+  - non-Hermitian physics
+  - open quantum systems
+  - Lindblad master equation
+  - continuous-time neural networks
+  - sequence modeling
