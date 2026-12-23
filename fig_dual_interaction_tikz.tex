@@ -64,8 +64,8 @@
     Continuous Elapsed Interval $\Delta t_n = t_n - t_{n-1} \in \mathbb{R}_{>0}$
 };
 
-% Connection from Regime I down into Regime II (routed outside left of Regime I caption)
-\draw[->, very thick, purple!75!black] (padong.west) -- ++(-2.05,0) |- ([yshift=0.55cm]prev_state.north) -- node[right=2pt, font=\small\bfseries] {External Wave $\tilde{\psi}_n$} (prev_state.north);
+% Connection from Regime I down into Regime II (routed completely outside left border of both regimes)
+\draw[->, very thick, purple!75!black] (padong.west) -- ++(-3.75,0) |- node[pos=0.25, left=3pt, font=\small\bfseries, align=right] {External\\Wave $\tilde{\psi}_n$} (prev_state.west);
 
 % Connections across integration flow
 \draw[->, thick, orange!80!black] (prev_state.east) -- (dawin.west);
