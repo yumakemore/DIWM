@@ -204,11 +204,57 @@ Quantum-Inspired NNs~\cite{biamonte2017qml} & Unitary circuit / tensor net & Pro
 \end{itemize}
 
 \section{Conclusion}
-The problem of unifying delocalized coherent superposition with continuous-time state localization attracts considerable attention across physics and machine learning. In this paper, we proposed \emph{Dual-Interaction Wave Mechanics} (DIWM) to attack this conceptual divide from first principles. Our guiding idea separates probability-modulating internal superposition (\texttt{PadongInterference}) from matter-forming external coalescence (\texttt{DAWINLinear}).
+Balancing rich relational interactions across distributed elements while consolidating incoming signals into a stable, localized state remains a foundational challenge across both physical science and machine learning. In this paper, we proposed \emph{Dual-Interaction Wave Mechanics} (DIWM) to attack this conceptual divide from first principles. Our guiding idea separates probability-modulating internal superposition (\texttt{PadongInterference}) from matter-forming external coalescence (\texttt{DAWINLinear}).
 
 Through formal spectral proofs, an exact GKSL master equation correspondence, and cross-disciplinary diagnostic benchmarks, we demonstrated that separating these two dynamical regimes eliminates numerical instability under irregular sampling intervals while preserving phase-coherent relational structure. This dual framework provides physicists with an exact, closed-form continuous-time propagator for dissipative open wave systems. Simultaneously, it equips machine learning with a principled physical foundation for asynchronous sequence modeling.
 
 Future work will scale this dual-interaction calculus to multi-scale hierarchical wave architectures and high-dimensional spatiotemporal fields. Source code, reproducible diagnostic benchmarks, and the Zenodo archival release are available at \url{https://github.com/yumakemore/DIWM} and \url{https://doi.org/10.5281/zenodo.25557870}.
+
+\begin{thebibliography}{99}
+
+\bibitem{debroglie1924}
+L.~de~Broglie, ``Recherches sur la th\'eorie des quanta,'' Ph.D. thesis, Universit\'e de Paris, \emph{Annales de Physique}, vol.~10, no.~3, pp.~22--128, 1925.
+
+\bibitem{schrodinger1926}
+E.~Schr\"odinger, ``An undulatory theory of the mechanics of atoms and molecules,'' \emph{Physical Review}, vol.~28, no.~6, pp.~1049--1070, 1926.
+
+\bibitem{lindblad1976}
+G.~Lindblad, ``On the generators of quantum dynamical semigroups,'' \emph{Communications in Mathematical Physics}, vol.~48, no.~2, pp.~119--130, 1976.
+
+\bibitem{grw1986}
+G.~C.~Ghirardi, A.~Rimini, and T.~Weber, ``Unified dynamics for microscopic and macroscopic systems,'' \emph{Physical Review D}, vol.~34, no.~2, pp.~470--491, 1986.
+
+\bibitem{arndt1999}
+M.~Arndt, O.~Nairz, J.~Vos-Andreae, C.~Keller, G.~van~der~Zouw, and A.~Zeilinger, ``Wave--particle duality of $\mathrm{C}_{60}$ molecules,'' \emph{Nature}, vol.~401, no.~6754, pp.~680--682, 1999.
+
+\bibitem{zurek2003}
+W.~H.~Zurek, ``Decoherence, einselection, and the quantum origins of the classical,'' \emph{Reviews of Modern Physics}, vol.~75, no.~3, pp.~715--775, 2003.
+
+\bibitem{ashida2020}
+Y.~Ashida, Z.~Gong, and M.~Ueda, ``Non-Hermitian physics,'' \emph{Advances in Physics}, vol.~69, no.~3, pp.~249--435, 2020.
+
+\bibitem{vaswani2017}
+A.~Vaswani, N.~Shazeer, N.~Parmar, J.~Uszkoreit, L.~Jones, A.~N.~Gomez, L.~Kaiser, and I.~Polosukhin, ``Attention is all you need,'' in \emph{Advances in Neural Information Processing Systems (NeurIPS)}, vol.~30, pp.~5998--6008, 2017.
+
+\bibitem{chen2018neuralode}
+R.~T.~Q.~Chen, Y.~Rubanova, J.~Bettencourt, and D.~K.~Duvenaud, ``Neural ordinary differential equations,'' in \emph{Advances in Neural Information Processing Systems (NeurIPS)}, vol.~31, pp.~6571--6583, 2018.
+
+\bibitem{gu2022s4}
+A.~Gu, K.~Goel, and C.~R\'e, ``Efficiently modeling long sequences with structured state spaces,'' in \emph{International Conference on Learning Representations (ICLR)}, 2022.
+
+\bibitem{gu2023mamba}
+A.~Gu and T.~Dao, ``Mamba: Linear-time sequence modeling with selective state spaces,'' in \emph{First Conference on Language Modeling (COLM)}, 2024.
+
+\bibitem{biamonte2017qml}
+J.~Biamonte, P.~Wittek, N.~Pancotti, P.~Rebentrost, N.~Wiebe, and S.~Lloyd, ``Quantum machine learning,'' \emph{Nature}, vol.~549, no.~7671, pp.~195--202, 2017.
+
+\bibitem{yu2026dawin}
+B.~Yu and J.~Kim, ``Damped Atomic Wave Integration Neurons (DAWIN): Unifying Spatiotemporal Neural Waves and Continuous-Time State Space Models,'' \emph{arXiv preprint arXiv:2611.30025}, 2026.
+
+\bibitem{yu2026padong}
+B.~Yu, ``Padong: Continuous-Time Phase-Interference Sequence Modeling,'' Zenodo Preprint, DOI: 10.5281/zenodo.25516008, 2026.
+
+\end{thebibliography}
 
 \appendix
 \section{Derivation of the Lindblad-to-\texttt{DAWINLinear} Correspondence}
@@ -263,7 +309,7 @@ Taking the outer product $\hat{\rho}_{\mathrm{diag}}(t_n) = \mathrm{diag}(|\Psi(
 
 In accordance with the terminology convention stated in Section~1, Table~\ref{tab:lexicon} provides a systematic cross-disciplinary mapping between the primary physical nomenclature used throughout this paper and its corresponding terminology in machine learning and sequence modeling.
 
-\begin{table}[h]
+\begin{table}[t]
 \centering
 \caption{Cross-Disciplinary Lexicon Mapping Primary Physics Terminology to Machine Learning Equivalents.}
 \label{tab:lexicon}
@@ -287,51 +333,5 @@ Incoherent Perturbations & $\delta\Psi(t_0)$ & Uncorrelated input noise / stale 
 \end{tabular}%
 }
 \end{table}
-
-\begin{thebibliography}{99}
-
-\bibitem{debroglie1924}
-L.~de~Broglie, ``Recherches sur la th\'eorie des quanta,'' Ph.D. thesis, Universit\'e de Paris, \emph{Annales de Physique}, vol.~10, no.~3, pp.~22--128, 1925.
-
-\bibitem{schrodinger1926}
-E.~Schr\"odinger, ``An undulatory theory of the mechanics of atoms and molecules,'' \emph{Physical Review}, vol.~28, no.~6, pp.~1049--1070, 1926.
-
-\bibitem{lindblad1976}
-G.~Lindblad, ``On the generators of quantum dynamical semigroups,'' \emph{Communications in Mathematical Physics}, vol.~48, no.~2, pp.~119--130, 1976.
-
-\bibitem{grw1986}
-G.~C.~Ghirardi, A.~Rimini, and T.~Weber, ``Unified dynamics for microscopic and macroscopic systems,'' \emph{Physical Review D}, vol.~34, no.~2, pp.~470--491, 1986.
-
-\bibitem{arndt1999}
-M.~Arndt, O.~Nairz, J.~Vos-Andreae, C.~Keller, G.~van~der~Zouw, and A.~Zeilinger, ``Wave--particle duality of $\mathrm{C}_{60}$ molecules,'' \emph{Nature}, vol.~401, no.~6754, pp.~680--682, 1999.
-
-\bibitem{zurek2003}
-W.~H.~Zurek, ``Decoherence, einselection, and the quantum origins of the classical,'' \emph{Reviews of Modern Physics}, vol.~75, no.~3, pp.~715--775, 2003.
-
-\bibitem{ashida2020}
-Y.~Ashida, Z.~Gong, and M.~Ueda, ``Non-Hermitian physics,'' \emph{Advances in Physics}, vol.~69, no.~3, pp.~249--435, 2020.
-
-\bibitem{vaswani2017}
-A.~Vaswani, N.~Shazeer, N.~Parmar, J.~Uszkoreit, L.~Jones, A.~N.~Gomez, L.~Kaiser, and I.~Polosukhin, ``Attention is all you need,'' in \emph{Advances in Neural Information Processing Systems (NeurIPS)}, vol.~30, pp.~5998--6008, 2017.
-
-\bibitem{chen2018neuralode}
-R.~T.~Q.~Chen, Y.~Rubanova, J.~Bettencourt, and D.~K.~Duvenaud, ``Neural ordinary differential equations,'' in \emph{Advances in Neural Information Processing Systems (NeurIPS)}, vol.~31, pp.~6571--6583, 2018.
-
-\bibitem{gu2022s4}
-A.~Gu, K.~Goel, and C.~R\'e, ``Efficiently modeling long sequences with structured state spaces,'' in \emph{International Conference on Learning Representations (ICLR)}, 2022.
-
-\bibitem{gu2023mamba}
-A.~Gu and T.~Dao, ``Mamba: Linear-time sequence modeling with selective state spaces,'' in \emph{First Conference on Language Modeling (COLM)}, 2024.
-
-\bibitem{biamonte2017qml}
-J.~Biamonte, P.~Wittek, N.~Pancotti, P.~Rebentrost, N.~Wiebe, and S.~Lloyd, ``Quantum machine learning,'' \emph{Nature}, vol.~549, no.~7671, pp.~195--202, 2017.
-
-\bibitem{yu2026dawin}
-B.~Yu and J.~Kim, ``Damped Atomic Wave Integration Neurons (DAWIN): Unifying Spatiotemporal Neural Waves and Continuous-Time State Space Models,'' \emph{arXiv preprint arXiv:2611.30025}, 2026.
-
-\bibitem{yu2026padong}
-B.~Yu, ``Padong: Continuous-Time Phase-Interference Sequence Modeling,'' Zenodo Preprint, DOI: 10.5281/zenodo.25516008, 2026.
-
-\end{thebibliography}
 
 \end{document}
