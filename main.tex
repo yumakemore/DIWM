@@ -52,6 +52,7 @@ This dual formulation yields reciprocal insights for both physics and AI. For \t
 \centering
 \caption{Cross-Disciplinary Isomorphism Between Quantum Wave Mechanics and Continuous-Time Neural Primitives.}
 \label{tab:isomorphism}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llll@{}}
 \toprule
 \textbf{Physical Entity / Regime} & \textbf{Governing Dynamics} & \textbf{Physical Effect} & \textbf{Neural Primitive} \\
@@ -60,7 +61,8 @@ Composite Wave Packet $\Psi(t)$ & Coupled Schr\"odinger--Lindblad flow & Evolves
 Internal Sub-Waves $\{\psi_k\}$ & Unitary phase superposition ($\hat{U}$) & Redistributes Born probability $|\Psi|^2$ & \texttt{PadongInterference}~\cite{yu2026padong} \\
 External Wave Convergence & Non-Hermitian damping ($\hat{H}_{\text{eff}}$) & Localizes state into pointer particle & \texttt{DAWINLinear} ($\Delta t$)~\cite{yu2026dawin} \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 \section{Physical Foundations: Internal Interference vs.\ External Integration}
@@ -119,7 +121,11 @@ where $\gamma \in \mathbb{R}_{>0}^d$ parameterizes the dissipative spectrum of $
 \begin{theorem}[Spectral Localization and Asymptotic Stability]
 Let $\gamma_{\min} = \min_{c} \gamma_c > 0$ denote the minimum dissipation rate of $\hat{\Gamma}$, and assume uniformly bounded external wave packets $\|\psi_n\|_\infty \le M$ and coupling operator $\|\mathbf{B}(\Delta t_n)\|_\infty \le B_{\max}$. Then for any sequence of irregular continuous time intervals $\{\Delta t_n\}_{n=1}^\infty \subset \mathbb{R}_{>0}$:
 \begin{enumerate}
-    \item \textbf{Uniform Boundedness:} The coalesced particle state satisfies $\sup_{n} \|\Psi(t_n)\|_\infty \le \max\big(\|\Psi(t_0)\|_\infty, \frac{B_{\max} M}{1 - e^{-\gamma_{\min}\Delta t_{\min}}}\big)$ for $\Delta t_n \ge \Delta t_{\min} > 0$, and converges smoothly to continuous-time integral form as $\Delta t_n \to 0^+$.
+    \item \textbf{Uniform Boundedness:} The coalesced particle state satisfies
+    \begin{equation*}
+    \sup_{n} \|\Psi(t_n)\|_\infty \le \max\!\left(\|\Psi(t_0)\|_\infty,\, \frac{B_{\max} M}{1 - e^{-\gamma_{\min}\Delta t_{\min}}}\right)
+    \end{equation*}
+    for $\Delta t_n \ge \Delta t_{\min} > 0$, and converges smoothly to continuous-time integral form as $\Delta t_n \to 0^+$.
     \item \textbf{Exponential Decoherence of Stale Perturbations:} Any perturbation $\delta\Psi(t_0)$ decays strictly as $\|\delta\Psi(t_n)\|_\infty \le e^{-\gamma_{\min}(t_n - t_0)} \|\delta\Psi(t_0)\|_\infty$, guaranteeing localized pointer-state convergence without numerical blow-up.
 \end{enumerate}
 \end{theorem}
@@ -129,7 +135,10 @@ By Definition~2, the homogeneous propagator over interval $\Delta t_n$ has spect
 \begin{equation}
 \|\Psi(t_n)\|_\infty \le e^{-\gamma_{\min}(t_n - t_0)}\|\Psi(t_0)\|_\infty + B_{\max} M \sum_{k=1}^{n} e^{-\gamma_{\min}(t_n - t_k)}.
 \end{equation}
-For $\Delta t_k \ge \Delta t_{\min} > 0$, the geometric series is bounded above by $(1 - e^{-\gamma_{\min}\Delta t_{\min}})^{-1}$. As $\Delta t_k \to 0^+$, scaling $\mathbf{B}(\Delta t_k) = \int_0^{\Delta t_k} e^{(-\gamma + i\omega)s}\mathbf{B}_0\,ds$ yields the exact continuous-time Duhamel integral $\Psi(t) = e^{(-\gamma + i\omega)(t-t_0)}\Psi(t_0) + \int_{t_0}^t e^{(-\gamma + i\omega)(t-s)}\mathbf{B}_0\psi(s)\,ds$, which remains bounded by $\|\Psi(t_0)\|_\infty + \|\mathbf{B}_0\|_\infty M / \gamma_{\min}$. Finally, linearity of the homogeneous propagator gives $\|\delta\Psi(t_n)\|_\infty = \|\prod_{k=1}^n e^{(-\gamma + i\omega)\Delta t_k}\delta\Psi(t_0)\|_\infty \le e^{-\gamma_{\min}(t_n - t_0)}\|\delta\Psi(t_0)\|_\infty$.
+For $\Delta t_k \ge \Delta t_{\min} > 0$, the geometric series is bounded above by $(1 - e^{-\gamma_{\min}\Delta t_{\min}})^{-1}$. As $\Delta t_k \to 0^+$, scaling $\mathbf{B}(\Delta t_k) = \int_0^{\Delta t_k} e^{(-\gamma + i\omega)s}\mathbf{B}_0\,ds$ yields the exact continuous-time Duhamel integral $\Psi(t) = e^{(-\gamma + i\omega)(t-t_0)}\Psi(t_0) + \int_{t_0}^t e^{(-\gamma + i\omega)(t-s)}\mathbf{B}_0\psi(s)\,ds$, which remains bounded by $\|\Psi(t_0)\|_\infty + \|\mathbf{B}_0\|_\infty M / \gamma_{\min}$. Finally, linearity of the homogeneous propagator gives
+\begin{equation*}
+\|\delta\Psi(t_n)\|_\infty = \left\|\prod_{k=1}^n e^{(-\gamma + i\omega)\Delta t_k}\delta\Psi(t_0)\right\|_\infty \le e^{-\gamma_{\min}(t_n - t_0)}\|\delta\Psi(t_0)\|_\infty.
+\end{equation*}
 \end{proof}
 
 \section{Cross-Disciplinary Diagnostic Benchmarks}
@@ -142,7 +151,24 @@ To empirically validate Dual-Interaction Wave Mechanics across both physics and 
 \label{fig:diagnostics}
 \end{figure}
 
-\input{stage3_results_table.tex}
+\begin{table}[t]
+\centering
+\caption{Cross-Disciplinary Diagnostic Ablations: Internal Interference vs.\ External Integration (5-Seed Mean $\pm$ Std).}
+\label{tab:stage3_diagnostics}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Model Variant} & \textbf{Internal Interference MSE $\downarrow$} & \textbf{External Integration MSE $\downarrow$} \\
+\midrule
+Dual-Interaction (Full) & $0.0051 \pm 0.0025$ & $0.0003 \pm 0.0001$ \\
+External Integration Only (No Internal Interference) & $0.3083 \pm 0.0552$ & $0.0001 \pm 0.0001$ \\
+Internal Interference Only (No External Integration) & $0.0019 \pm 0.0012$ & $0.0430 \pm 0.0026$ \\
+\midrule
+\multicolumn{3}{@{}l}{\footnotesize Physics Lattice Relative Error: \texttt{DAWINLinear} ZOH $= 0.0000$ vs.\ Coarse RK4 $= 18397.3770$.} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
 
 \begin{enumerate}
     \item \textbf{Open Quantum \& Non-Hermitian Lattice Simulation (Physics Benchmark):} Across irregular observation intervals $\Delta t_n \in [0.005, 2.5]$, coarse fixed-step RK4 integration exceeds its numerical stability region and diverges catastrophically (mean relative error $= 18397.3770$; Figure~\ref{fig:diagnostics}a). By contrast, \texttt{DAWINLinear} executes the exact analytical Zero-Order Hold propagator of the conditional GKSL equation (Appendix~\ref{app:lindblad}), achieving $0.0000$ relative state error without sub-stepping.
