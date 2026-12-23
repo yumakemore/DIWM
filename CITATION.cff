@@ -6,7 +6,7 @@ authors:
   - family-names: "Yu"
     given-names: "Byunggu"
     affiliation: "University of the District of Columbia"
-version: "1.0.1"
+version: "1.0.2"
 date-released: "2026-12-23"
 license: "MIT"
 doi: "10.5281/zenodo.25557870"
