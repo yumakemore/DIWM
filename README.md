@@ -25,14 +25,14 @@ This repository provides:
 ```text
 .
 ├── main.tex                       # Full LaTeX manuscript (Overleaf-ready entry point)
-├── arxiv.sty                    # Single-column arXiv preprint style file
+├── arxiv.sty                      # Single-column arXiv preprint style file
 ├── fig_dual_interaction_tikz.tex  # Modular TikZ diagram (Regime I & Regime II)
 ├── stage3_diagnostics.py          # 5-seed Physics & AI diagnostic benchmark suite
 ├── stage3_results_table.tex       # Exported 5-seed diagnostic LaTeX table
 ├── fig_stage3_diagnostics.pdf     # Exported 3-panel diagnostic vector figure
 ├── fig_stage3_diagnostics.png     # Exported 3-panel diagnostic raster preview
 ├── CITATION.cff                   # Citation metadata
-├── .zenodo.json                 # Automated Zenodo DOI archival metadata
+├── .zenodo.json                   # Automated Zenodo DOI archival metadata
 ├── LICENSE                        # MIT License
 └── .gitignore                     # LaTeX and Python build exclusions
 ```
@@ -52,7 +52,7 @@ Running `stage3_diagnostics.py` reproduces the empirical results and automatical
 * `fig_stage3_diagnostics.pdf` & `fig_stage3_diagnostics.png` — 3-panel convergence and lattice error figure.
 
 ### 2. Compile the Manuscript (Overleaf or Local)
-Upload `main.tex`, `fig_dual_interaction_tikz.tex`, `stage3_results_table.tex`, and `fig_stage3_diagnostics.pdf` to Overleaf (with `main.tex` set as the Main document), or compile locally:
+Upload `main.tex`, `arxiv.sty`, `fig_dual_interaction_tikz.tex`, `stage3_results_table.tex`, and `fig_stage3_diagnostics.pdf` to Overleaf (with `main.tex` set as the Main document), or compile locally:
 
 ```bash
 pdflatex main.tex
