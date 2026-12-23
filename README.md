@@ -1,10 +1,12 @@
-# Dual-Interaction Wave Mechanics: Internal Interference and External Integration in Physical and Neural Systems
+# DIWM: Dual-Interaction Wave Mechanics
+
+**Dual-Interaction Wave Mechanics: Internal Interference and External Integration in Physical and Neural Systems**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![PyTorch 2.0+](https://img.shields.io/badge/PyTorch-2.0+-ee4c2c.svg)](https://pytorch.org/)
 
-Official manuscript source, TikZ architectural diagrams, and reproducible 5-seed PyTorch diagnostic benchmarks for **Dual-Interaction Wave Mechanics: Internal Interference and External Integration in Physical and Neural Systems**.
+Official manuscript source, TikZ architectural diagrams, and reproducible 5-seed PyTorch diagnostic benchmarks for **Dual-Interaction Wave Mechanics (DIWM)**.
 
 ## Overview
 
@@ -65,10 +67,11 @@ pdflatex main.tex
 If you use this theoretical framework, derivation, or diagnostic benchmark suite in your research, please cite:
 
 ```bibtex
-@article{yu2027dual_interaction,
+@article{yu2027diwm,
   title   = {Dual-Interaction Wave Mechanics: Internal Interference and External Integration in Physical and Neural Systems},
   author  = {Yu, Byunggu},
   year    = {2027},
+  url     = {https://github.com/yumakemore/DIWM},
   note    = {Preprint and diagnostic code repository}
 }
 ```

@@ -9,7 +9,7 @@ authors:
 version: "0.1.0"
 date-released: "2027-03-01"
 license: "MIT"
-repository-code: "https://github.com/yumakemore/Dual-Interaction-Wave-Mechanics"
+repository-code: "https://github.com/yumakemore/DIWM"
 keywords:
   - wave mechanics
   - non-Hermitian physics
