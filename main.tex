@@ -206,7 +206,9 @@ Quantum-Inspired NNs~\cite{biamonte2017qml} & Unitary circuit / tensor net & Pro
 \section{Conclusion}
 The problem of unifying delocalized coherent superposition with continuous-time state localization attracts considerable attention across physics and machine learning. In this paper, we proposed \emph{Dual-Interaction Wave Mechanics} (DIWM) to attack this conceptual divide from first principles. Our guiding idea separates probability-modulating internal superposition (\texttt{PadongInterference}) from matter-forming external coalescence (\texttt{DAWINLinear}).
 
-This dual framework provides physicists with an exact continuous-time propagator for dissipative wave dynamics. Simultaneously, it equips machine learning with a principled foundation for asynchronous sequence modeling. Future work will extend this dual-interaction calculus to multi-scale hierarchical wave architectures and high-dimensional spatiotemporal fields. Code and reproducible benchmarks are available at \url{https://github.com/yumakemore/DIWM}.
+Through formal spectral proofs, an exact GKSL master equation correspondence, and cross-disciplinary diagnostic benchmarks, we demonstrated that separating these two dynamical regimes eliminates numerical instability under irregular sampling intervals while preserving phase-coherent relational structure. This dual framework provides physicists with an exact, closed-form continuous-time propagator for dissipative open wave systems. Simultaneously, it equips machine learning with a principled physical foundation for asynchronous sequence modeling.
+
+Future work will scale this dual-interaction calculus to multi-scale hierarchical wave architectures and high-dimensional spatiotemporal fields. Source code, reproducible diagnostic benchmarks, and the Zenodo archival release are available at \url{https://github.com/yumakemore/DIWM} and \url{https://doi.org/10.5281/zenodo.25557870}.
 
 \appendix
 \section{Derivation of the Lindblad-to-\texttt{DAWINLinear} Correspondence}
