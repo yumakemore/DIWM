@@ -1,17 +1,17 @@
 \begin{table}[t]
 \centering
-\caption{Cross-Disciplinary Diagnostic Ablations: Internal Interference vs.\ External Integration (5-Seed Mean $\pm$ Std).}
+\caption{Cross-Disciplinary Diagnostic Ablations Across Isolated and Joint Coupled Regimes (5-Seed Mean $\pm$ Std).}
 \label{tab:stage3_diagnostics}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}lcc@{}}
+\begin{tabular}{@{}lccc@{}}
 \toprule
-\textbf{Model Variant} & \textbf{Internal Interference MSE $\downarrow$} & \textbf{External Integration MSE $\downarrow$} \\
+\textbf{Model Variant} & \textbf{Internal Phase MSE $\downarrow$} & \textbf{External Integration MSE $\downarrow$} & \textbf{Joint Coupled MSE $\downarrow$} \\
 \midrule
-Dual-Interaction (Full) & $0.0051 \pm 0.0025$ & $0.0003 \pm 0.0001$ \\
-External Integration Only (No Internal Interference) & $0.3083 \pm 0.0552$ & $0.0001 \pm 0.0001$ \\
-Internal Interference Only (No External Integration) & $0.0019 \pm 0.0012$ & $0.0430 \pm 0.0026$ \\
+Dual-Interaction (Full) & $0.0050 \pm 0.0008$ & $0.0003 \pm 0.0001$ & $0.0026 \pm 0.0023$ \\
+External Integration Only & $0.3310 \pm 0.0583$ & $0.0000 \pm 0.0000$ & $0.2450 \pm 0.0223$ \\
+Internal Interference Only & $0.0018 \pm 0.0012$ & $0.0416 \pm 0.0057$ & $0.0440 \pm 0.0069$ \\
 \midrule
-\multicolumn{3}{@{}l@{}}{\footnotesize Physics Lattice Relative Error: \texttt{DAWINLinear} ZOH $= 0.0000$ vs.\ Coarse RK4 $= 18397.3770$.} \\
+\multicolumn{4}{@{}l@{}}{\footnotesize Lattice Relative $L_2$ Error ($N=40$ steps): ZOH $= 0.0000$ (40 evals) vs.\ RK4 ($N_\mathrm{sub}=1$) $= 67777701416704457186766167869833821033934362275071575034938893350898659407850305019726862640235768434313472534831431680.00$, RK4 ($N_\mathrm{sub}=200$) $= 1.38e-08$, RK45 ($10^{-8}$) $= 2.67e-09$ (19162 evals).} \\
 \bottomrule
 \end{tabular}%
 }
