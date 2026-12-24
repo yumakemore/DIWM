@@ -1,8 +1,8 @@
 {
-  "title": "Dual-Interaction Wave Mechanics: Internal Interference and External Integration in Physical and Neural Systems",
+  "title": "Dual-Interaction Wave Dynamics: Phase-Coherent Interference and Dissipative Integration in Computational Wave Systems",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "description": "We formalize Dual-Interaction Wave Mechanics (DIWM), unifying unitary internal interference (PadongInterference) and non-Hermitian continuous-time external wave integration (DAWINLinear) across open quantum systems and asynchronous sequence modeling. Includes spectral stability proofs, Gorini-Kossakowski-Sudarshan-Lindblad (GKSL) master equation correspondence, and 5-seed PyTorch diagnostic benchmarks.",
+  "description": "We formalize Dual-Interaction Wave Dynamics (DIWD), unifying unitary internal interference (PadongInterference) and non-Hermitian continuous-time external wave integration (DAWINLinear) across open quantum systems and asynchronous sequence modeling. Includes spectral stability proofs, Gorini-Kossakowski-Sudarshan-Lindblad (GKSL) master equation correspondence, and 5-seed PyTorch diagnostic benchmarks.",
   "creators": [
     {
       "name": "Yu, Byunggu",

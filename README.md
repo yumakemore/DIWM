@@ -1,13 +1,13 @@
 # DIWM: Dual-Interaction Wave Mechanics
 
-**Dual-Interaction Wave Mechanics: Internal Interference and External Integration in Physical and Neural Systems**
+**Dual-Interaction Wave Dynamics: Phase-Coherent Interference and Dissipative Integration in Computational Wave Systems**
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25557870.svg)](https://doi.org/10.5281/zenodo.25557870)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![PyTorch 2.0+](https://img.shields.io/badge/PyTorch-2.0+-ee4c2c.svg)](https://pytorch.org/)
 
-Official manuscript source, TikZ architectural diagrams, and reproducible 5-seed PyTorch diagnostic benchmarks for **Dual-Interaction Wave Mechanics (DIWM)**.
+Official manuscript source, TikZ architectural diagrams, and reproducible 5-seed PyTorch diagnostic benchmarks for **Dual-Interaction Wave Dynamics (DIWD)**.
 
 ## Overview
 
@@ -19,7 +19,7 @@ Modern sequence modeling and open quantum dynamics share a fundamental structura
 This repository provides:
 * Complete LaTeX manuscript (`main.tex`) including spectral stability proofs and the exact Gorini–Kossakowski–Sudarshan–Lindblad (GKSL) correspondence.
 * Modular TikZ diagram (`fig_dual_interaction_tikz.tex`) illustrating the coupled dual-interaction signal flow.
-* Reproducible 5-seed PyTorch diagnostic benchmark suite (`stage3_diagnostics.py`) evaluating non-Hermitian lattice integration against fixed-step RK4 alongside internal-interference and external-integration ablations.
+* Reproducible 5-seed PyTorch diagnostic benchmark suite (`stage5_coupled_lattice.py`) evaluating non-Hermitian lattice integration against fixed-step RK4 alongside internal-interference and external-integration ablations.
 
 ## Repository Structure
 
@@ -28,7 +28,7 @@ This repository provides:
 ├── main.tex                       # Full LaTeX manuscript (Overleaf-ready entry point)
 ├── arxiv.sty                      # Single-column arXiv preprint style file
 ├── fig_dual_interaction_tikz.tex  # Modular TikZ diagram (Regime I & Regime II)
-├── stage3_diagnostics.py          # 5-seed Physics & AI diagnostic benchmark suite
+├── stage5_coupled_lattice.py          # 5-seed Physics & AI diagnostic benchmark suite
 ├── stage3_results_table.tex       # Exported 5-seed diagnostic LaTeX table
 ├── fig_stage3_diagnostics.pdf     # Exported 3-panel diagnostic vector figure
 ├── fig_stage3_diagnostics.png     # Exported 3-panel diagnostic raster preview
@@ -45,10 +45,10 @@ Install the required Python packages and run the 5-seed diagnostic suite:
 
 ```bash
 pip install torch numpy matplotlib
-python3 stage3_diagnostics.py
+python3 stage5_coupled_lattice.py
 ```
 
-Running `stage3_diagnostics.py` reproduces the empirical results and automatically exports:
+Running `stage5_coupled_lattice.py` reproduces the empirical results and automatically exports:
 * `stage3_results_table.tex` — Publication-ready LaTeX `booktabs` table.
 * `fig_stage3_diagnostics.pdf` & `fig_stage3_diagnostics.png` — 3-panel convergence and lattice error figure.
 
@@ -71,7 +71,7 @@ If you use this theoretical framework, derivation, or diagnostic benchmark suite
 
 ```bibtex
 @article{yu2027diwm,
-  title   = {Dual-Interaction Wave Mechanics: Internal Interference and External Integration in Physical and Neural Systems},
+  title   = {Dual-Interaction Wave Dynamics: Phase-Coherent Interference and Dissipative Integration in Computational Wave Systems},
   author  = {Yu, Byunggu},
   year    = {2027},
   doi     = {10.5281/zenodo.25557870},
