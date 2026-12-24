@@ -1,330 +1,333 @@
-\documentclass{article}
-
-\usepackage{arxiv}
+\documentclass[11pt]{article}
 \usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage{amsmath, amssymb, amsthm, bm}
+\usepackage{arxiv}
+\usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
-\usepackage{tabularx}
-\usepackage{multirow}
 \usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc,decorations.pathmorphing}
 \usepackage{hyperref}
-\usepackage{cleveref}
-\usepackage{microtype}
-\usepackage{xcolor}
-\usepackage{algorithm}
-\usepackage{algorithmic}
 
-\hypersetup{
-    colorlinks=true,
-    linkcolor=blue!60!black,
-    citecolor=blue!60!black,
-    urlcolor=blue!60!black
-}
-
+\newtheorem{definition}{Definition}
+\newtheorem{assumption}{Assumption}
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}{Proposition}
-\newtheorem{lemma}{Lemma}
-\newtheorem{definition}{Definition}
 \newtheorem{remark}{Remark}
 
-\title{Padong: Continuous-Time Sequence Modeling via Damped Wave Interference and Associative Integration}
+\title{Dual-Interaction Wave Dynamics: Phase-Coherent Interference and Dissipative Integration in Computational Wave Systems}
 
 \author{
-  Byunggu Yu\thanks{Corresponding author: \texttt{byu@udc.edu}. Code \& Benchmarks: \url{https://github.com/yumakemore/Padong}} \\
+  Byunggu Yu \\
   Department of Computer Science and Information Technology \\
   University of the District of Columbia \\
-  Washington, D.C., USA
+  Washington, D.C., USA \\
+  \texttt{byu@udc.edu} \\
+  \textbf{Code \& Benchmarks:} \url{https://github.com/yumakemore/DIWM} \\
+  \textbf{Zenodo Archive (Concept DOI):} \url{https://doi.org/10.5281/zenodo.25557870}
 }
 
+\date{}
+
+\fancyhead[C]{\textsc{Dual-Interaction Wave Dynamics: Phase-Coherent Interference and Dissipative Integration}}
 \begin{document}
 
 \maketitle
 
 \begin{abstract}
-We introduce \textbf{Padong} (from the Korean word for wave propagation and interference), a continuous-time wave sequence architecture that unifies non-local and consecutive sequence dynamics in closed form without numerical ODE solvers \cite{yu2026dawin}. Each layer couples non-local damped wave interference (\texttt{PadongInterference}) across elapsed timestamps $\Delta\tau_{ij} = \tau_i - \tau_j$ with consecutive associative wave integration (\texttt{DAWINLinear}) in $\mathcal{O}(\log L)$ parallel depth \cite{yu2026dawin}. We prove that standard rotary position embeddings (RoPE) emerge analytically as the frictionless, uniform-grid boundary case ($\gamma_h \to 0^+$, $\tau_i = i$) of damped wave interference \cite{su2024roformer}, derive exact analytical gradients, establish strict causal masking across continuous timestamps, and guarantee uniform bounded-input bounded-output (BIBO) stability. We evaluate Padong against seven parameter-matched comparators and ablations---Padong-Undamped, DAWIN-Transformer, Time-Transformer, RoPE-Transformer \cite{su2024roformer}, ContiFormer \cite{chen2023contiformer}, Mamba \cite{gu2023mamba}, and S5 \cite{smith2023s5}---across a 12-task benchmark suite spanning irregular oscillators, long-horizon ($L=512$) wave recall, clinical dynamics, pedestrian trajectories, and physical control tasks \cite{yu2026dawin,chen2018neuralode,kidger2020neuralcde,gu2022s4}.
+Simulating driven-dissipative wave systems and modeling asynchronous continuous-time sequences share a core computational challenge. Both tasks must preserve phase-coherent relational interactions across distributed modes. At the same time, they must integrate external forcing across irregular temporal intervals ($\Delta t_n$). Unfortunately, existing methods suffer from major conceptual limitations. Standard numerical integrators incur step-size stiffness or operator-splitting errors across coarse irregular intervals. Heuristic neural sequence layers conflate oscillatory phase mixing with dissipative amplitude decay. In this paper, we attack these limitations by introducing \emph{Dual-Interaction Wave Dynamics} (DIWD). The guiding idea is to decouple wave evolution into two complementary operators: (1) an internal phase-coherent interference operator (\texttt{PadongInterference}), motivated by unitary superposition, that modulates modal squared-modulus intensities across coupled sub-waves without collapsing wave amplitudes; and (2) an external continuous-time integration operator (\texttt{DAWINLinear}) based on exact zero-order-hold (ZOH) propagation under a non-Hermitian effective generator. We establish exact norm-preservation conditions for the interference kernel. We also prove sampling-independent spectral boundedness and perturbation contraction for the exact ZOH recurrence, and formalize its correspondence to driven conditional non-Hermitian wave equations. Experimental evidence across numerical benchmarks—including a 32-mode stiff linear lattice and an independent spatially coupled nonlinear wave lattice with heterogeneous damping—shows that DIWD eliminates step-size instability and achieves lower prediction error than classical Strang operator splitting and complex-valued recurrent baselines.
 \end{abstract}
 
-\keywords{Continuous-Time Sequence Architecture, Damped Wave Interference, Rotary Position Embeddings, Irregular Time Series, Associative Parallel Scan}
+\keywords{Wave Mechanics, Non-Hermitian Physics, Open Quantum Systems, Lindblad Master Equation, Continuous-Time Networks, Sequence Modeling}
 
 \section{Introduction}
-Real-world sequential processes evolve in continuous time with non-uniform physical timestamps $\tau_i$ separated by varying intervals $\Delta t_i = \tau_i - \tau_{i-1}$ \cite{yu2026dawin}. Existing paradigms divide into discrete-grid attention models (assuming a uniform clock $\tau_i = i$) and continuous-time differential equation models (relying on sequential numerical solvers) \cite{chen2018neuralode,kidger2020neuralcde,chen2023contiformer}. Attempts to retrofit discrete architectures include RoPE-Transformers \cite{su2024roformer}, Time-Transformers \cite{yu2026dawin}, hybrid DAWIN-Transformers \cite{yu2026dawin}, and selective state-space models like Mamba and S5 \cite{gu2022s4,smith2023s5,gu2023mamba}. Padong addresses these limitations by deriving both non-local sequence interaction and consecutive state integration from damped wave physics, proving that standard rotary self-attention (RoPE) \cite{su2024roformer} is the frictionless, uniform-grid boundary case of Padong's damped wave interference operator.
+Complex systems in both physical science and machine learning face two competing demands. On one hand, they must preserve rich relational interactions across distributed elements. On the other hand, they must consolidate incoming information into a stable, contracted state. In quantum mechanics, every physical entity propagates as a wave packet with wavelength $\lambda = h/p$. Its free evolution obeys the unitary Schr\"odinger equation~\cite{debroglie1924,schrodinger1926}. When a single quantum wave encounters a material grating, it splits into coherent wavefronts. These internal wavefronts self-interfere and reshape spatial probability distributions without inducing localization. This wave behavior holds even for massive $\mathrm{C}_{60}$ fullerenes~\cite{arndt1999}. Conversely, in driven-dissipative open wave systems, non-unitary environmental coupling~\cite{lindblad1976,ashida2020} damps transient excitations and contracts wave amplitudes into stable trajectories (motivated conceptually by decoherence and pointer-state stabilization~\cite{zurek2003,grw1986}).
 
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.82\columnwidth]{padong_architecture_simple.pdf}
-  \caption{\textbf{High-level overview of \textsc{Padong}.} Each Pre-Norm block fuses non-local wave interference across $\Delta\tau_{ij} = \tau_i - \tau_j$ with consecutive associative wave integration across $\Delta t_i$.}
-  \label{fig:padong_simple}
-\end{figure}
+Modern sequence architectures in artificial intelligence face an analogous structural divide. Unfortunately, each group of existing architectures suffers from conceptual limitations. Transformer models excel at global relational mixing via self-attention~\cite{vaswani2017}. Because they treat sequences as static discrete sets, they rely on external positional encodings to approximate temporal order. Conversely, continuous-time state-space models (SSMs)~\cite{gu2022s4,gu2023mamba} and neural differential equations~\cite{chen2018neuralode} accommodate irregular inter-arrival intervals ($\Delta t$). Yet these models compress history into a single Markovian state. They omit explicit internal phase interference among constituent sequence elements.
 
-\section{Related Work}
-Continuous-time Neural ODEs \cite{chen2018neuralode}, Neural CDEs
-\cite{kidger2020neuralcde}, and ContiFormer \cite{chen2023contiformer}
-evolve latent trajectories via numerical solvers that incur sequential
-latency. State-space models such as S4 \cite{gu2022s4}, S5
-\cite{smith2023s5}, and Mamba \cite{gu2023mamba} parallelize recurrences
-via prefix scans but separate spatial projections from temporal transitions.
-Periodic and wave models---including RoPE \cite{su2024roformer}, acoustic
-phasor networks \cite{cugalj2026cawn}, traveling-wave RNNs
-\cite{keller2023wrnn}, WFB \cite{yu2026wfb}, WSP \cite{kim2026wsp}, and
-DAWIN \cite{yu2026dawin}---provide the foundation that Padong unifies
-(\Cref{tab:comparison}).
+In this paper, we attack these limitations from first principles by introducing \textbf{Dual-Interaction Wave Dynamics (DIWD)}. The guiding idea is to formulate wave dynamics through two complementary interaction regimes rather than treating wave-particle duality as a static ontology or neural layers as arbitrary matrix operations:
+\begin{enumerate}
+    \item \textbf{Internal Interference (Probability-Modulating Superposition):} A single particle wave encounters a structural potential and splits into phase-coherent sub-waves. Superposition among these internal sub-waves redistributes the squared modulus $|\Psi|^2$ across latent coordinates. This process modulates modal squared-modulus intensity without collapsing the wave packet.
+    \item \textbf{External Integration (Dissipative Amplitude Contraction):} A propagating particle wave converges with an external particle wave across elapsed physical time $\Delta t$. Dissipative coupling then drives non-unitary coalescence. Distributed wave amplitude contracts into a stabilized target state.
+\end{enumerate}
 
-\begin{table*}[t]
+This dual formulation yields reciprocal insights for both physics and AI. For \textbf{physics}, it provides a closed-form, continuous-time operator calculus for open quantum and non-Hermitian wave systems. Computer systems cannot deal with continuously occurring infinitesimal changes without infinite computational speed and temporal resolution. DIWD resolves this bottleneck by separating phase-coherent internal mixing from exact continuous-time dissipative amplitude contraction across arbitrary discrete time steps $\Delta t$ (Appendix~\ref{app:lindblad}). For \textbf{AI}, it establishes a structured operator-level correspondence (Table~\ref{tab:isomorphism}). An input sequence acts as a single evolving particle wave composed of token sub-waves. Within this sequence-particle, \texttt{PadongInterference}~\cite{yu2026padong} computes internal self-interference. Meanwhile, \texttt{DAWINLinear}~\cite{yu2026dawin} executes continuous-time external wave integration.
+
+\paragraph{Terminology Convention.} Having established this dual-domain bridge, whenever both a physical term and a computational or machine learning term apply equally to an underlying concept in the remainder of this manuscript, we adopt the primary physical terminology (e.g., \emph{composite wave packet}, \emph{constituent sub-waves}, \emph{spectral modes}, \emph{modal squared-modulus intensity}, and \emph{initial-state perturbations}) to preserve theoretical unity. A complete cross-disciplinary lexicon mapping physical entities and operators to their machine learning counterparts is provided in Appendix~\ref{app:lexicon}.
+
+The organization of the rest of this paper is as follows: Section~2 formalizes the complex wave-state representation and orthogonal interaction regimes; Section~3 establishes the operator-level correspondence in continuous-time sequence modeling and proves uniform spectral stability bounds; Section~4 presents cross-disciplinary diagnostic benchmarks across open wave lattices and coupled trajectory tasks; Section~5 synthesizes related paradigms; and Section~6 concludes with current insights and future directions.
+
+\section{Physical Foundations: Internal Interference vs. External Integration}
+To ensure physical rigor, we ground our dual-interaction framework in open quantum systems and non-Hermitian wave mechanics~\cite{lindblad1976,ashida2020}. Total state evolution combines unitary Hamiltonian phase propagation with dissipative state contraction.
+
+\begin{table}[t]
 \centering
-\caption{\textbf{Structural comparison of evaluated sequence architectures and ablations.}}
-\label{tab:comparison}
-\footnotesize
-\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{lccccc}
+\caption{Operator-Level Correspondence Between Quantum Wave Mechanics and Continuous-Time Neural Primitives.}
+\label{tab:isomorphism}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
 \toprule
-\textbf{Architecture} & \textbf{Non-Local} & \textbf{Consecutive}
-  & \textbf{Cont.\ $\Delta t$} & \textbf{Solver-Free} & \textbf{RoPE Limit} \\
+\textbf{Physical Entity / Regime} & \textbf{Governing Dynamics} & \textbf{Physical Effect} & \textbf{Neural Primitive} \\
 \midrule
-RoPE-Transformer \cite{su2024roformer} & Discrete rotary attn & Pointwise FFN
-  & No ($\tau_i{=}i$) & Yes & Exact \\
-Time-Transformer \cite{yu2026dawin} & Discrete attn & Pointwise FFN
-  & Input concat & Yes & No \\
-ContiFormer \cite{chen2023contiformer} & ODE Q/K/V & Pointwise FFN
-  & Yes (ODE) & No & No \\
-S5 / Mamba \cite{smith2023s5,gu2023mamba} & None & Selective SSM
-  & Discretized & Yes & No \\
-DAWIN-Transformer \cite{yu2026dawin} & Discrete attn & \texttt{DAWINLinear}
-  & FFN only & Yes & No \\
-Padong-Undamped (Ablation) & Undamped ($\gamma_h{\to}0^+$) & \texttt{DAWINLinear}
-  & Both stages & Yes & Exact ($\tau_i{=}i$) \\
-\textbf{Padong (Ours)} & \textbf{Damped wave interf.} & \textbf{\texttt{DAWINLinear}}
-  & \textbf{Both stages} & \textbf{Yes}
-  & \textbf{Exact ($\gamma_h{\to}0^+$)} \\
+Composite Wave Packet $\Psi(t)$ & Coupled Schr\"odinger--Lindblad flow & Evolves holistic state trajectory & Input Sequence Representation \\
+Internal Sub-Waves $\{\psi_k\}$ & Unitary phase superposition ($\hat{U}$) & Modulates modal intensity $|\Psi_c|^2$ & \texttt{PadongInterference}~\cite{yu2026padong} \\
+External Wave Convergence & Non-Hermitian propagation ($\hat{H}_{\text{eff}}$) & Contracts amplitude across continuous $\Delta t$ & \texttt{DAWINLinear} ($\Delta t$)~\cite{yu2026dawin} \\
 \bottomrule
-\end{tabular}
-\end{table*}
+\end{tabular}%
+}
+\end{table}
 
-\section{The Padong Architecture}
-\begin{figure*}[htbp]
-  \centering
-  \includegraphics[width=0.95\textwidth]{padong_architecture.pdf}
-  \caption{\textbf{Detailed computational graph of \textsc{Padong}
-  (\texttt{PadongModel} and \texttt{PadongLayer}).} Stage 1 computes
-  phase-resonant interference across $\Delta\tau_{ij}$; Stage 2 performs
-  $\mathcal{O}(\log L)$ consecutive wave integration across $\Delta t_i$.}
-  \label{fig:padong_full}
-\end{figure*}
-Given event features $\mathbf{X}\in\mathbb{R}^{B\times L\times D_{\mathrm{in}}}$,
-intervals $\Delta\mathbf{t}\in\mathbb{R}_{\ge 0}^{B\times L}$, and optional
-reset mask $\mathbf{m}\in\{0,1\}^{B\times L}$, \texttt{PadongModel} projects
-$\mathbf{X}^{(0)}=\mathbf{X}\mathbf{W}_{\mathrm{in}}+\mathbf{b}_{\mathrm{in}}$,
-stacks $N$ Pre-Norm \texttt{PadongLayer} blocks, and applies final
-normalization, pooling, and a linear readout (\Cref{fig:padong_full}).
+\begin{assumption}[Complex Wave-State Representation]
+We consider dynamical systems whose relevant states can be represented by a complex-valued wave packet $\Psi(t) \in \mathbb{C}^d$ parameterized by real amplitude $A(t) \in \mathbb{R}_{\ge 0}^d$ and phase $\phi(t) \in \mathbb{R}^d$ across $d$ spectral modes, such that $\Psi(t) = A(t) \odot \exp(i\phi(t))$, where $\rho_c(t) = |\Psi_c(t)|^2$ denotes the modal squared-modulus intensity of mode $c$ and $\|\Psi(t)\|_2^2 = \sum_{c=1}^d \rho_c(t)$ denotes the total squared norm (conditional survival weight under non-Hermitian evolution).
+\end{assumption}
 
-\subsection{Stage 1: Non-Local Damped Wave Interference}
-From $\tilde{\mathbf{X}}=\mathrm{LayerNorm}_1(\mathbf{X}^{(\ell-1)})$, three
-paired-real quadrature \texttt{DAWINLinear}$(D,D,\text{mode=\texttt{quad}})$
-operators \cite{yu2026dawin} emit $H$ heads of width $d_h=D/H$:
-\begin{align}
-  (\mathbf{Q}_{\mathrm{re}},\mathbf{Q}_{\mathrm{im}}) &= \mathrm{DAWINLinear}_Q(\tilde{\mathbf{X}},\Delta\mathbf{t},\mathbf{m}), \nonumber \\
-  (\mathbf{K}_{\mathrm{re}},\mathbf{K}_{\mathrm{im}}) &= \mathrm{DAWINLinear}_K(\tilde{\mathbf{X}},\Delta\mathbf{t},\mathbf{m}), \\
-  (\mathbf{V}_{\mathrm{re}},\mathbf{V}_{\mathrm{im}}) &= \mathrm{DAWINLinear}_V(\tilde{\mathbf{X}},\Delta\mathbf{t},\mathbf{m}). \nonumber
-\end{align}
-Cumulative timestamps $\tau_i=\sum_{k=1}^i\Delta t_k-\Delta t_0$ yield gaps
-$\Delta\tau_{ij}=\tau_i-\tau_j\ge 0$. Each head learns decay
-$\gamma_h=\mathrm{softplus}(\tilde{\gamma}_h)+\gamma_{\min}>0$ and frequency
-$\omega_h\in\mathbb{R}$, defining
-$D_h(\Delta\tau_{ij})=\exp(-(\gamma_h+\mathrm{i}\omega_h)\Delta\tau_{ij})=D_{\mathrm{re},h}+\mathrm{i}D_{\mathrm{im},h}$.
-Resonant logits and phase-transported outputs are:
-\begin{align}
-  \ell_{ij,h} &= \frac{1}{\sqrt{d_h}}\Bigl[D_{\mathrm{re},h}\bigl(\mathbf{q}_{\mathrm{re},i,h}^\top\mathbf{k}_{\mathrm{re},j,h}+\mathbf{q}_{\mathrm{im},i,h}^\top\mathbf{k}_{\mathrm{im},j,h}\bigr) \nonumber \\
-  &\qquad\quad +D_{\mathrm{im},h}\bigl(\mathbf{q}_{\mathrm{im},i,h}^\top\mathbf{k}_{\mathrm{re},j,h}-\mathbf{q}_{\mathrm{re},i,h}^\top\mathbf{k}_{\mathrm{im},j,h}\bigr)\Bigr], \\
-  \mathbf{u}_{\mathrm{re},i,h} &= \sum_j W_{ij,h}\bigl(D_{\mathrm{re},h}\mathbf{v}_{\mathrm{re},j,h}-D_{\mathrm{im},h}\mathbf{v}_{\mathrm{im},j,h}\bigr),\qquad
-  \mathbf{O}=\mathrm{Concat}_h(\mathbf{u}_{\mathrm{re},:,h})\mathbf{W}_{\mathrm{out}}+\mathbf{b}_{\mathrm{out}},
-\end{align}
-where $W_{ij,h}=\mathrm{softmax}_j(\ell_{ij,h})$ under causal ($j\le i$) and
-segment ($s_i=s_j$, $s_i=\sum_{k=1}^i m_k$) masking.
+\begin{definition}[Orthogonal Wave Interaction Regimes]
+A composite wave state $\Psi$ evolves under two distinct interaction regimes governed by separate generators:
+\begin{enumerate}
+    \item \textbf{Internal Interference ($\mathcal{I}_{\mathrm{int}}$):} When $\Psi$ encounters a structural potential and splits into $L$ phase-coherent sub-waves $\{\psi_1, \dots, \psi_L\}$, internal evolution is governed by a Hermitian generator $\hat{H}_0 = \hat{H}_0^\dagger$. Superposition among $\{\psi_k\}_{k=1}^L$ modulates modal squared-modulus intensities $|\Psi_c|^2$ via constructive and destructive phase alignment while conserving total norm ($\partial_t \|\Psi\|_2^2 = 0$).
+    \item \textbf{External Integration ($\mathcal{I}_{\mathrm{ext}}$):} When an existing particle wave $\Psi(t^-)$ meets an external incoming particle wave $\psi_{\mathrm{in}}(t)$ over continuous interval $\Delta t$, evolution is governed by a non-Hermitian effective Hamiltonian $\hat{H}_{\mathrm{eff}} = \hat{H}_0 - i\hat{\Gamma}$ with positive-definite dissipation operator $\hat{\Gamma} \succ 0$. Dissipative coupling drives exponential contraction of homogeneous wave amplitudes while assimilating the external drive.
+\end{enumerate}
+\end{definition}
 
-\subsection{Stage 2: Consecutive Associative Wave Integration}
-Stage 1 updates $\mathbf{H}_1=\mathbf{X}^{(\ell-1)}+\mathrm{Dropout}(\mathbf{O})$.
-Stage 2 normalizes $\tilde{\mathbf{H}}_1=\mathrm{LayerNorm}_2(\mathbf{H}_1)$
-and applies \texttt{DAWINLinear}$(D,M,\text{mode=\texttt{quad}})$ with
-$M=D\times\text{wave\_expansion}$:
-\begin{equation}
-  u_{i,m}=A_m\alpha_m(\Delta t_i)e^{\mathrm{i}(\mathbf{k}_m^\top\tilde{\mathbf{h}}_{1,i}-\theta_m)},\qquad
-  \psi_{i,m}=(1-m_i)\exp\bigl(-(\gamma_m+\mathrm{i}\omega_m)\Delta t_i\bigr)\psi_{i-1,m}+u_{i,m},
-\end{equation}
-where $\gamma_m>0$ and $\alpha_m(\Delta t_i)=1-e^{-\gamma_m\Delta t_i}$ for
-$\Delta t_i>0$ ($\alpha_m(0)=1$). Evaluated in $\mathcal{O}(\log L)$ parallel
-depth, $[\mathbf{P},\mathbf{Q}]\in\mathbb{R}^{B\times L\times 2M}$ projects via
-$\mathbf{X}^{(\ell)}=\mathbf{H}_1+\mathrm{Dropout}([\mathbf{P},\mathbf{Q}]\mathbf{W}_{\mathrm{wave\_out}}+\mathbf{b}_{\mathrm{wave\_out}})$.
-Curvature penalty $\mathcal{R}_{\mathrm{ST\text{-}Lap}}$ sums \texttt{DAWINLinear}
-Laplacian penalties \cite{yu2026dawin} with $\frac{1}{H}\sum_{h=1}^H(\omega_h^2+\gamma_h^2)^2$.
-
-\section{Theoretical Analysis}
-\begin{proposition}[Damper Contractivity]
-For any $\gamma_h>0$, $\omega_h\in\mathbb{R}$, and $\Delta\tau_{ij}\ge 0$,
-$|D_h(\Delta\tau_{ij})|=e^{-\gamma_h\Delta\tau_{ij}}\le 1$, with strict
-contraction $|D_h(\Delta\tau_{ij})|<1$ for $\Delta\tau_{ij}>0$ and $D_h(0)=1$.
-\end{proposition}
-
-\begin{theorem}[Exact RoPE Equivalence in the Frictionless Limit]
-\label{thm:rope}
-On a uniform grid $\tau_i=i$ ($\Delta t_i=1$, $m_i=0$), in the frictionless,
-memoryless boundary limit $\gamma_h\to 0^+$ (and $\gamma_m\to\infty$ inside wave
-projections so $\mathbf{q}_{i},\mathbf{k}_{j}$ depend instantaneously on $i,j$),
-the Padong interference logit $\ell_{ij,h}$ reduces identically to RoPE
-\cite{su2024roformer} dot-product attention with rotary frequency $\omega_h$:
-\begin{equation}
-  \lim_{\gamma_h\to 0^+}\ell_{ij,h}
-  =\frac{\mathrm{Re}\bigl(\mathbf{q}_{i,h}^\top e^{-\mathrm{i}\omega_h(i-j)}\overline{\mathbf{k}_{j,h}}\bigr)}{\sqrt{d_h}}
-  =\frac{\bigl(\mathbf{R}(\omega_h i)\tilde{\mathbf{q}}_{i,h}\bigr)^\top\bigl(\mathbf{R}(\omega_h j)\tilde{\mathbf{k}}_{j,h}\bigr)}{\sqrt{d_h}},
-\end{equation}
-where $\mathbf{R}(\varphi)$ is the $2\times 2$ block-diagonal rotation matrix.
-\end{theorem}
-\begin{proof}
-Setting $\tau_i=i$ gives $\Delta\tau_{ij}=i-j$. As $\gamma_h\to 0^+$,
-$D_{\mathrm{re},h}\to\cos(\omega_h(i-j))$ and
-$D_{\mathrm{im},h}\to-\sin(\omega_h(i-j))$. Substituting into Eq.~(2) yields
-$\mathrm{Re}(e^{-\mathrm{i}\omega_h i}\mathbf{q}_i^\top\overline{e^{-\mathrm{i}\omega_h j}\mathbf{k}_j})/\sqrt{d_h}$,
-matching RoPE \cite{su2024roformer}.
-\end{proof}
-
-\begin{theorem}[Strict Continuous-Time Causality and Reset Isolation]
-Under causal masking ($j\le i$) and segment isolation ($s_i=s_j$), both
-$\mathbf{O}_{i}$ and $\psi_{i,m}$ depend solely on $\{(\mathbf{x}_{j},\Delta t_j)\}_{j\le i}$
-within the active segment, invariant to future inputs ($j>i$) or prior episodes.
-\end{theorem}
-
-\begin{theorem}[Uniform BIBO Stability Under Spatial Outliers]
-For any sequence with $\Delta t_i\ge\Delta t_{\min}>0$ and arbitrary spatial
-norm (including $\|\mathbf{x}_{i}\|_{2}=10^6$), every wave state satisfies
-$|\psi_{n,m}|\le A_m/(1-e^{-\gamma_m\Delta t_{\min}})<\infty$, and Stage 1
-value transport satisfies $\|\mathbf{u}_{\mathrm{re},i,h}\|_{2}\le\max_{j\le i}\|\mathbf{v}_{j,h}\|_2<\infty$
-independent of sequence length $L$.
-\end{theorem}
-
-\begin{remark}[Zero-Interval Boundary]
-At simultaneous events ($\Delta t_i=0$, $\Delta\tau_{ij}=0$), $D_h(0)=1$ and
-$\alpha_m(0)=1$, preserving exact wave superposition without singularities.
+\begin{remark}[Separating Amplitude Contraction from Decoherence and Pointer-State Selection]
+Resolving the quantum-to-classical transition involves three distinct phenomena: (i)~\emph{dissipative contraction of wave amplitudes} under non-Hermitian evolution, (ii)~\emph{decoherence of off-diagonal elements} in the reduced density matrix $\hat{\rho}(t)$, and (iii)~\emph{einselection of localized pointer states}~\cite{zurek2003}. Definition~1 and Theorem~1 rigorously establish dissipative amplitude contraction and perturbation decay under common forcing, whereas density-matrix decoherence and einselection serve as architectural motivations.
 \end{remark}
 
-\section{Experimental Design \& Benchmarks}
-\label{sec:experiments}
-We evaluate \textbf{Padong} across \textbf{10 independent random seeds} ($101\text{--}110$) under strict parameter parity ($\pm 2\%$) via automated width matching and spatiotemporal Laplacian regularization ($\lambda_{\mathrm{Lap}} = 10^{-4}$) under mixed-precision \texttt{bf16} autocast with FP32 scan and phase accumulation \cite{yu2026dawin}. All runs use validation-only checkpoint selection, two-sided paired bootstrap confidence intervals ($20{,}000$ resamples), and \texttt{-{}-strict-real-data} provenance verification.
+\section{Operator-Level Correspondence in Sequence Modeling}
+Translating Assumption~1 and Definition~1 into continuous-time sequence modeling assigns distinct, non-overlapping operators to phase-coherent internal superposition and dissipative external coalescence (Figure~\ref{fig:arch}).
 
-\paragraph{Evaluated Models (8 Parameter-Matched Architectures).}
-We compare \textbf{Padong} against seven comparators and ablations spanning four paradigms (full mathematical formulations and architectural specifications are detailed in \Cref{app:comparators}):
-\begin{enumerate}
-  \item \emph{Ablation \& Hybrid Wave Baselines:} \textbf{Padong-Undamped} (removing inter-event exponential damping, $\gamma_h \to 0^+$, while retaining continuous-time phase evolution) and \textbf{DAWIN-Transformer} \cite{yu2026dawin} (standard discrete dot-product attention paired with a \texttt{DAWINLinear} feed-forward sub-layer).
-  \item \emph{Discrete \& Continuous-Time Transformers:} \textbf{RoPE-Transformer} \cite{su2024roformer} (rotary positional attention on discrete token indices), \textbf{Time-Transformer} \cite{yu2026dawin} (standard Transformer with $\Delta t_i$ concatenated onto input features), and \textbf{ContiFormer} \cite{chen2023contiformer} (continuous-time attention evolving keys and values via numerical ODE integration).
-  \item \emph{Structured \& Selective State Space Models:} \textbf{S5} \cite{smith2023s5} (parallel diagonal ZOH state-space model) and \textbf{Mamba} \cite{gu2023mamba} (input-selective state-space model).
-\end{enumerate}
-
-\paragraph{Benchmark Suite (12 Tasks Across Four Domains).}
-\begin{enumerate}
-  \item \emph{Controlled Synthetic \& Long-Horizon Dynamics (3 tasks):}
-  \begin{itemize}
-    \item \texttt{damped\_oscillator} ($L=32$, NRMSE): Multi-frequency damped harmonic oscillators ($D=4$, $\omega \in \{1.2, 2.5, 4.1, 6.0\}$, $\gamma \in \{0.15, 0.30, 0.45, 0.60\}$) trained on $\Delta t_i \sim \mathcal{U}(0.05, 0.50)$ and evaluated under out-of-range horizon extrapolation $\Delta t_i \sim \mathcal{U}(0.05, 1.25)$.
-    \item \texttt{dt\_irrelevant} ($L=32$, NRMSE): Index-driven sinusoidal control with randomized $\Delta t_i$ serving as a negative control against spurious timing reliance.
-    \item \texttt{long\_horizon\_wave\_recall} ($L=512$, Masked MSE): Long-range phase-coherent retrieval over $N=640$ irregular sequences ($448/96/96$ train/val/test) with $\Delta t_i \sim \mathcal{U}(0.05, 0.45)$. Each sequence injects a single early phase cue $(\cos\phi, \sin\phi, 1, 0)$ at a random index $c \in \{8, \dots, 31\}$ amid Gaussian background noise ($\sigma = 0.1$). Models must reconstruct $y_i = e^{-0.02(\tau_i - \tau_c)}\cos(1.5(\tau_i - \tau_c) + \phi)$ with loss evaluated over the final $32$ steps ($i \in \{480, \dots, 511\}$).
-  \end{itemize}
-  \item \emph{Irregularly Subsampled MuJoCo Continuous Control (4 tasks, NRMSE):} Asynchronous state-transition prediction on \texttt{HalfCheetah-v5} ($L=24$), \texttt{Hopper-v5} ($L=4$), \texttt{Reacher-v5} ($L=24$), and \texttt{Walker2d-v5} ($L=24$) with random action-hold skips $k \in \{1, \dots, 5\}$ ($\Delta t_i = k\,\Delta t_{\mathrm{sim}}$) \cite{kim2026wsp,yu2026dawin}.
-  \item \emph{Patient-Disjoint Clinical Time Series (3 tasks):} \textbf{PhysioNet Challenge 2012} evaluated on binary ICU mortality discrimination (\texttt{PhysioNet2012-mortality}, AUROC), mask-aware $20\%$ holdout imputation (\texttt{PhysioNet2012-imputation}, Masked MSE), and dense 10-channel physiological trajectory forecasting (\texttt{PhysioNet2012-dense}, NRMSE) \cite{yu2026dawin}.
-  \item \emph{Agent-Disjoint Pedestrian Trajectories (2 tasks, ADE):} \textbf{ETH/UCY + JAAD} ($T_{\mathrm{obs}}=8$, $T_{\mathrm{pred}}=12$ at $2.5\,\mathrm{FPS}$) evaluated on the 2D position-only split (\texttt{ETH\_UCY\_JAAD-position}) and the 6D kinematic split (\texttt{ETH\_UCY\_JAAD-motion}) \cite{yu2026wfb,yu2026dawin}.
-\end{enumerate}
-
-\paragraph{Causal Timing Interventions (RQ3) \& GPU Scaling (RQ4).}
-For RQ3, trained checkpoints are probed at test time under four interval conditions: true intervals ($\Delta\mathbf{t}$), batch-permuted intervals ($\Delta\mathbf{t}_{\mathrm{perm}}$), constant batch-mean intervals ($\Delta\mathbf{t}_{\mathrm{const}}$ with $\Delta t_0=0$), and zeroed intervals ($\Delta\mathbf{t}_{\mathrm{zero}}=\mathbf{0}$). For RQ4, we measure synchronized CUDA latency, transition throughput, and peak allocated VRAM across sequence lengths up to $L=16{,}384$.
-
-\section{Empirical Results \& Discussion}
-Full 10-seed experimental metrics across all 12 tasks and 8 models, causal $\Delta t$-intervention diagnostics, and GPU throughput and memory scaling results are compiled via \texttt{export\_padong\_tables.py} in the accompanying benchmark release (\url{https://github.com/yumakemore/Padong}).
-
-\section{Conclusion, Limitations, and Broader Impact}
-Padong unifies non-local damped wave interference and consecutive associative wave integration in closed form, offering exact RoPE equivalence in the frictionless limit and uniform BIBO stability. Complete source code and benchmark scripts are available at \url{https://github.com/yumakemore/Padong}.
-
-\bibliographystyle{plain}
-\bibliography{references}
-
-\appendix
-\section{Detailed Comparator Specifications and Parameter Parity}
-\label{app:comparators}
-
-To ensure a controlled comparison across architectural paradigms, all seven comparators and ablations share an identical outer task wrapper: a linear input embedding $\mathbf{X}^{(0)} = \mathbf{X}\mathbf{W}_{\mathrm{in}} + \mathbf{b}_{\mathrm{in}}$, a stack of $N$ Pre-Norm residual sequence blocks with strict causal masking ($j \le i$), final \texttt{LayerNorm}, task-appropriate pooling (sequence-wide for dense/imputation tasks, final-step for mortality classification, and horizon readout for trajectory forecasting), and a linear output head. Each comparator's hidden width $D$ is automatically selected via grid search (\texttt{find\_matched\_width} in \texttt{padong\_bench\_models.py}) so that total trainable parameters match \textbf{Padong} within $\pm 2\%$ on every task. Under mixed-precision \texttt{bf16} autocast, attention softmax, ODE integration, and state-space recurrences accumulate in FP32 to prevent exponent or phase underflow. \Cref{tab:appendix_comparators} summarizes the structural distinctions across all eight models.
-
-\subsection{Ablation and Hybrid Wave Baselines}
-
-\paragraph{1. Padong-Undamped (Ablation).}
-\textbf{Padong-Undamped} isolates the role of inter-event exponential amplitude decay in Stage~1 by clamping the interference damping rate $\gamma_h \to 0^+$ while keeping all other components of \textbf{Padong} intact (including learnable interference frequencies $\omega_h$, quadrature \texttt{DAWINLinear} projections for $\mathbf{Q}, \mathbf{K}, \mathbf{V}$, and Stage~2 damped associative wave integration). Consequently, the Stage~1 evolution operator reduces to pure unitary phase rotation $D_h(\Delta\tau_{ij}) = \exp(-\mathrm{i}\omega_h \Delta\tau_{ij})$ with $|D_h(\Delta\tau_{ij})| = 1$ for all $\Delta\tau_{ij} \ge 0$. Comparing \textbf{Padong} against \textbf{Padong-Undamped} directly tests whether continuous-time amplitude attenuation over long elapsed gaps $\Delta\tau_{ij}$ prevents stale-event interference on irregular and long-horizon sequences.
-
-\paragraph{2. DAWIN-Transformer \cite{yu2026dawin}.}
-\textbf{DAWIN-Transformer} isolates the contribution of Stage~1 damped wave interference (\texttt{PadongInterference}) by replacing it with standard discrete causal dot-product self-attention, while retaining Stage~2 consecutive wave integration via a \texttt{DAWINLinear} feed-forward sub-layer:
-\begin{align}
-  \mathbf{H}_1 &= \mathbf{X}^{(\ell-1)} + \mathrm{Dropout}\bigl(\mathrm{CausalMHA}(\mathrm{LayerNorm}_1(\mathbf{X}^{(\ell-1)}))\bigr), \\
-  \mathbf{X}^{(\ell)} &= \mathbf{H}_1 + \mathrm{Dropout}\bigl(\mathrm{DAWINLinear}(\mathrm{LayerNorm}_2(\mathbf{H}_1), \Delta\mathbf{t})\mathbf{W}_{\mathrm{wave\_out}} + \mathbf{b}_{\mathrm{wave\_out}}\bigr).
-\end{align}
-Thus, \textbf{DAWIN-Transformer} incorporates physical intervals $\Delta t_i$ inside consecutive local transitions but lacks continuous-time phase resonance or damping across non-local attention pairs $(i, j)$.
-
-\subsection{Discrete and Continuous-Time Transformer Baselines}
-
-\paragraph{3. RoPE-Transformer \cite{su2024roformer}.}
-\textbf{RoPE-Transformer} represents the discrete-grid rotary baseline corresponding to \Cref{thm:rope}'s boundary limit ($\tau_i = i$, $\gamma_h \to 0^+$). Queries and keys are projected via standard linear maps without temporal state and rotated by block-diagonal $2 \times 2$ rotation matrices $\mathbf{R}(\theta_h i)$ indexed strictly by integer sequence position $i \in \{0, \dots, L-1\}$:
-\begin{equation}
-  \ell_{ij,h}^{\mathrm{RoPE}} = \frac{\bigl(\mathbf{R}(\theta_h i)\mathbf{q}_{i,h}\bigr)^\top \bigl(\mathbf{R}(\theta_h j)\mathbf{k}_{j,h}\bigr)}{\sqrt{d_h}},
-\end{equation}
-followed by a standard pointwise GELU feed-forward network. Because $\ell_{ij,h}^{\mathrm{RoPE}}$ depends only on discrete index offset $i - j$, \textbf{RoPE-Transformer} is structurally invariant to physical elapsed intervals $\Delta t_i$.
-
-\paragraph{4. Time-Transformer \cite{yu2026dawin}.}
-\textbf{Time-Transformer} augments a standard causal Pre-Norm Transformer (dot-product self-attention plus pointwise GELU FFN) by concatenating the raw elapsed interval $\Delta t_i$ directly onto each event's feature vector prior to input projection:
-\begin{equation}
-  \mathbf{X}^{(0)} = [\mathbf{X} \parallel \Delta\mathbf{t}]\mathbf{W}_{\mathrm{in}} + \mathbf{b}_{\mathrm{in}}.
-\end{equation}
-This baseline tests whether explicit feature-level interval injection into a discrete attention architecture suffices without continuous-time phase evolution or damped wave transport.
-
-\paragraph{5. ContiFormer \cite{chen2023contiformer}.}
-\textbf{ContiFormer} generalizes attention to continuous time by parameterizing key and value trajectories as solutions to learned ordinary differential equations between observation timestamps $\tau_j$ and $\tau_i$. For each causal pair $(i, j)$ with $\tau_j \le \tau_i$, keys and values evolve continuously from $\tau_j$ to $\tau_i$ via numerical ODE integration (RK4 / midpoint stepping over the latent vector field $f_\theta$):
-\begin{equation}
-  \mathbf{k}_{j \to i, h} = \mathbf{k}_{j,h} + \int_{\tau_j}^{\tau_i} f_{\theta,K}(\mathbf{k}_h(\tau), \tau)\,\mathrm{d}\tau, \qquad
-  \mathbf{v}_{j \to i, h} = \mathbf{v}_{j,h} + \int_{\tau_j}^{\tau_i} f_{\theta,V}(\mathbf{v}_h(\tau), \tau)\,\mathrm{d}\tau,
-\end{equation}
-followed by scaled dot-product attention $\ell_{ij,h} = \mathbf{q}_{i,h}^\top \mathbf{k}_{j \to i, h} / \sqrt{d_h}$ and a pointwise GELU FFN. Unlike \textbf{ContiFormer}'s iterative numerical ODE stepping across every pair $(i, j)$, \textbf{Padong} evaluates exact analytical damped wave transport $D_h(\Delta\tau_{ij}) = \exp(-(\gamma_h + \mathrm{i}\omega_h)\Delta\tau_{ij})$ in closed form.
-
-\subsection{Structured and Selective State Space Models}
-
-\paragraph{6. S5 (Simplified Structured State Space Layer) \cite{smith2023s5}.}
-\textbf{S5} models continuous-time linear time-invariant dynamics $\dot{\mathbf{h}}(t) = \mathbf{A}\mathbf{h}(t) + \mathbf{B}\mathbf{x}(t)$ using a complex diagonal state transition matrix $\boldsymbol{\Lambda} = \mathrm{diag}(\lambda_1, \dots, \lambda_P)$ with $\mathrm{Re}(\lambda_p) < 0$. Across each irregular interval $\Delta t_i$, \textbf{S5} discretizes the continuous system via exact Zero-Order Hold (ZOH):
-\begin{equation}
-  \bar{\boldsymbol{\Lambda}}_i = \exp(\boldsymbol{\Lambda}\Delta t_i), \qquad
-  \bar{\mathbf{B}}_i = \boldsymbol{\Lambda}^{-1}(\bar{\boldsymbol{\Lambda}}_i - \mathbf{I})\mathbf{B}, \qquad
-  \mathbf{h}_i = \bar{\boldsymbol{\Lambda}}_i \odot \mathbf{h}_{i-1} + \bar{\mathbf{B}}_i \mathbf{u}_i,
-\end{equation}
-evaluated via an associative parallel scan and followed by a gated nonlinearity. While \textbf{S5} handles irregular $\Delta t_i$ through diagonal ZOH recurrence, it relies exclusively on sequential state compression without non-local all-pairs wave interference across $(\tau_i, \tau_j)$.
-
-\paragraph{7. Mamba (Selective State Space Model) \cite{gu2023mamba}.}
-\textbf{Mamba} extends diagonal state-space recurrences with input-dependent selectivity over discretization step sizes and state couplings. At each step $i$, projected features (conditioned on $[\mathbf{x}_i; \Delta t_i]$) dynamically generate step parameters $\boldsymbol{\Delta}_i = \mathrm{softplus}(\mathbf{W}_\Delta \mathbf{u}_i + \mathbf{b}_\Delta)$ and input/output matrices $\mathbf{B}_i, \mathbf{C}_i$:
-\begin{equation}
-  \bar{\mathbf{A}}_i = \exp(\boldsymbol{\Delta}_i \odot \mathbf{A}), \qquad
-  \bar{\mathbf{B}}_i = \boldsymbol{\Delta}_i \odot \mathbf{B}_i, \qquad
-  \mathbf{h}_i = \bar{\mathbf{A}}_i \odot \mathbf{h}_{i-1} + \bar{\mathbf{B}}_i \mathbf{u}_i,
-\end{equation}
-paired with causal local depthwise convolution and SiLU gating. While \textbf{Mamba} provides strong content-based gating across consecutive steps, it relies on real-valued exponential decay without complex oscillatory phase interference or non-local all-pairs wave attention.
-
-\begin{table*}[t]
+\begin{figure}[t]
 \centering
-\caption{\textbf{Summary of architectural mechanisms across all eight evaluated models.}}
-\label{tab:appendix_comparators}
-\scriptsize
-\setlength{\tabcolsep}{3.5pt}
-\begin{tabularx}{\textwidth}{l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\resizebox{\textwidth}{!}{\input{fig_dual_interaction_tikz.tex}}
+\caption{Coupled Dual-Interaction Wave Architecture illustrating Regime~I (phase-coherent internal interference via \texttt{PadongInterference}, unitary when $(K^{(c)})^\dagger K^{(c)} = I_L$) feeding into Regime~II (non-Hermitian continuous-time external integration via \texttt{DAWINLinear}).}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Internal Self-Interference in Composite Waves (\texttt{PadongInterference})}
+Consider an evolving wave trajectory comprising $L$ observations at timestamps $\{t_1, \dots, t_L\}$. Rather than treating observations as isolated vectors, we model the trajectory as a single composite particle wave $\Psi$. This particle splits into $L$ coherent internal sub-waves $\{\psi_1, \dots, \psi_L\}$~\cite{yu2026padong}.
+
+\begin{definition}[Internal Phase-Coherent Interference Operator (\texttt{PadongInterference})]
+Given constituent sub-waves $\{\psi_k\}_{k=1}^L$ belonging to the same composite particle, \texttt{PadongInterference} evaluates internal cross-wave phase superposition:
+\begin{equation}
+\tilde{\psi}_j = \sum_{k=1}^{L} \kappa_{jk}(\Delta \phi_{jk}) \, \psi_k, \quad \Delta \phi_{jk} = \phi_j - \phi_k,
+\end{equation}
+where $\kappa_{jk}$ is a phase-coherence kernel governing constructive ($\Delta \phi_{jk} \approx 2\pi n$) and destructive ($\Delta \phi_{jk} \approx (2n+1)\pi$) internal interference across the wave packet.
+\end{definition}
+
+All sub-waves belong to the same composite particle. Consequently, $\tilde{\psi}_j$ redistributes modal squared-modulus intensity $|\tilde{\psi}_j|^2$ across spectral modes. Constructive interference amplifies phase-consistent trajectories. Destructive interference cancels incoherent perturbations without collapsing the wave packet.
+
+\begin{proposition}[Sufficient Condition for Norm-Preserving Internal Interference]
+For any mode $c \in \{1, \dots, d\}$, let $K^{(c)}(\psi) \in \mathbb{C}^{L \times L}$ have entries $K^{(c)}_{jk}(\psi) = \kappa_{jk,c}(\Delta\phi_{jk,c})$. If $(K^{(c)}(\psi))^\dagger K^{(c)}(\psi) = I_L$ holds for every admissible input $\psi$, then the transformation $\tilde{\psi}_{\cdot,c} = K^{(c)}(\psi)\psi_{\cdot,c}$ preserves modal energy: $\sum_{j=1}^L |\tilde{\psi}_{j,c}|^2 = \sum_{k=1}^L |\psi_{k,c}|^2$. When $K^{(c)}$ is input-independent, $(K^{(c)})^\dagger K^{(c)} = I_L$ is both necessary and sufficient for norm preservation over all $\psi_{\cdot,c} \in \mathbb{C}^L$, and the mapping is a linear unitary operator. Without this constraint, \texttt{PadongInterference} acts as a phase-dependent mixing operator motivated by unitary superposition.
+\end{proposition}
+\begin{proof}
+For any admissible $\psi$, $\|\tilde{\psi}_{\cdot,c}\|_2^2 = \psi_{\cdot,c}^\dagger (K^{(c)}(\psi))^\dagger K^{(c)}(\psi)\psi_{\cdot,c} = \psi_{\cdot,c}^\dagger \psi_{\cdot,c} = \|\psi_{\cdot,c}\|_2^2$ whenever $(K^{(c)}(\psi))^\dagger K^{(c)}(\psi) = I_L$, establishing sufficiency. When $K^{(c)}$ is independent of $\psi$, requiring that $\psi_{\cdot,c}^\dagger (K^{(c)})^\dagger K^{(c)} \psi_{\cdot,c} = \psi_{\cdot,c}^\dagger \psi_{\cdot,c}$ for all $\psi_{\cdot,c} \in \mathbb{C}^L$ implies $(K^{(c)})^\dagger K^{(c)} = I_L$ by the polarization identity, establishing necessity and linear unitarity.
+\end{proof}
+
+\subsection{External Wave Integration Into the Forming Particle (\texttt{DAWINLinear})}
+Next, consider how a newly arriving external wave packet $\psi_n$ joins the forming composite particle $\Psi(t_{n-1})$. Across continuous interval $\Delta t_n = t_n - t_{n-1}$, this coalescence constitutes a dissipative wave-integration interaction governed by non-Hermitian propagation~\cite{yu2026dawin}.
+
+\begin{definition}[Damped Atomic External Integration Operator (\texttt{DAWINLinear})]
+Across continuous elapsed time $\Delta t_n > 0$, \texttt{DAWINLinear} integrates the external wave packet $\psi_n$ into the existing particle wave $\Psi(t_{n-1})$ via the exact non-Hermitian propagator $\exp(-i\hat{H}_{\mathrm{eff}}\Delta t_n)$:
+\begin{equation}
+\Psi(t_n) = \exp\big((-\gamma + i\omega)\Delta t_n\big) \odot \Psi(t_{n-1}) + \mathbf{B}(\Delta t_n)\psi_n,
+\end{equation}
+where $\gamma \in \mathbb{R}_{>0}^d$ parameterizes the dissipative spectrum of $\hat{\Gamma}$, $\omega = -E \in \mathbb{R}^d$ parameterizes the signed oscillation frequencies of $\hat{H}_0$ (so $e^{-i(E_c - i\gamma_c)\Delta t_n} = e^{(-\gamma_c + i\omega_c)\Delta t_n}$), and $\mathbf{B}(\Delta t_n)$ couples the external wave packet into the evolving integrated state.
+\end{definition}
+
+\begin{theorem}[Uniform Spectral Boundedness and Perturbation Contraction]
+Let $\gamma_{\min} = \min_c \gamma_c > 0$, $\|\psi_n\|_\infty \le M$, $\|\mathbf{B}(\Delta t_n)\|_\infty \le B_{\max}$, and $c = B_{\max} M$. For any irregular intervals $\{\Delta t_n\}_{n=1}^\infty \subset \mathbb{R}_{>0}$ bounded below by $\Delta t_n \ge \Delta t_{\min} > 0$, setting $q = e^{-\gamma_{\min}\Delta t_{\min}} \in (0,1)$:
+\begin{enumerate}
+    \item \textbf{Uniform Boundedness:} $\sup_{n \ge 0} \|\Psi(t_n)\|_\infty \le \max\!\left\{\|\Psi(t_0)\|_\infty,\, \frac{B_{\max} M}{1 - e^{-\gamma_{\min}\Delta t_{\min}}}\right\}$.
+    \item \textbf{Exponential Contraction of Initial-State Perturbations:} Under identical external forcing $\{\psi_n\}$, any initial-state difference satisfies $\|\delta\Psi(t_n)\|_\infty \le e^{-\gamma_{\min}(t_n - t_0)} \|\delta\Psi(t_0)\|_\infty$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Since $\max_c |e^{(-\gamma_c + i\omega_c)\Delta t_n}| \le q < 1$, applying the triangle inequality to Definition~3 gives $\|\Psi(t_n)\|_\infty \le q\|\Psi(t_{n-1})\|_\infty + c$. By induction, $\|\Psi(t_n)\|_\infty \le q^n\|\Psi(t_0)\|_\infty + (1 - q^n)\frac{c}{1-q}$, a convex combination bounded by $\max\{\|\Psi(t_0)\|_\infty, \frac{B_{\max}M}{1 - e^{-\gamma_{\min}\Delta t_{\min}}}\}$. Under common forcing, inhomogeneous terms cancel, giving $\|\delta\Psi(t_n)\|_\infty \le e^{-\gamma_{\min}(t_n - t_0)}\|\delta\Psi(t_0)\|_\infty$.
+\end{proof}
+
+\begin{proposition}[Continuous-Time Consistency]
+Fix a finite interval $[t_0, t]$ partitioned by $t_0 < t_1 < \dots < t_N = t$ with $\Delta t_k = t_k - t_{k-1}$. Assume that the external forcing $\psi(s)$ is Riemann-integrable on $[t_0, t]$ with $\|\psi(s)\|_\infty \le M$, that discrete inputs are sampled consistently as $\psi_k = \psi(t_{k-1})$, and that $\mathbf{B}(\Delta t_k) = \int_0^{\Delta t_k} e^{(-\gamma+i\omega)s}\mathbf{B}_0\,ds$. As $\max_{1 \le k \le N} \Delta t_k \to 0^+$, the discrete recurrence of Definition~3 converges to the continuous-time Duhamel integral
+\begin{equation*}
+\Psi(t) = e^{(-\gamma+i\omega)(t-t_0)}\Psi(t_0) + \int_{t_0}^t e^{(-\gamma+i\omega)(t-s)}\mathbf{B}_0\psi(s)\,ds,
+\end{equation*}
+which satisfies $\|\Psi(t)\|_\infty \le \|\Psi(t_0)\|_\infty + \|\mathbf{B}_0\|_\infty M / \gamma_{\min}$.
+\end{proposition}
+\begin{proof}
+Expanding Definition~3 over the partition $\{t_k\}_{k=0}^N$ with $\psi_k = \psi(t_{k-1})$ and $\mathbf{B}(\Delta t_k) = \int_0^{\Delta t_k} e^{(-\gamma+i\omega)s}\mathbf{B}_0\,ds$ expresses $\Psi(t_N) = \Psi(t)$ as a Riemann sum of the piecewise-constant drive on $[t_0, t]$. Taking $\max_{1 \le k \le N} \Delta t_k \to 0^+$ yields the Duhamel integral, and bounding $\int_{t_0}^t e^{-\gamma_{\min}(t-s)}\,ds \le \gamma_{\min}^{-1}$ gives the uniform continuous-time bound. Moreover, because the diagonal propagator $\mathrm{diag}(e^{(-\gamma+i\omega)s})$ acts row-wise on $\mathbf{B}_0$, exact ZOH coupling $\mathbf{B}(\Delta t_n) = \int_0^{\Delta t_n} \mathrm{diag}(e^{(-\gamma+i\omega)s})\mathbf{B}_0\,ds$ satisfies the induced $\ell_\infty$ operator-norm bound $\|\mathbf{B}(\Delta t_n)\|_\infty \le \int_0^{\Delta t_n} e^{-\gamma_{\min} s}\|\mathbf{B}_0\|_\infty\,ds = \|\mathbf{B}_0\|_\infty (1 - e^{-\gamma_{\min}\Delta t_n})/\gamma_{\min}$, which cancels the denominator of Theorem~1 step-by-step, yielding $\sup_{n \ge 0}\|\Psi(t_n)\|_\infty \le \|\Psi(t_0)\|_\infty + \|\mathbf{B}_0\|_\infty M/\gamma_{\min}$ for all $\Delta t_n > 0$ without requiring $\Delta t_{\min} > 0$.
+\end{proof}
+
+\begin{remark}[Dynamical Scope of Stability and ZOH Consistency]
+Theorem~1 and Proposition~2 distinguish two regimes for the driven, diagonalizable linear recurrence of Definition~3 under common external forcing: (i) for general uniformly bounded couplings ($\|\mathbf{B}(\Delta t_n)\|_\infty \le B_{\max}$), uniform boundedness requires a positive lower step bound ($\Delta t_n \ge \Delta t_{\min} > 0$); (ii) for exact ZOH coupling, the sampling-independent bound holds for all $\Delta t_n > 0$ without requiring $\Delta t_{\min} > 0$. Both results establish architectural consistency for \texttt{DAWINLinear} rather than claiming global stability for general nonlinear, non-normal, or jump-inclusive open quantum dynamics.
+\end{remark}
+
+\section{Cross-Disciplinary Diagnostic Benchmarks}
+We conducted an extensive set of diagnostic experiments to validate Dual-Interaction Wave Dynamics. Our four controlled benchmarks span linear open-wave integration, isolated phase and asynchronous regimes, and an independent spatially coupled nonlinear wave lattice (Figure~\ref{fig:diagnostics} and Table~\ref{tab:stage3_diagnostics}):
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_stage3_diagnostics.pdf}
+\caption{Empirical diagnostics across 5 random seeds: (a) relative $L_2$ state error versus right-hand-side evaluations on a 32-mode driven-dissipative linear lattice with irregular intervals $\Delta t_n \in [0.01, 2.5]$, comparing exact complex ZOH (\texttt{DAWINLinear}) against sub-stepped RK4 and adaptive Dormand--Prince (\texttt{RK45}); (b) modal intensity MSE convergence on the independent spatially coupled nonlinear wave lattice ($\Delta t_n \in [0.02, 1.2]$) compared against classical Strang operator splitting and complex-valued recurrent baselines.}
+\label{fig:diagnostics}
+\end{figure}
+
+\input{stage3_results_table.tex}
+
+\begin{enumerate}
+    \item \textbf{Driven-Dissipative Linear Lattice vs.\ Numerical Solvers:} We propagate a 32-mode driven-dissipative lattice across $N = 40$ irregular intervals $\Delta t_n \in [0.01, 2.5]$ in double precision (Figure~\ref{fig:diagnostics}a). Coarse single-step RK4 exceeds its stability boundary and diverges. Sub-stepped RK4 ($N_{\mathrm{sub}} = 200$, $32{,}000$ RHS evaluations) and adaptive Dormand--Prince (\texttt{RK45}, $\mathrm{rtol}=10^{-8}$) converge to $1.38\times 10^{-8}$ and $2.67\times 10^{-9}$ relative $L_2$ error, respectively. In contrast, evaluating the exact analytical ZOH propagator of \texttt{DAWINLinear} directly on the known linear system requires only $40$ single-step evaluations (one per interval, without neural training) to achieve machine precision ($\sim 10^{-16}$).
+    \item \textbf{Internal Interference Isolation:} Here, target observables depend solely on constructive and destructive phase differences across split sub-waves. Removing \texttt{PadongInterference} (``External Integration Only'') plateaus at an MSE of $0.3574 \pm 0.0594$, whereas models equipped with internal interference converge below $0.006$ (Table~\ref{tab:stage3_diagnostics}).
+    \item \textbf{External Integration Isolation:} In this task, targets depend solely on irregular inter-arrival decay ($\Delta t_n \in [10^{-3}, 5.0]$). Removing \texttt{DAWINLinear} (``Internal Interference Only'') stalls at an MSE of $0.0440 \pm 0.0023$, whereas models with continuous-time external integration converge to $\le 0.0002$.
+    \item \textbf{Spatially Coupled Nonlinear Wave-Lattice Benchmark:} Finally, we test an independent physical simulation of an $M=8$ site periodic ring lattice governed by coupled discrete nonlinear Schr\"odinger--dissipative dynamics, $i\partial_t \psi_j = -J(\psi_{j+1}+\psi_{j-1}-2\psi_j) - (i\gamma_j - \omega_j)\psi_j - g|\psi_j|^2\psi_j + i f_j(t)$, with spatial hopping $J=0.65$, heterogeneous damping $\gamma_j \in [0.25, 1.1]$, Kerr nonlinearity $g=0.35$, and irregular observation intervals $\Delta t_n \in [0.02, 1.2]$ (Figure~\ref{fig:diagnostics}b). To clarify the comparison between direct numerical integration and learned surrogate prediction, all methods receive the identical external drive sequence $\{f_j(t_n)\}$ and irregular intervals $\{\Delta t_n\}$ to predict modal intensities $|\psi_j(t_n)|^2$ against a 50-substep RK4 reference solution. Classical second-order Strang operator splitting~\cite{strang1968construction} is given direct analytical access to the exact governing operators ($J, \gamma_j, \omega_j$) without training, but incurs $\mathcal{O}(\Delta t_n^2)$ splitting error across large irregular steps ($0.0090 \pm 0.0029$). By contrast, \texttt{cvRNN} and \textbf{DIWD (Full)} are trained offline for $250$ AdamW steps on $32$ trajectories before executing single-step $\mathcal{O}(L^2 d + L d^2)$ forward inference without equation access at test time; under identical training budgets, \texttt{cvRNN} reaches $0.0151 \pm 0.0024$, whereas \textbf{DIWD (Full)} achieves the lowest reported MSE ($0.0052 \pm 0.0012$) on this nonlinear lattice benchmark.
+\end{enumerate}
+
+\section{Related Work \& Architectural Synthesis}
+Dual-Interaction Wave Dynamics unifies five distinct computational paradigms that have historically evolved along separate theoretical tracks (Table~\ref{tab:synthesis}):
+
+\begin{table}[t]
+\centering
+\caption{Architectural Synthesis Comparing Dual-Interaction Wave Dynamics Against Existing Paradigms.}
+\label{tab:synthesis}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
 \toprule
-\textbf{Model} & \textbf{Non-Local Mixing} & \textbf{Consecutive State} & \textbf{Irregular $\Delta t_i$ Mechanism} \\
+\textbf{Paradigm / Architecture} & \textbf{Internal Superposition} & \textbf{External Coalescence} & \textbf{Continuous $\Delta t$} & \textbf{Physical Generator} \\
 \midrule
-\textbf{Padong (Ours)} & Closed-form damped wave interf. & Quadrature \texttt{DAWINLinear} scan & Exact $\exp(-(\gamma+\mathrm{i}\omega)\Delta\tau)$ in both stages \\
-Padong-Undamped & Closed-form unitary wave interf. & Quadrature \texttt{DAWINLinear} scan & Undamped $\gamma_h{\to}0^+$ (Stage 1); damped Stage 2 \\
-DAWIN-Transformer & Discrete causal dot-product attn & Quadrature \texttt{DAWINLinear} scan & $\Delta t_i$ in FFN wave scan only \\
-RoPE-Transformer & Discrete rotary dot-product attn & Pointwise GELU FFN & None (fixed integer index $i$) \\
-Time-Transformer & Discrete causal dot-product attn & Pointwise GELU FFN & Input concatenation $[\mathbf{x}_i; \Delta t_i]$ \\
-ContiFormer & Numerical ODE key/value attn & Pointwise GELU FFN & Multi-step ODE integration over $\Delta\tau_{ij}$ \\
-S5 & None (recurrent only) & Complex diagonal ZOH SSM & Exact ZOH matrix exponential $\exp(\boldsymbol{\Lambda}\Delta t_i)$ \\
-Mamba & None (local conv + SSM) & Input-selective diagonal SSM & Input- and $\Delta t_i$-conditioned $\boldsymbol{\Delta}_i$ gating \\
+Transformers~\cite{vaswani2017} & Real dot-product attention & None (stateless window) & Heuristic encoding & None \\
+Neural ODEs~\cite{chen2018neuralode} & None (pointwise vector field) & Numerical ODE solver & Adaptive step solver & Arbitrary vector field \\
+SSMs (S4 / Mamba)~\cite{gu2022s4,gu2023mamba} & Implicit via recurrence & Real/diagonal ZOH & Step-size $\Delta$ & Real dissipative SSM \\
+Strang Operator Splitting & Fixed unitary step & Trotterized local step & $\mathcal{O}(\Delta t^2)$ splitting error & Alternating $\hat{H}_{\mathrm{hop}},\, \hat{H}_{\mathrm{loc}}$ \\
+Quantum-Inspired NNs~\cite{biamonte2017qml} & Unitary circuit / tensor net & Projective measurement & Discrete circuit depth & Strictly Hermitian ($\hat{H}_0$) \\
+\textbf{Dual-Interaction (Ours)} & \textbf{Phase interference (\texttt{Padong})} & \textbf{Damped coalescence (\texttt{DAWIN})} & \textbf{Exact complex ZOH} & \textbf{Coupled $\hat{H}_0$ \& $\hat{H}_0 - i\hat{\Gamma}$} \\
 \bottomrule
-\end{tabularx}
-\end{table*}
+\end{tabular}%
+}
+\end{table}
+
+\begin{itemize}
+    \item \textbf{Operator-Splitting and Exponential Integrators:} Classical Lie--Trotter and Strang splitting~\cite{strang1968construction} and exponential integrators~\cite{hochbruck2010exponential} propagate known governing equations by alternating unitary spatial steps with local dissipative or exponential updates. Exact analytical splitting remains the gold standard when full PDE operators are known and step sizes are small. However, non-commuting spatial and nonlinear terms in discrete nonlinear Schr\"odinger lattices~\cite{kevrekidis2009discrete} induce $\mathcal{O}(\Delta t_n^2)$ splitting errors under coarse irregular sampling (Table~\ref{tab:stage3_diagnostics}). DIWD complements these solvers in data-driven or partially known regimes. It pairs a learnable phase-coherence operator (\texttt{PadongInterference}) with an exact complex ZOH integrator (\texttt{DAWINLinear}).
+    \item \textbf{Transformers and Attention Mechanisms:} Self-attention~\cite{vaswani2017} computes pairwise real-valued inner products across discrete tokens. It treats an input sequence as an unordered set augmented by external positional embeddings. While expressive for discrete relational routing, standard attention lacks complex phase interference and native continuous-time dissipative state integration. \texttt{PadongInterference}~\cite{yu2026padong} generalizes relational mixing into phase-coherent internal wave superposition, while \texttt{DAWINLinear} handles sequential dissipative wave integration.
+    \item \textbf{Neural Ordinary Differential Equations:} Neural ODEs~\cite{chen2018neuralode} evolve continuous-time trajectories using parameterized vector fields and numerical solvers (such as RK4 or Dormand--Prince). Unfortunately, numerical ODE solvers suffer from step-size stiffness and stability violations when observation intervals $\Delta t_n$ span multiple orders of magnitude (Figure~\ref{fig:diagnostics}a). They also omit an explicit internal interference operator across constituent sub-waves.
+    \item \textbf{Structured State-Space Models (S4 and Mamba):} Modern SSMs~\cite{gu2022s4,gu2023mamba} discretize continuous dynamics via Zero-Order Hold to achieve strong long-range efficiency. Yet SSMs rely primarily on real-valued or purely diagonal state decay to compress history into a Markovian state. They omit explicit internal phase-interference superposition among sub-waves. Our framework attacks this gap by pairing complex-valued non-Hermitian integration (\texttt{DAWINLinear}~\cite{yu2026dawin}) with phase-coherent internal interference (\texttt{PadongInterference}, which is strictly unitary under the constraint of Proposition~1 and acts as a phase-dependent mixing operator when unconstrained).
+    \item \textbf{Quantum-Inspired Neural Networks:} Prior quantum machine learning and tensor models~\cite{biamonte2017qml} restrict state evolution to strictly unitary gates ($\hat{U} = e^{-i\hat{H}_0 t}$) followed by projective measurement. Purely unitary networks struggle with dissipative memory decay and irregular continuous-time arrivals. By grounding state accumulation in open quantum system dynamics ($\hat{H}_{\mathrm{eff}} = \hat{H}_0 - i\hat{\Gamma}$), our framework achieves dissipative state integration without sacrificing internal phase coherence.
+\end{itemize}
+
+\section{Conclusion}
+Simulating driven-dissipative wave systems and modeling asynchronous continuous-time sequences both require preserving phase-coherent relational interactions while integrating external forcing across irregular time steps. In this paper, we proposed \emph{Dual-Interaction Wave Dynamics} (DIWD) to attack this structural divide from first principles. The guiding idea separates phase-coherent internal superposition (\texttt{PadongInterference}) from continuous-time dissipative external integration (\texttt{DAWINLinear}).
+
+Our analysis establishes exact norm-preservation conditions for the interference operator. It also proves sampling-independent spectral boundedness, perturbation contraction, and continuous-time Duhamel consistency for the exact ZOH recurrence in diagonalizable linear regimes. Experimental evidence shows that these theoretical properties translate to machine-precision propagation on stiff linear lattices. On an independent spatially coupled nonlinear wave lattice, DIWD achieves the lowest modal intensity error among all evaluated numerical and neural baselines. While not the ultimate achievement in unified wave-based modeling, DIWD effectively attacks the limitations of heuristic sequence layers and coarse splitting solvers.
+
+Future work will scale this dual-interaction calculus to multi-scale hierarchical wave architectures and high-dimensional spatiotemporal fields. Source code, reproducible diagnostic benchmarks, and the Zenodo archival release are available at \url{https://github.com/yumakemore/DIWM} and \url{https://doi.org/10.5281/zenodo.25557870}.
+
+\section*{Data Availability and Reproducibility}
+All simulation scripts, random seeds ($0$--$4$), solver tolerances ($\mathrm{rtol}=10^{-8}$, $\mathrm{atol}=10^{-10}$, $N_{\mathrm{sub}} \in \{1,10,50,200\}$), and figure/table generation pipelines are openly archived at \url{https://github.com/yumakemore/DIWM} and \url{https://doi.org/10.5281/zenodo.25557870}.
+
+\begin{thebibliography}{99}
+
+\bibitem{debroglie1924}
+L.~de~Broglie, ``Recherches sur la th\'eorie des quanta,'' Ph.D. thesis, Universit\'e de Paris, \emph{Annales de Physique}, vol.~10, no.~3, pp.~22--128, 1925.
+
+\bibitem{schrodinger1926}
+E.~Schr\"odinger, ``An undulatory theory of the mechanics of atoms and molecules,'' \emph{Physical Review}, vol.~28, no.~6, pp.~1049--1070, 1926.
+
+\bibitem{lindblad1976}
+G.~Lindblad, ``On the generators of quantum dynamical semigroups,'' \emph{Communications in Mathematical Physics}, vol.~48, no.~2, pp.~119--130, 1976.
+
+\bibitem{grw1986}
+G.~C.~Ghirardi, A.~Rimini, and T.~Weber, ``Unified dynamics for microscopic and macroscopic systems,'' \emph{Physical Review D}, vol.~34, no.~2, pp.~470--491, 1986.
+
+\bibitem{arndt1999}
+M.~Arndt, O.~Nairz, J.~Vos-Andreae, C.~Keller, G.~van~der~Zouw, and A.~Zeilinger, ``Wave--particle duality of $\mathrm{C}_{60}$ molecules,'' \emph{Nature}, vol.~401, no.~6754, pp.~680--682, 1999.
+
+\bibitem{zurek2003}
+W.~H.~Zurek, ``Decoherence, einselection, and the quantum origins of the classical,'' \emph{Reviews of Modern Physics}, vol.~75, no.~3, pp.~715--775, 2003.
+
+\bibitem{ashida2020}
+Y.~Ashida, Z.~Gong, and M.~Ueda, ``Non-Hermitian physics,'' \emph{Advances in Physics}, vol.~69, no.~3, pp.~249--435, 2020.
+
+\bibitem{vaswani2017}
+A.~Vaswani, N.~Shazeer, N.~Parmar, J.~Uszkoreit, L.~Jones, A.~N.~Gomez, L.~Kaiser, and I.~Polosukhin, ``Attention is all you need,'' in \emph{Advances in Neural Information Processing Systems (NeurIPS)}, vol.~30, pp.~5998--6008, 2017.
+
+\bibitem{chen2018neuralode}
+R.~T.~Q.~Chen, Y.~Rubanova, J.~Bettencourt, and D.~K.~Duvenaud, ``Neural ordinary differential equations,'' in \emph{Advances in Neural Information Processing Systems (NeurIPS)}, vol.~31, pp.~6571--6583, 2018.
+
+\bibitem{gu2022s4}
+A.~Gu, K.~Goel, and C.~R\'e, ``Efficiently modeling long sequences with structured state spaces,'' in \emph{International Conference on Learning Representations (ICLR)}, 2022.
+
+\bibitem{gu2023mamba}
+A.~Gu and T.~Dao, ``Mamba: Linear-time sequence modeling with selective state spaces,'' in \emph{First Conference on Language Modeling (COLM)}, 2024.
+
+\bibitem{biamonte2017qml}
+J.~Biamonte, P.~Wittek, N.~Pancotti, P.~Rebentrost, N.~Wiebe, and S.~Lloyd, ``Quantum machine learning,'' \emph{Nature}, vol.~549, no.~7671, pp.~195--202, 2017.
+
+\bibitem{yu2026dawin}
+B.~Yu and J.~Kim, ``Damped Atomic Wave Integration Neurons (DAWIN): Unifying Spatiotemporal Neural Waves and Continuous-Time State Space Models,'' \emph{arXiv preprint arXiv:2611.30025}, 2026.
+
+\bibitem{yu2026padong}
+B.~Yu, ``Padong: Continuous-Time Phase-Interference Sequence Modeling,'' Zenodo Preprint, DOI: 10.5281/zenodo.25516008, 2026.
+
+\bibitem{strang1968construction}
+G.~Strang, ``On the construction and comparison of difference schemes,'' \emph{SIAM Journal on Numerical Analysis}, vol.~5, no.~3, pp.~506--517, 1968.
+
+\bibitem{hochbruck2010exponential}
+M.~Hochbruck and A.~Ostermann, ``Exponential integrators,'' \emph{Acta Numerica}, vol.~19, pp.~209--286, 2010.
+
+\bibitem{kevrekidis2009discrete}
+P.~G.~Kevrekidis, \emph{The Discrete Nonlinear Schr\"odinger Equation: Mathematical Analysis, Numerical Computations and Physical Perspectives}. Springer, 2009.
+
+\end{thebibliography}
+
+\appendix\begingroup\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+\section{Conditional Non-Hermitian Wave Dynamics and Exact ZOH Discretization}
+\label{app:lindblad}
+
+We clarify the exact relationship between the GKSL master equation~\cite{lindblad1976} and the continuous-time zero-order-hold (ZOH) propagation law of \texttt{DAWINLinear}~\cite{yu2026dawin}.
+
+\subsection{GKSL Decomposition and Conditional (No-Jump) Trajectory Scope}
+Under Hermitian Hamiltonian $\hat{H}_0$ and Lindblad jump operators $\{\hat{L}_m\}_{m=1}^K$ ($\gamma_m > 0$), defining $\hat{H}_{\mathrm{eff}} = \hat{H}_0 - \frac{i\hbar}{2}\sum_{m=1}^K \gamma_m \hat{L}_m^\dagger \hat{L}_m = \hat{H}_0 - i\hbar\hat{\Gamma}$ ($\hat{\Gamma} \succ 0$) splits the GKSL equation into continuous non-Hermitian drift and stochastic quantum-jump recycling:
+\begin{equation}
+\frac{d\hat{\rho}}{dt} = -\frac{i}{\hbar}\left(\hat{H}_{\mathrm{eff}}\hat{\rho} - \hat{\rho}\hat{H}_{\mathrm{eff}}^\dagger\right) + \sum_{m=1}^{K} \gamma_m \hat{L}_m \hat{\rho} \hat{L}_m^\dagger.
+\end{equation}
+In quantum trajectory theory~\cite{ashida2020}, the pure-state wave packet $\Psi(t)$ governed by $-i\hbar^{-1}\hat{H}_{\mathrm{eff}}$ describes the \emph{conditional (no-jump) evolution} between jump events, rather than the full ensemble-averaged GKSL channel. Adding a linear external drive $\mathbf{B}_0\psi_{\mathrm{in}}(t)$ yields a driven extension motivated by conditional non-Hermitian dynamics:
+\begin{equation}
+i\hbar \frac{d\Psi(t)}{dt} = \hat{H}_{\mathrm{eff}} \Psi(t) + i\hbar\mathbf{B}_0\psi_{\mathrm{in}}(t).
+\label{eq:nonhermitian_schrodinger}
+\end{equation}
+Thus, \texttt{DAWINLinear} provides the exact ZOH discretization of this driven linear extension motivated by conditional non-Hermitian dynamics rather than a trace-preserving jump-inclusive GKSL channel.
+
+\subsection{Normal Unitary Diagonalization and Exact ZOH Integration}
+Because a general non-Hermitian operator may be non-normal or defective, we assume $[\hat{H}_0, \hat{\Gamma}] = 0$. Consequently, $\hat{H}_{\mathrm{eff}}$ is normal and admits a complete orthonormal eigenbasis $\{|u_c\rangle\}_{c=1}^d$ with $\hat{H}_0|u_c\rangle = E_c|u_c\rangle$ and $\hat{\Gamma}|u_c\rangle = \gamma_c|u_c\rangle$ ($E_c \in \mathbb{R}$, $\gamma_c > 0$). Setting $\hbar = 1$ and $\omega_c = -E_c$ decouples Equation~\eqref{eq:nonhermitian_schrodinger} into $\dot{\Psi}(t) = \mathbf{A}\Psi(t) + \mathbf{B}_0\psi_{\mathrm{in}}(t)$ with invertible diagonal generator $\mathbf{A} = \operatorname{diag}(-\gamma + i\omega)$. Under a piecewise-constant ZOH input $\psi_n$ over $\Delta t_n > 0$, exact variation-of-constants integration yields
+\begin{equation}
+\Psi(t_n) = e^{\mathbf{A}\Delta t_n}\Psi(t_{n-1}) + \mathbf{A}^{-1}\big(e^{\mathbf{A}\Delta t_n} - I_d\big)\mathbf{B}_0\psi_n, \quad \mathbf{A}^{-1}\big(e^{\mathbf{A}\Delta t_n} - I_d\big) = \operatorname{diag}\!\left(\frac{1 - e^{(-\gamma + i\omega)\Delta t_n}}{\gamma - i\omega}\right),
+\end{equation}
+recovering Definition~3 identically. This rigorously proves exact ZOH propagation and dissipative amplitude contraction, whereas full density-matrix off-diagonal decoherence and pointer-state einselection motivate the architecture without being directly implied by $\operatorname{diag}(|\Psi(t_n)|^2)$.
+
+\endgroup\vspace{2pt}
+\section{Physics-to-Machine Learning Terminology Mapping}
+\label{app:lexicon}
+
+\begin{table}[h!]\footnotesize
+\centering
+\caption{Cross-Disciplinary Lexicon Mapping Primary Physics Terminology to Machine Learning Equivalents (broader quantum-to-classical motivations such as off-diagonal decoherence and pointer-state einselection in Remark~1 are omitted from the direct operator map).}
+\label{tab:lexicon}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Primary Physics Term} & \textbf{Symbol / Operator} & \textbf{Machine Learning / Sequence Modeling Equivalent} \\
+\midrule
+Composite Wave Packet & $\Psi(t_n) \in \mathbb{C}^d$ & Hidden state trajectory / evolving sequence representation \\
+Constituent Sub-Waves & $\{\psi_1, \dots, \psi_L\}$ & Sequence elements / token embeddings within a context window \\
+External Wave Packet & $\psi_n \in \mathbb{C}^d$ & Newly arriving input observation at timestamp $t_n$ \\
+Spectral Modes & $c \in \{1, \dots, d\}$ & Hidden channels / latent feature dimensions \\
+Internal Interference & $\mathcal{I}_{\mathrm{int}}$ (\texttt{PadongInterference}) & Intra-sequence relational mixing / phase-dependent feature routing \\
+External Integration & $\mathcal{I}_{\mathrm{ext}}$ (\texttt{DAWINLinear}) & Continuous-time recurrent state update / memory consolidation \\
+Modal Squared-Modulus Intensity & $\rho_c(t) = |\Psi_c(t)|^2$ & Per-channel feature salience / channel activation magnitude \\
+Conditional Survival Weight & $\|\Psi(t)\|_2^2 = \sum_{c=1}^d \rho_c(t)$ & Total squared hidden-state norm (squared $L_2$ representation magnitude) \\
+Hermitian Generator & $\hat{H}_0$ ($\omega = -E \in \mathbb{R}^d$) & Norm-preserving unitary phase rotation / oscillatory dynamics \\
+Non-Hermitian Dissipation & $-i\hat{\Gamma}$ ($\gamma \in \mathbb{R}_{>0}^d$) & Continuous-time decay rate parameterization \\
+Dissipative Amplitude Contraction & $e^{-\gamma\Delta t_n} \odot A(t_{n-1})$ & Exponential forgetting / contractive state-space decay \\
+Exact ZOH Propagator & $e^{\mathbf{A}\Delta t_n},\, \mathbf{B}(\Delta t_n)$ & Closed-form continuous-time state transition and input coupling \\
+Initial-State Perturbations & $\delta\Psi(t_0)$ & Hidden-state divergence under identical input sequences \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
 
 \end{document}
