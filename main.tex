@@ -89,7 +89,7 @@ A composite wave state $\Psi$ evolves under two distinct interaction regimes gov
 \end{definition}
 
 \begin{remark}[Separating Amplitude Contraction from Decoherence and Pointer-State Selection]
-Resolving the quantum-to-classical transition involves three distinct phenomena: (i)~\emph{dissipative contraction of wave amplitudes} under non-Hermitian evolution, (ii)~\emph{decoherence of off-diagonal elements} in the reduced density matrix $\hat{\rho}(t)$, and (iii)~\emph{einselection of localized pointer states}~\cite{zurek2003}. Definition~1 and Theorem~1 rigorously establish dissipative amplitude contraction and perturbation decay under common forcing, whereas density-matrix decoherence and einselection serve as architectural motivations.
+Resolving the quantum-to-classical transition involves three distinct phenomena: (i)~\emph{dissipative contraction of wave amplitudes} under non-Hermitian evolution, (ii)~\emph{decoherence of off-diagonal elements} in the reduced density matrix $\hat{\rho}(t)$, and (iii)~\emph{einselection of localized pointer states}~\cite{zurek2003}. Definition~1 and Theorem~1 rigorously establish dissipative amplitude contraction and perturbation decay under common forcing, whereas density-matrix decoherence and einselection serve as architectural motivations (see Appendix~\ref{app:lindblad} for the conditional no-jump decomposition).
 \end{remark}
 
 \section{Operator-Level Correspondence in Sequence Modeling}
@@ -130,7 +130,7 @@ Across continuous elapsed time $\Delta t_n > 0$, \texttt{DAWINLinear} integrates
 \begin{equation}
 \Psi(t_n) = \exp\big((-\gamma + i\omega)\Delta t_n\big) \odot \Psi(t_{n-1}) + \mathbf{B}(\Delta t_n)\psi_n,
 \end{equation}
-where $\gamma \in \mathbb{R}_{>0}^d$ parameterizes the dissipative spectrum of $\hat{\Gamma}$, $\omega = -E \in \mathbb{R}^d$ parameterizes the signed oscillation frequencies of $\hat{H}_0$ (so $e^{-i(E_c - i\gamma_c)\Delta t_n} = e^{(-\gamma_c + i\omega_c)\Delta t_n}$), and $\mathbf{B}(\Delta t_n)$ couples the external wave packet into the evolving integrated state.
+where $\gamma \in \mathbb{R}_{>0}^d$ parameterizes the dissipative spectrum of $\hat{\Gamma}$, $\omega = -E \in \mathbb{R}^d$ parameterizes the signed oscillation frequencies of $\hat{H}_0$ (so $e^{-i(E_c - i\gamma_c)\Delta t_n} = e^{(-\gamma_c + i\omega_c)\Delta t_n}$), and $\mathbf{B}(\Delta t_n)$ couples the external wave packet into the evolving integrated state (see Appendix~\ref{app:lindblad} for the continuous-time ZOH derivation).
 \end{definition}
 
 \begin{theorem}[Uniform Spectral Boundedness and Perturbation Contraction]
