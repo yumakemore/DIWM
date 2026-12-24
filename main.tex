@@ -278,7 +278,7 @@ P.~G.~Kevrekidis, \emph{The Discrete Nonlinear Schr\"odinger Equation: Mathemati
 \section{Conditional Non-Hermitian Wave Dynamics and Exact ZOH Discretization}
 \label{app:lindblad}
 
-We clarify the exact relationship between the GKSL master equation~\cite{lindblad1976} and the continuous-time zero-order-hold (ZOH) propagation law of \texttt{DAWINLinear}~\cite{yu2026dawin}.
+We clarify the exact relationship between the Gorini--Kossakowski--Sudarshan--Lindblad (GKSL) master equation~\cite{lindblad1976} and the continuous-time zero-order-hold (ZOH) propagation law of \texttt{DAWINLinear}~\cite{yu2026dawin}.
 
 \subsection{GKSL Decomposition and Conditional (No-Jump) Trajectory Scope}
 Under Hermitian Hamiltonian $\hat{H}_0$ and Lindblad jump operators $\{\hat{L}_m\}_{m=1}^K$ ($\gamma_m > 0$), defining $\hat{H}_{\mathrm{eff}} = \hat{H}_0 - \frac{i\hbar}{2}\sum_{m=1}^K \gamma_m \hat{L}_m^\dagger \hat{L}_m = \hat{H}_0 - i\hbar\hat{\Gamma}$ ($\hat{\Gamma} \succ 0$) splits the GKSL equation into continuous non-Hermitian drift and stochastic quantum-jump recycling:
