@@ -64,7 +64,7 @@ pdflatex main.tex
 ## Related Projects & Foundations
 
 * **DAWIN (Damped Atomic Wave Integration Neurons):** [arXiv:2611.30025](https://arxiv.org/abs/2611.30025) | [GitHub](https://github.com/yumakemore/dawin)
-* **Padong (Continuous-Time Phase-Interference Sequence Modeling):** [arXiv:2612.38462](https://arxiv.org) | [Zenodo DOI: 10.5281/zenodo.25516008](https://doi.org/10.5281/zenodo.25516008) | [GitHub](https://github.com/yumakemore/Padong)
+* **Padong (Continuous-Time Phase-Interference Sequence Modeling):** [arXiv:2612.38462](https://arxiv.org/abs/2612.38462) | [Zenodo DOI: 10.5281/zenodo.25516008](https://doi.org/10.5281/zenodo.25516008) | [GitHub](https://github.com/yumakemore/Padong)
 
 ## Citation
 
