@@ -2,6 +2,7 @@
 
 **Dual-Interaction Wave Dynamics: Phase-Coherent Interference and Dissipative Integration in Computational Wave Systems**
 
+[![arXiv](https://img.shields.io/badge/arXiv-2612.40287-b31b1b.svg)](https://arxiv.org/abs/2612.40287)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25557870.svg)](https://doi.org/10.5281/zenodo.25557870)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
@@ -73,10 +74,13 @@ If you use this theoretical framework, derivation, or diagnostic benchmark suite
 @article{yu2027diwm,
   title   = {Dual-Interaction Wave Dynamics: Phase-Coherent Interference and Dissipative Integration in Computational Wave Systems},
   author  = {Yu, Byunggu},
-  year    = {2027},
+  year    = {2026},
+  eprint  = {2612.40287},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.LG},
   doi     = {10.5281/zenodo.25557870},
   url     = {https://doi.org/10.5281/zenodo.25557870},
-  note    = {Zenodo Preprint and Code Repository}
+  note    = {arXiv preprint arXiv:2612.40287}
 }
 ```
 

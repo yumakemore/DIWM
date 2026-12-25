@@ -6,15 +6,19 @@ authors:
   - family-names: "Yu"
     given-names: "Byunggu"
     affiliation: "University of the District of Columbia"
-version: "1.0.2"
-date-released: "2026-12-23"
+version: "1.1.3"
+date-released: "2026-12-24"
 license: "MIT"
 doi: "10.5281/zenodo.25557870"
+identifiers:
+  - type: other
+    value: "arXiv:2612.40287"
+    description: "arXiv e-print"
 repository-code: "https://github.com/yumakemore/DIWM"
 keywords:
   - wave mechanics
   - non-Hermitian physics
   - open quantum systems
-  - Lindblad master equation
+  - open quantum dynamics
   - continuous-time neural networks
   - sequence modeling
